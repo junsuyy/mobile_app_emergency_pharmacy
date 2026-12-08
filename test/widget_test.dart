@@ -1,30 +1,36 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:apotek_darurat/app.dart';
+import 'package:apotek_darurat/core/app_colors.dart';
+import 'package:apotek_darurat/core/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:apotek_darurat/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Beranda, Hasil, dan Detail dapat dibuka berurutan dan kembali', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ApotekDaruratApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Cari obat apa?'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.text('Buka hasil pencarian'));
+    await tester.pumpAndSettle();
+    expect(find.text('Daftar apotek berstok'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Buka detail apotek'));
+    await tester.pumpAndSettle();
+    expect(find.text('Info lengkap apotek'), findsOneWidget);
+
+    await tester.tap(find.text('Kembali ke hasil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Daftar apotek berstok'), findsOneWidget);
+
+    await tester.tap(find.text('Kembali ke beranda'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cari obat apa?'), findsOneWidget);
+  });
+
+  test('Token tema terang dan gelap sesuai DESIGN.md', () {
+    expect(AppTheme.light.scaffoldBackgroundColor, AppColors.light.latar);
+    expect(AppTheme.dark.scaffoldBackgroundColor, AppColors.dark.latar);
+    expect(AppTheme.light.textTheme.bodyLarge?.fontFamily, AppTheme.fontFamily);
   });
 }
