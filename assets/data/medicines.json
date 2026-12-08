@@ -16,7 +16,7 @@
     "strength": "500 mg",
     "form": "Tablet",
     "category": "bebas",
-    "aliases": [],
+    "aliases": ["Parasetamol"],
     "isPopular": false
   },
   {
@@ -37,6 +37,86 @@
     "form": "Kapsul",
     "category": "resep",
     "aliases": ["Amoksisilin"],
+    "isPopular": false
+  },
+  {
+    "id": "md05",
+    "brand": "Pharolit",
+    "activeIngredient": "Oralit",
+    "strength": "200 ml",
+    "form": "Serbuk",
+    "category": "bebas",
+    "aliases": ["Cairan rehidrasi"],
+    "isPopular": true
+  },
+  {
+    "id": "md06",
+    "brand": "OBH Combi",
+    "activeIngredient": "Obat batuk",
+    "strength": "100 ml",
+    "form": "Sirup",
+    "category": "bebas",
+    "aliases": ["Batuk berdahak"],
+    "isPopular": true
+  },
+  {
+    "id": "md07",
+    "brand": "Decolgen",
+    "activeIngredient": "Obat flu",
+    "strength": "4 tablet",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": ["Pilek"],
+    "isPopular": true
+  },
+  {
+    "id": "md08",
+    "brand": "Mylanta",
+    "activeIngredient": "Obat maag",
+    "strength": "150 ml",
+    "form": "Sirup",
+    "category": "bebas",
+    "aliases": ["Asam lambung"],
+    "isPopular": true
+  },
+  {
+    "id": "md09",
+    "brand": "Entrostop",
+    "activeIngredient": "Obat diare",
+    "strength": "650 mg",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": ["Mencret"],
+    "isPopular": true
+  },
+  {
+    "id": "md10",
+    "brand": "Proris",
+    "activeIngredient": "Ibuprofen",
+    "strength": "400 mg",
+    "form": "Kaplet",
+    "category": "bebas",
+    "aliases": ["Pereda nyeri"],
+    "isPopular": true
+  },
+  {
+    "id": "md11",
+    "brand": "Biogesic",
+    "activeIngredient": "Paracetamol",
+    "strength": "500 mg",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": ["Parasetamol"],
+    "isPopular": false
+  },
+  {
+    "id": "md12",
+    "brand": "Cefspan",
+    "activeIngredient": "Cefixime",
+    "strength": "100 mg",
+    "form": "Kapsul",
+    "category": "resep",
+    "aliases": ["Sefiksim"],
     "isPopular": false
   }
 ]

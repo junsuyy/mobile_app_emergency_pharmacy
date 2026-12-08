@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_colors.dart';
+import '../../domain/search_target.dart';
 import 'detail_screen.dart';
 
 /// Inheritance: extends StatelessWidget to render the pharmacy results skeleton screen.
 class ResultsScreen extends StatelessWidget {
-  const ResultsScreen({super.key});
+  const ResultsScreen({super.key, this.target});
+
+  final SearchTarget? target;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +16,7 @@ class ResultsScreen extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hasil pencarian')),
+      appBar: AppBar(title: Text(target?.label ?? 'Hasil pencarian')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),

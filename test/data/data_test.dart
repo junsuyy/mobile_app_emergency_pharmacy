@@ -105,10 +105,10 @@ void main() {
       final List<StockEntry> stocks = await dataSource.loadStock();
 
       expect(pharmacies, hasLength(3));
-      expect(medicines, hasLength(4));
+      expect(medicines, hasLength(12));
       expect(stocks, hasLength(6));
-      expect(medicines.whereType<OverTheCounterMedicine>(), hasLength(3));
-      expect(medicines.whereType<PrescriptionMedicine>(), hasLength(1));
+      expect(medicines.whereType<OverTheCounterMedicine>(), hasLength(10));
+      expect(medicines.whereType<PrescriptionMedicine>(), hasLength(2));
 
       final StockEntry firstStock = stocks.first;
       expect(

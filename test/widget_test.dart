@@ -1,20 +1,38 @@
 import 'package:apotek_darurat/app.dart';
 import 'package:apotek_darurat/core/app_colors.dart';
 import 'package:apotek_darurat/core/app_theme.dart';
+import 'package:apotek_darurat/ui/widgets/quick_chip.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Beranda, Hasil, dan Detail dapat dibuka berurutan dan kembali', (
+  testWidgets('Beranda menampilkan 8 chip, saran ketikan, dan navigasi ke Hasil & Detail', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const ApotekDaruratApp());
+    await tester.pumpAndSettle();
 
     expect(find.text('Cari obat apa?'), findsOneWidget);
+    expect(find.text('Darurat medis? Telepon 112'), findsOneWidget);
+    expect(find.text('Mode demo: stok simulasi'), findsOneWidget);
+    expect(find.byType(QuickChip), findsNWidgets(8));
 
-    await tester.tap(find.text('Buka hasil pencarian'));
+    // Kolom cari terfokus otomatis.
+    final EditableText editable = tester.widget<EditableText>(find.byType(EditableText));
+    expect(editable.focusNode.hasFocus, isTrue);
+
+    // Ketikan tanpa memilih saran tidak membuka Hasil.
+    await tester.enterText(find.byType(TextField), 'paracetmol');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.text('Cari obat apa?'), findsOneWidget);
+    expect(find.text('Paracetamol 500 mg (Tablet)'), findsOneWidget);
+
+    // Mengetuk chip membuka Hasil dengan obat terpilih.
+    await tester.tap(find.widgetWithText(QuickChip, 'Paracetamol'));
     await tester.pumpAndSettle();
     expect(find.text('Daftar apotek berstok'), findsOneWidget);
+    expect(find.text('Paracetamol 500 mg (Tablet)'), findsOneWidget);
 
     await tester.tap(find.text('Buka detail apotek'));
     await tester.pumpAndSettle();
@@ -52,6 +70,7 @@ void main() {
   ) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
     await tester.pumpWidget(const ApotekDaruratApp());
+    await tester.pumpAndSettle();
     expect(
       Theme.of(tester.element(find.text('Cari obat apa?'))).brightness,
       Brightness.light,

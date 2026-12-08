@@ -103,7 +103,7 @@ Pakai ini untuk S0-rev (bagian 4). Isi bagian dalam kurung siku sebelum menempel
 - Uji dengan sumber data palsu lulus. Konsol menampilkan jumlah apotek, obat, dan stok.
 - Berkas JSON hilang atau rusak menghasilkan galat yang bisa ditangkap, tidak membuat aplikasi mogok.
 
-- [] Validasi  Catatan: ______  Commit: ______
+- [Done!] Validasi  Catatan: ______  Commit: S2 Done______
 
 ### S3. Pencarian di Beranda (L)
 
@@ -120,7 +120,7 @@ Pakai ini untuk S0-rev (bagian 4). Isi bagian dalam kurung siku sebelum menempel
 - Ketikan tanpa memilih saran tidak membuka Hasil.
 
 **Tulis sendiri (lu):** aturan peringkat saran (misalnya yang diawali kata kunci tampil lebih dulu).
-- [ ] Validasi di HP  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP  Catatan: ______  Commit: S3 Done______
 
 ### S4. Lokasi (M)
 
