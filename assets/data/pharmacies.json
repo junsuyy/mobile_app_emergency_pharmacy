@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ph01",
+    "name": "Apotek Sehat 1",
+    "address": "Jl. Danau Tamblingan No. 12, Sanur",
+    "phone": "+62361000101",
+    "lat": -8.6750,
+    "lng": 115.2611,
+    "hours": { "is24h": true, "open": null, "close": null },
+    "region": "Denpasar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph02",
+    "name": "Apotek Sehat 2",
+    "address": "Jl. Teuku Umar No. 45, Denpasar",
+    "phone": "+62361000102",
+    "lat": -8.6680,
+    "lng": 115.2060,
+    "hours": { "is24h": false, "open": "08:00", "close": "22:00" },
+    "region": "Denpasar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph03",
+    "name": "Apotek Sehat 3",
+    "address": "Jl. Raya Seminyak No. 88, Badung",
+    "phone": "+62361000103",
+    "lat": -8.6913,
+    "lng": 115.1682,
+    "hours": { "is24h": false, "open": "18:00", "close": "02:00" },
+    "region": "Badung",
+    "isSynthetic": false
+  }
+]

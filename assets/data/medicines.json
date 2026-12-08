@@ -1,0 +1,42 @@
+[
+  {
+    "id": "md01",
+    "brand": "Sanmol",
+    "activeIngredient": "Paracetamol",
+    "strength": "500 mg",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": ["Parasetamol"],
+    "isPopular": true
+  },
+  {
+    "id": "md02",
+    "brand": "Panadol",
+    "activeIngredient": "Paracetamol",
+    "strength": "500 mg",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": [],
+    "isPopular": false
+  },
+  {
+    "id": "md03",
+    "brand": "Promag",
+    "activeIngredient": "Antasida",
+    "strength": "200 mg",
+    "form": "Tablet kunyah",
+    "category": "bebas",
+    "aliases": ["Obat maag"],
+    "isPopular": true
+  },
+  {
+    "id": "md04",
+    "brand": "Amoxsan",
+    "activeIngredient": "Amoxicillin",
+    "strength": "500 mg",
+    "form": "Kapsul",
+    "category": "resep",
+    "aliases": ["Amoksisilin"],
+    "isPopular": false
+  }
+]

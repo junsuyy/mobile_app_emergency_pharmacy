@@ -89,7 +89,7 @@ Pakai ini untuk S0-rev (bagian 4). Isi bagian dalam kurung siku sebelum menempel
 - Tidak ada impor Flutter di `lib/domain`.
 
 **Tulis sendiri (lu):** `StockStatus.fromQuantity`.
-- [ ] Validasi (`flutter test`)  Catatan: ______  Commit: ______
+- [Done!] Validasi (`flutter test`)  Catatan: ______  Commit: S1 Done______
 
 ### S2. Data dan jam (M)
 
@@ -103,7 +103,7 @@ Pakai ini untuk S0-rev (bagian 4). Isi bagian dalam kurung siku sebelum menempel
 - Uji dengan sumber data palsu lulus. Konsol menampilkan jumlah apotek, obat, dan stok.
 - Berkas JSON hilang atau rusak menghasilkan galat yang bisa ditangkap, tidak membuat aplikasi mogok.
 
-- [ ] Validasi  Catatan: ______  Commit: ______
+- [] Validasi  Catatan: ______  Commit: ______
 
 ### S3. Pencarian di Beranda (L)
 

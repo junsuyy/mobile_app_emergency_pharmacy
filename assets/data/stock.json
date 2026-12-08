@@ -1,0 +1,8 @@
+[
+  { "pharmacyId": "ph01", "medicineId": "md01", "quantity": 12, "updatedMinutesAgo": 15 },
+  { "pharmacyId": "ph01", "medicineId": "md02", "quantity": 0, "updatedMinutesAgo": 30 },
+  { "pharmacyId": "ph01", "medicineId": "md03", "quantity": 4, "updatedMinutesAgo": 60 },
+  { "pharmacyId": "ph02", "medicineId": "md01", "quantity": 3, "updatedMinutesAgo": 1500 },
+  { "pharmacyId": "ph02", "medicineId": "md04", "quantity": 8, "updatedMinutesAgo": 45 },
+  { "pharmacyId": "ph03", "medicineId": "md02", "quantity": 10, "updatedMinutesAgo": 20 }
+]
