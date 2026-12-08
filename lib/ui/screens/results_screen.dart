@@ -36,7 +36,7 @@ class ResultsScreen extends StatelessWidget {
                     Text('Kartu apotek teratas', style: textTheme.titleLarge),
                     const SizedBox(height: 8),
                     Text(
-                      'Kerangka hasil untuk menampilkan apotek terdekat yang buka bagi Anda.',
+                      'Kerangka daftar hasil pencarian.',
                       style: textTheme.bodyLarge,
                     ),
                     const SizedBox(height: 16),
@@ -57,9 +57,12 @@ class ResultsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Kembali ke beranda'),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Kembali ke beranda'),
+                ),
               ),
             ],
           ),

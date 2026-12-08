@@ -26,10 +26,7 @@ class DetailScreen extends StatelessWidget {
                     children: <Widget>[
                       Text('Info lengkap apotek', style: textTheme.titleLarge),
                       const SizedBox(height: 12),
-                      Text(
-                        'Kerangka layar detail untuk alamat, jam buka, dan tombol aksi Anda.',
-                        style: textTheme.bodyLarge,
-                      ),
+                      Text('Kerangka detail apotek.', style: textTheme.bodyLarge),
                       const SizedBox(height: 24),
                       Text(
                         'Stok adalah perkiraan. Telepon apotek untuk memastikan.',

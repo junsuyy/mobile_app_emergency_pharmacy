@@ -25,11 +25,6 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text('Cari obat apa?', style: textTheme.headlineMedium),
-              const SizedBox(height: 12),
-              Text(
-                'Kerangka awal aplikasi pencari apotek terdekat yang buka dan berstok untuk Anda.',
-                style: textTheme.bodyLarge,
-              ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,

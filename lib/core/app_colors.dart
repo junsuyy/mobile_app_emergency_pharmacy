@@ -18,6 +18,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.tutupBg,
     required this.tutupFg,
     required this.darurat,
+    required this.rute,
   });
 
   final Color latar;
@@ -35,6 +36,7 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color tutupBg;
   final Color tutupFg;
   final Color darurat;
+  final Color rute;
 
   static const AppColors light = AppColors(
     latar: Color(0xFFF4F7F5),
@@ -52,6 +54,7 @@ class AppColors extends ThemeExtension<AppColors> {
     tutupBg: Color(0xFFE3E8E5),
     tutupFg: Color(0xFF4B5C52),
     darurat: Color(0xFFB3261E),
+    rute: Color(0xFFE0342B),
   );
 
   static const AppColors dark = AppColors(
@@ -70,6 +73,7 @@ class AppColors extends ThemeExtension<AppColors> {
     tutupBg: Color(0xFF202C25),
     tutupFg: Color(0xFF9FB2A6),
     darurat: Color(0xFFFF8A80),
+    rute: Color(0xFFFF6B5E),
   );
 
   static AppColors of(BuildContext context) {
@@ -95,6 +99,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? tutupBg,
     Color? tutupFg,
     Color? darurat,
+    Color? rute,
   }) {
     return AppColors(
       latar: latar ?? this.latar,
@@ -112,6 +117,7 @@ class AppColors extends ThemeExtension<AppColors> {
       tutupBg: tutupBg ?? this.tutupBg,
       tutupFg: tutupFg ?? this.tutupFg,
       darurat: darurat ?? this.darurat,
+      rute: rute ?? this.rute,
     );
   }
 
@@ -136,6 +142,7 @@ class AppColors extends ThemeExtension<AppColors> {
       tutupBg: Color.lerp(tutupBg, other.tutupBg, t)!,
       tutupFg: Color.lerp(tutupFg, other.tutupFg, t)!,
       darurat: Color.lerp(darurat, other.darurat, t)!,
+      rute: Color.lerp(rute, other.rute, t)!,
     );
   }
 }

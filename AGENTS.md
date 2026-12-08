@@ -12,7 +12,7 @@ Proyek: ApotekDarurat (nama kerja), aplikasi Flutter untuk mencari apotek bersto
 2. Beri **rencana singkat** dulu. Tunggu persetujuan sebelum menulis kode.
 3. Ubah **hanya file yang diizinkan** di slice itu. Slice D1 sampai D3 boleh membuat skrip di `tools/` dan mengisi `assets/data/`. Bila butuh file lain, minta izin dan jelaskan alasannya.
 4. Jangan mengubah `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, atau `PLAN.md` kecuali diminta.
-5. Jangan menambah package di luar `geolocator` dan `url_launcher`. Bila yakin butuh package lain, tanya dulu.
+5. Jangan menambah package di luar `geolocator` dan `url_launcher`. Pengecualian: `flutter_map` dan `latlong2` hanya boleh ditambah di slice S6b. Permintaan rute OSRM di S6c memakai `dart:io`. Bila yakin butuh package lain, tanya dulu.
 6. Untuk package dan konfigurasi Android, baca dokumentasi resminya di pub.dev. Jangan menebak versi atau pengaturan dari ingatan.
 7. Minta persetujuan sebelum menjalankan perintah terminal yang menghapus atau menimpa file, atau mengubah pengaturan sistem.
 8. Jangan melakukan `git commit`. Pengguna yang commit setelah validasi.
@@ -22,8 +22,9 @@ Proyek: ApotekDarurat (nama kerja), aplikasi Flutter untuk mencari apotek bersto
 
 - Lapisan: `ui → controllers → services → data → domain`. Lapisan bawah tidak mengimpor lapisan atas.
 - `domain`, `data`, dan `services` tidak mengimpor Flutter (kecuali `rootBundle` di `JsonAssetDataSource`).
+- `flutter_map` dan `latlong2` hanya diimpor di `lib/ui`. Permintaan ubin peta wajib mengisi identitas aplikasi sesuai kebijakan ubin OSM.
 - Tidak ada aturan bisnis di widget. Layar hanya menampilkan state dan meneruskan aksi.
-- Angka aturan (batas stok, radius, data lama) hanya ada di `AppRules`.
+- Angka aturan (batas stok, langkah radius, data lama, kotak batas Bali) hanya ada di `AppRules`.
 - Nama class, method, dan variabel memakai bahasa Inggris. Semua teks yang dilihat pengguna memakai bahasa Indonesia, dengan kata ganti "Anda".
 - Tiap class diberi satu komentar singkat yang menyebut konsep PBO yang dipakainya (encapsulation, inheritance, abstraction, atau polymorphism).
 - Class model memakai field `final` dan validasi di constructor.

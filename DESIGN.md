@@ -1,6 +1,6 @@
 # DESIGN: ApotekDarurat (nama kerja)
 
-Versi 0.2 | 8 Desember 2026 | Status: draf untuk validasi (lima usulan perubahan PRD diterima, PRD v0.3)
+Versi 0.5 | 8 Desember 2026 | Status: draf untuk validasi (mengikuti PRD v0.4: seluruh Bali, peta di Detail, delapan chip)
 
 Dokumen ini mengatur tampilan dan perilaku layar. Perilaku produk ada di `PRD.md`. Susunan kode ada di `ARCHITECTURE.md`.
 
@@ -34,6 +34,7 @@ Dua referensi yang lu kirim adalah aplikasi belanja apotek (diskon, keranjang, r
 | Unggah resep | **Buang** | Di luar ruang lingkup |
 | Bilah navigasi bawah (Home, Shop, Cart, Account) | **Buang** | Hanya tiga layar, alurnya linear |
 | Tab Katalog, Ulasan, FAQ | **Buang** | Satu layar Detail cukup |
+| Peta dan garis arah (permintaan pemilik proyek) | **Ambil, terbatas** | Hanya di Detail, garis lurus, tanpa belok demi belok. Rute jalan lewat tombol Navigasi |
 
 ## 3. Token desain
 
@@ -53,11 +54,13 @@ Dua referensi yang lu kirim adalah aplikasi belanja apotek (diskon, keranjang, r
 | terbatas (latar, teks) | `#FDF1D8`, `#8A4B00` | `#3A2B0C`, `#F2C36B` | Lencana Stok terbatas |
 | tutup (latar, teks) | `#E3E8E5`, `#4B5C52` | `#202C25`, `#9FB2A6` | Lencana Tutup, data lama |
 | darurat | `#B3261E` | `#FF8A80` | Tautan 112, pesan galat |
+| rute | `#E0342B` | `#FF6B5E` | Garis arah di peta. Hanya di peta |
 
 Aturan warna:
 - Mode gelap memakai teks `#DDE8E0`, bukan putih murni, supaya tidak menyilaukan di malam hari.
 - Warna tidak membawa makna sendirian. Tiap status punya ikon dan kata.
 - Tidak ada gradien dan tidak ada bayangan. Hierarki dibuat dari ukuran, bobot huruf, dan perbedaan warna latar.
+- Merah `rute` hanya untuk garis di peta. Merah `darurat` hanya untuk tautan 112 dan galat. Keduanya tidak boleh tertukar.
 
 ### Tipografi
 
@@ -87,6 +90,10 @@ Aturan tipografi:
 
 ## 4. Layar
 
+### Splash
+
+Splash bawaan Android, bukan layar Flutter tambahan. Salib hijau sederhana di tengah, latar token `latar` (terang dan gelap). Tanpa animasi, slogan, atau jeda buatan. Setelah siap, langsung ke Beranda.
+
 ### Beranda
 
 ```
@@ -101,6 +108,8 @@ Aturan tipografi:
 │ Sering dicari              │
 │ (Paracetamol) (Antasida)   │  chip, satu ketukan langsung ke Hasil
 │ (Oralit) (Obat batuk)      │
+│ (Obat flu) (Obat maag)     │
+│ (Obat diare) (Ibuprofen)   │
 │                            │
 │ ...                        │
 │ Darurat medis? Telepon 112 │  tautan teks, warna darurat
@@ -110,7 +119,7 @@ Aturan tipografi:
 
 Perilaku:
 - Mengetik memunculkan saran di bawah kolom, diurutkan dari yang paling cocok. Memilih satu saran membuka layar Hasil.
-- Chip "Sering dicari" melewati pengetikan sama sekali.
+- Chip "Sering dicari" melewati pengetikan sama sekali. Ada delapan chip, dibungkus ke baris berikutnya.
 - Chip lokasi menunjukkan posisi saat ini atau area manual. Mengetuknya membuka panel pilih area.
 
 ### Hasil
@@ -144,6 +153,8 @@ Perilaku:
 ```
 
 Perilaku:
+- Label kartu teratas "Terdekat dan buka" bila apotek itu buka. Bila filter dimatikan dan apotek itu tutup, labelnya "Terdekat" dengan lencana "Tutup".
+- Waktu pembaruan stok tampil di kartu teratas dan Detail. Baris biasa hanya menampilkan peringatan bila datanya lama.
 - Hanya satu kartu besar, di posisi teratas. Sisanya baris dengan garis pemisah tipis, bukan kartu sejenis.
 - Tombol Telepon dan Navigasi ada di kartu teratas, jadi aksi cukup satu ketukan dari Hasil. Mengetuk badan kartu atau baris membuka layar Detail.
 - Navigasi adalah tombol utama (hijau penuh). Telepon adalah tombol sekunder (garis hijau).
@@ -162,6 +173,13 @@ Perilaku:
 │ 0,8 km dari posisi Anda    │
 │ Buka 24 jam                │
 │ Jl. ... No. ..., Sanur     │  alamat
+│ ┌────────────────────────┐ │
+│ │ peta: pin apotek, titik│ │  tinggi sekitar sepertiga
+│ │ Anda, garis merah      │ │  layar
+│ │ putus-putus            │ │
+│ └────────────────────────┘ │
+│ Garis lurus, 0,8 km. Rute  │
+│ jalan: ketuk Navigasi.     │
 │                            │
 │ Stok adalah perkiraan.     │
 │ Telepon apotek untuk       │
@@ -171,26 +189,35 @@ Perilaku:
 └────────────────────────────┘
 ```
 
-Perilaku: tombol aksi menempel di bagian bawah, di zona jangkauan ibu jari. Tidak ada foto, peta, atau tab.
+Perilaku: tombol aksi menempel di bagian bawah, di zona jangkauan ibu jari. Peta ada di bawah info teks, memakai ubin OpenStreetMap, dengan pin apotek, titik posisi Anda, dan garis merah putus-putus (token `rute`). Putus-putus menandakan arah, bukan jalan. Isi layar bisa digulir, tombol tetap menempel. Tidak ada foto atau tab.
+
+Penanda peta:
+- Titik posisi bertepi putih dengan label "Anda". Bila lokasi dipilih manual, labelnya nama area (misalnya "Sanur").
+- Pin apotek berlabel nama apotek.
+- Zoom awal memuat kedua titik, dengan jarak dari tepi peta.
+- Atribusi "© OpenStreetMap contributors" selalu terlihat.
+- Bila lokasi manual, teks jarak memakai nama area ("0,8 km dari Sanur"), bukan "dari posisi Anda".
 
 ### Panel dan kondisi khusus
 
 | Kondisi | Tampilan | Teks |
 | --- | --- | --- |
 | Izin lokasi (pertama buka) | Dialog penjelasan sebelum dialog sistem | "Izinkan lokasi supaya kami bisa mencari apotek terdekat dari posisi Anda." Tombol: "Izinkan", "Pilih area sendiri" |
-| Lokasi ditolak atau mati | Daftar area di panel bawah | "Lokasi tidak aktif. Pilih area untuk melihat apotek di sekitarnya." |
+| Lokasi ditolak atau mati | Daftar area di panel bawah, bisa digulir (14 area) | "Lokasi tidak aktif. Pilih area untuk melihat apotek di sekitarnya." |
+| Posisi di luar Bali | Pesan dan satu tombol | "Layanan ini baru mencakup Bali. Pilih area untuk melanjutkan." Tombol: "Pilih area" |
 | Memuat | Kerangka baris abu-abu, maksimal 1 detik pada data lokal | (tanpa teks) |
-| Hasil kosong | Pesan dan dua tombol | "Tidak ada apotek buka yang punya Paracetamol dalam 5 km." Tombol: "Cari sampai 10 km", "Lihat obat pengganti" |
+| Hasil kosong | Pesan dan dua tombol | "Tidak ada apotek buka yang punya Paracetamol dalam 5 km." Tombol: "Cari sampai 10 km", "Lihat obat pengganti". Perluasan berlanjut ke 20 km, lalu 50 km |
 | Tidak ada pengganti | Pesan | "Tidak ada obat pengganti di sekitar. Telepon apotek 24 jam atau hubungi 112 bila gawat." |
 | Obat tidak ditemukan | Pesan di bawah kolom cari | "Obat tidak ada di daftar. Coba nama merek atau zat aktifnya." |
-| Tidak ada internet | Spanduk tipis | "Tidak ada internet. Daftar apotek tetap tampil. Navigasi butuh internet." |
+| Navigasi gagal dibuka | Spanduk tipis. Aplikasi tidak mendeteksi koneksi internet | "Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda." |
+| Peta tanpa internet | Kotak peta diganti pesan, alamat tetap tampil | "Peta butuh internet. Alamat ada di atas." |
 | Obat resep | Lencana + peringatan di Hasil dan Detail | "Perlu resep" dan "Obat ini perlu resep dokter. Hubungi apotek sebelum datang." |
 | Data lama (lebih dari 24 jam) | Lencana tutup-gaya | "Data lama, hubungi apotek" |
 | Obat pengganti | Judul bagian dan baris obat | "Obat pengganti dengan zat aktif sama" |
 
 ## 5. Komponen
 
-`SearchField`, `SuggestionRow`, `QuickChip`, `FilterChip`, `LocationChip`, `StatusBadge` (ikon + kata + warna), `PharmacyHeroCard`, `PharmacyRow`, `ActionButton` (utama dan sekunder), `InfoBanner` (disclaimer, offline, data lama), `EmptyState`, `AreaSheet`, `RadiusSheet`.
+`SearchField`, `SuggestionRow`, `QuickChip`, `FilterChip`, `LocationChip`, `StatusBadge` (ikon + kata + warna), `PharmacyHeroCard`, `PharmacyRow`, `ActionButton` (utama dan sekunder), `InfoBanner` (disclaimer, offline, data lama), `EmptyState`, `AreaSheet`, `RadiusSheet`, `PharmacyMap` (peta di Detail).
 
 Satu komponen punya satu tugas. Kartu teratas dan baris biasa adalah dua komponen berbeda, tidak berbagi satu gaya kartu.
 
@@ -206,6 +233,7 @@ Satu komponen punya satu tugas. Kartu teratas dan baris biasa adalah dua kompone
 - Label pembaca layar (TalkBack) di semua tombol dan lencana. Contoh: "Navigasi ke Apotek Sehat 1, 0,8 kilometer".
 - Fokus keyboard terlihat.
 - Status tidak bergantung pada warna saja.
+- Peta punya label pembaca layar yang menyebut jarak. Semua informasi di peta juga ada sebagai teks (alamat, jarak).
 
 ## 8. Larangan visual (untuk agen)
 
@@ -217,17 +245,21 @@ Satu komponen punya satu tugas. Kartu teratas dan baris biasa adalah dua kompone
 - Tidak ada teks sambutan seperti "Selamat datang" atau slogan di layar.
 - Tidak ada bilah navigasi bawah dan tidak ada menu hamburger.
 - Salib hijau dibuat sebagai bentuk sederhana, bukan emoji atau gambar unduhan.
+- Pin peta dibuat dari bentuk sederhana, bukan emoji atau gambar unduhan. Peta tidak menggantikan informasi teks.
 
-## 9. Perubahan PRD yang diterima (sudah masuk PRD v0.3)
+## 9. Perubahan PRD yang diterima (v0.3 dan v0.4)
 
 1. **Chip "Sering dicari" di Beranda** (tambahan F1): melewati pengetikan.
 2. **Tombol Telepon dan Navigasi di kartu teratas Hasil** (ubahan F3 dan F5): aksi satu ketukan dari Hasil.
 3. **Tautan 112 di Beranda:** dipindah dari "bila ada waktu" ke wajib, karena hanya satu baris teks.
 4. **Keterangan "Mode demo: stok simulasi"** di Beranda: jujur ke pengguna dan dosen.
-5. **Aplikasi bekerja tanpa internet** untuk daftar apotek (data lokal). Hanya Navigasi yang butuh internet.
+5. **Aplikasi bekerja tanpa internet** untuk daftar apotek (data lokal). Hanya Navigasi dan ubin peta yang butuh internet.
+6. **Cakupan seluruh Bali** (v0.4): 14 area manual, kondisi "di luar Bali", perluasan radius sampai 50 km.
+7. **Peta di Detail** (v0.4): pin, posisi Anda, garis merah putus-putus. Token warna `rute`.
+8. **Delapan chip "Sering dicari"** (v0.4), naik dari empat.
 
 ## 10. Pertanyaan terbuka
 
 - Kata ganti sudah diputuskan: "Anda".
 - Nama final dan logo aplikasi.
-- Daftar chip "Sering dicari": empat obat bebas teratas.
+- Daftar chip "Sering dicari": delapan obat bebas, ditetapkan di paket D2.

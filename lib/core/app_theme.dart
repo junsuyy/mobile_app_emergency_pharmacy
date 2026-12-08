@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -12,11 +13,15 @@ class AppTheme {
   static final ThemeData dark = _build(Brightness.dark, AppColors.dark);
 
   static ThemeData _build(Brightness brightness, AppColors colors) {
+    final bool isDark = brightness == Brightness.dark;
     final TextTheme textTheme = _buildTextTheme(colors);
+    // Keep error on darurat; rute stays separate on AppColors for map lines only.
     final ColorScheme colorScheme = ColorScheme(
       brightness: brightness,
       primary: colors.hijau,
       onPrimary: colors.diAtasHijau,
+      primaryContainer: colors.tersediaBg,
+      onPrimaryContainer: colors.tersediaFg,
       secondary: colors.hijau,
       onSecondary: colors.diAtasHijau,
       error: colors.darurat,
@@ -24,8 +29,23 @@ class AppTheme {
       surface: colors.permukaan,
       onSurface: colors.teks,
       onSurfaceVariant: colors.teks2,
-      outline: colors.garis,
+      surfaceContainerLowest: colors.latar,
+      surfaceContainerLow: colors.permukaan,
+      surfaceContainer: colors.permukaan,
+      surfaceContainerHigh: colors.permukaan2,
       surfaceContainerHighest: colors.permukaan2,
+      outline: colors.garis,
+      outlineVariant: colors.garis,
+      shadow: Colors.transparent,
+      surfaceTint: Colors.transparent,
+    );
+
+    final SystemUiOverlayStyle overlayStyle = SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: colors.latar,
+      systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
     );
 
     final ButtonStyle baseButtonStyle = ButtonStyle(
@@ -43,7 +63,12 @@ class AppTheme {
       brightness: brightness,
       fontFamily: fontFamily,
       colorScheme: colorScheme,
+      canvasColor: colors.latar,
+      cardColor: colors.permukaan,
+      dividerColor: colors.garis,
+      shadowColor: Colors.transparent,
       scaffoldBackgroundColor: colors.latar,
+      iconTheme: IconThemeData(color: colors.teks, size: 24),
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: colors.latar,
@@ -52,6 +77,30 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
+        systemOverlayStyle: overlayStyle,
+      ),
+      cardTheme: CardThemeData(
+        color: colors.permukaan,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: colors.garis),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colors.permukaan,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colors.permukaan,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
       ),
       dividerTheme: DividerThemeData(
         color: colors.garis,
@@ -72,6 +121,12 @@ class AppTheme {
           ),
         ),
       ),
+      textButtonTheme: TextButtonThemeData(
+        style: baseButtonStyle.copyWith(
+          minimumSize: const WidgetStatePropertyAll<Size>(Size(48, 48)),
+          foregroundColor: WidgetStatePropertyAll<Color>(colors.hijau),
+        ),
+      ),
       extensions: <ThemeExtension<dynamic>>[colors],
     );
   }
@@ -79,6 +134,27 @@ class AppTheme {
   static TextTheme _buildTextTheme(AppColors colors) {
     // Smallest token size is 14 per DESIGN.md legibility rules.
     const double minHeight14 = 20 / 14;
+    final TextStyle captionStyle = TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      height: minHeight14,
+      fontWeight: FontWeight.w400,
+      color: colors.teks2,
+    );
+    final TextStyle bodyStyle = TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 16,
+      height: 24 / 16,
+      fontWeight: FontWeight.w400,
+      color: colors.teks,
+    );
+    final TextStyle buttonStyle = TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 17,
+      height: 20 / 17,
+      fontWeight: FontWeight.w700,
+    );
+
     return TextTheme(
       displaySmall: TextStyle(
         fontFamily: fontFamily,
@@ -101,34 +177,14 @@ class AppTheme {
         fontWeight: FontWeight.w700,
         color: colors.teks,
       ),
-      bodyLarge: TextStyle(
-        fontFamily: fontFamily,
-        fontSize: 16,
-        height: 24 / 16,
-        fontWeight: FontWeight.w400,
-        color: colors.teks,
-      ),
-      bodyMedium: TextStyle(
-        fontFamily: fontFamily,
-        fontSize: 14,
-        height: minHeight14,
-        fontWeight: FontWeight.w400,
-        color: colors.teks2,
-      ),
-      bodySmall: TextStyle(
-        fontFamily: fontFamily,
-        fontSize: 14,
-        height: minHeight14,
-        fontWeight: FontWeight.w400,
-        color: colors.teks2,
-      ),
-      labelLarge: TextStyle(
-        fontFamily: fontFamily,
-        fontSize: 17,
-        height: 20 / 17,
-        fontWeight: FontWeight.w700,
-        color: colors.diAtasHijau,
-      ),
+      titleMedium: bodyStyle.copyWith(fontWeight: FontWeight.w700),
+      titleSmall: captionStyle.copyWith(fontWeight: FontWeight.w700, color: colors.teks),
+      bodyLarge: bodyStyle,
+      bodyMedium: captionStyle,
+      bodySmall: captionStyle,
+      labelLarge: buttonStyle,
+      labelMedium: captionStyle.copyWith(fontWeight: FontWeight.w700),
+      labelSmall: captionStyle,
     );
   }
 }

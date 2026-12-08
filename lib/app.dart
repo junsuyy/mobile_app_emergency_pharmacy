@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
@@ -30,6 +31,17 @@ class ApotekDaruratApp extends StatelessWidget {
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: ThemeMode.system,
+        builder: (BuildContext context, Widget? child) {
+          final SystemUiOverlayStyle? overlayStyle =
+              Theme.of(context).appBarTheme.systemOverlayStyle;
+          if (overlayStyle == null || child == null) {
+            return child ?? const SizedBox.shrink();
+          }
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: overlayStyle,
+            child: child,
+          );
+        },
         home: const HomeScreen(),
       ),
     );
