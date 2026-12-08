@@ -73,7 +73,7 @@ Pakai ini untuk S0-rev (bagian 4). Isi bagian dalam kurung siku sebelum menempel
 - Daftar perbaikan tambahan dari lu (dari screenshot) sudah dikerjakan dan dilaporkan satu per satu.
 - `flutter analyze` tanpa error.
 
-- [ ] Validasi di HP (terang dan gelap)  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP (terang dan gelap)  Catatan: ______  Commit: ______
 
 ### S1. Model domain (M)
 
