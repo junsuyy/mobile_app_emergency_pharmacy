@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'controllers/location_controller.dart';
 import 'controllers/medicine_search_controller.dart';
+import 'controllers/results_controller.dart';
 import 'core/app_theme.dart';
 import 'data/json_asset_data_source.dart';
 import 'data/pharmacy_repository.dart';
 import 'services/app_clock.dart';
 import 'services/location_provider.dart';
 import 'services/medicine_search_service.dart';
+import 'services/pharmacy_search_service.dart';
 import 'services/text_matcher.dart';
 import 'ui/screens/home_screen.dart';
 
@@ -18,11 +20,13 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.medicineSearchController,
     required this.locationController,
+    required this.resultsController,
     required super.child,
   });
 
   final MedicineSearchController medicineSearchController;
   final LocationController locationController;
+  final ResultsController resultsController;
 
   static AppScope of(BuildContext context) {
     final AppScope? scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -33,7 +37,8 @@ class AppScope extends InheritedWidget {
   @override
   bool updateShouldNotify(AppScope oldWidget) {
     return medicineSearchController != oldWidget.medicineSearchController ||
-        locationController != oldWidget.locationController;
+        locationController != oldWidget.locationController ||
+        resultsController != oldWidget.resultsController;
   }
 }
 
@@ -43,10 +48,12 @@ class ApotekDaruratApp extends StatefulWidget {
     super.key,
     this.searchController,
     this.locationController,
+    this.resultsController,
   });
 
   final MedicineSearchController? searchController;
   final LocationController? locationController;
+  final ResultsController? resultsController;
 
   @override
   State<ApotekDaruratApp> createState() => _ApotekDaruratAppState();
@@ -55,6 +62,7 @@ class ApotekDaruratApp extends StatefulWidget {
 class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
   MedicineSearchController? _ownedSearchController;
   LocationController? _ownedLocationController;
+  ResultsController? _ownedResultsController;
 
   MedicineSearchController get _searchController {
     return widget.searchController ?? _ownedSearchController!;
@@ -64,18 +72,26 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
     return widget.locationController ?? _ownedLocationController!;
   }
 
+  ResultsController get _resultsController {
+    return widget.resultsController ?? _ownedResultsController!;
+  }
+
   @override
   void initState() {
     super.initState();
+    final SystemClock clock = SystemClock();
+    final PharmacyRepository? sharedRepository =
+        (widget.searchController == null || widget.resultsController == null)
+            ? PharmacyRepository(
+                dataSource: JsonAssetDataSource(now: clock.now),
+              )
+            : null;
+
     if (widget.searchController == null) {
-      final SystemClock clock = SystemClock();
-      final PharmacyRepository repository = PharmacyRepository(
-        dataSource: JsonAssetDataSource(now: clock.now),
-      );
       _ownedSearchController = MedicineSearchController(
-        repository: repository,
+        repository: sharedRepository!,
         searchService: MedicineSearchService(
-          repository: repository,
+          repository: sharedRepository,
           matcher: const FuzzyMatcher(),
         ),
       )..initialize();
@@ -85,12 +101,22 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
         locationProvider: const GpsLocationProvider(),
       );
     }
+    if (widget.resultsController == null) {
+      _ownedResultsController = ResultsController(
+        repository: sharedRepository!,
+        searchService: PharmacySearchService(
+          repository: sharedRepository,
+          clock: clock,
+        ),
+      );
+    }
   }
 
   @override
   void dispose() {
     _ownedSearchController?.dispose();
     _ownedLocationController?.dispose();
+    _ownedResultsController?.dispose();
     super.dispose();
   }
 
@@ -99,6 +125,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
     return AppScope(
       medicineSearchController: _searchController,
       locationController: _locationController,
+      resultsController: _resultsController,
       child: MaterialApp(
         title: 'ApotekDarurat',
         debugShowCheckedModeBanner: false,

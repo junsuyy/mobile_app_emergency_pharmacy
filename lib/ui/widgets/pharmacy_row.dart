@@ -1,0 +1,75 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/app_colors.dart';
+import '../../domain/search_result.dart';
+import 'status_badge.dart';
+
+String formatDistanceKm(double distanceKm) {
+  return '${distanceKm.toStringAsFixed(1).replaceAll('.', ',')} km';
+}
+
+/// Inheritance: flat divider-separated list row for secondary pharmacy results without stock update times.
+class PharmacyRow extends StatelessWidget {
+  const PharmacyRow({
+    super.key,
+    required this.result,
+    required this.onTap,
+  });
+
+  final SearchResult result;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = AppColors.of(context);
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    final bool stackStatus = MediaQuery.textScalerOf(context).scale(16) >= 24;
+
+    final Widget infoColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          result.pharmacy.name,
+          style: textTheme.titleMedium?.copyWith(color: colors.teks),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${formatDistanceKm(result.distanceKm)} · ${result.pharmacy.openingHours.closingLabel()}',
+          style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
+        ),
+      ],
+    );
+
+    final StatusBadge badge = StatusBadge(
+      status: result.stockEntry.status,
+      isOpen: result.isOpen,
+    );
+
+    return InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: stackStatus
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    infoColumn,
+                    const SizedBox(height: 8),
+                    badge,
+                  ],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    Expanded(child: infoColumn),
+                    const SizedBox(width: 12),
+                    badge,
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}

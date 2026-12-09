@@ -153,7 +153,7 @@ Catatan: chip memakai kata "Lokasi Anda" untuk GPS, bukan nama area, karena nama
 - Skenario demo A dan B berjalan.
 
 **Tulis sendiri (lu):** pembanding urutan di `NearestFirstStrategy`.
-- [ ] Validasi di HP (skenario A, B)  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP (skenario A, B)  Catatan: ______  Commit: S5 Done______
 
 ### S6. Detail dan aksi (M)
 
