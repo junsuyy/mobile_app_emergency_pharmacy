@@ -263,7 +263,7 @@ Format berkas ada di `ARCHITECTURE.md` bagian 8. Tiga paket ini bukan slice kode
 - Minimal satu kelompok (zat aktif, kekuatan, bentuk sama) berisi 3 merek.
 - Delapan obat bebas bertanda `isPopular: true` untuk chip "Sering dicari".
 
-- [ ] Validasi  Catatan: ______  Commit: ______
+- [Done!]  Validasi  Catatan: ______  Commit: D2 Done______
 
 ### D3. Stok dan uji data (M)
 

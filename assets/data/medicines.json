@@ -118,5 +118,35 @@
     "category": "resep",
     "aliases": ["Sefiksim"],
     "isPopular": false
+  },
+  {
+    "id": "md13",
+    "brand": "New Diatabs",
+    "activeIngredient": "Obat diare",
+    "strength": "650 mg",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": ["Attapulgite"],
+    "isPopular": false
+  },
+  {
+    "id": "md14",
+    "brand": "Paramex",
+    "activeIngredient": "Obat flu",
+    "strength": "4 tablet",
+    "form": "Tablet",
+    "category": "bebas",
+    "aliases": ["Flu dan sakit kepala"],
+    "isPopular": false
+  },
+  {
+    "id": "md15",
+    "brand": "Amoxil",
+    "activeIngredient": "Amoxicillin",
+    "strength": "500 mg",
+    "form": "Kapsul",
+    "category": "resep",
+    "aliases": ["Amoksisilin"],
+    "isPopular": false
   }
 ]
