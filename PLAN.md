@@ -253,7 +253,7 @@ Format berkas ada di `ARCHITECTURE.md` bagian 8. Tiga paket ini bukan slice kode
 - Minimal 6 apotek 24 jam di wilayah berbeda dan minimal 4 apotek yang tutup sebelum jam 01.00.
 - Penggunaan Overpass wajar: satu kueri, hasil disimpan, tidak diulang berkali-kali.
 
-- [ ] Validasi  Catatan: ______  Commit: ______
+- [Done!] Validasi  Catatan: ______  Commit: D1 Done______
 
 ### D2. Katalog obat (S)
 

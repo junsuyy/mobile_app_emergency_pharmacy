@@ -1,0 +1,2993 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-09T02:47:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 965148761,
+  "lat": -8.7173278,
+  "lon": 115.1741456,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 1456256765,
+  "lat": -8.6889243,
+  "lon": 115.2633538,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 1512976800,
+  "lat": -8.7124348,
+  "lon": 115.1717915,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 1512978443,
+  "lat": -8.7121809,
+  "lon": 115.1723889,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 2276393531,
+  "lat": -8.6719999,
+  "lon": 115.1716608,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 2276393815,
+  "lat": -8.6721908,
+  "lon": 115.1650733,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2025-07-27",
+    "name": "Guardian",
+    "opening_hours": "Mo-Su 08:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2487421183,
+  "lat": -8.5403239,
+  "lon": 115.1263976,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Karunia"
+  }
+},
+{
+  "type": "node",
+  "id": 3219185300,
+  "lat": -8.6811517,
+  "lon": 115.1986509,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "246",
+    "addr:postcode": "80114",
+    "addr:street": "Jalan Teuku Umar",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "phone": "+62 36-1245768",
+    "source": "Survey"
+  }
+},
+{
+  "type": "node",
+  "id": 3240612144,
+  "lat": -8.4364688,
+  "lon": 115.6121111,
+  "tags": {
+    "addr:street": "Jalan Ngurah Rai",
+    "amenity": "pharmacy",
+    "name": "Apotik KSU Muda Usaha"
+  }
+},
+{
+  "type": "node",
+  "id": 3251556101,
+  "lat": -8.6752357,
+  "lon": 115.2155247,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "185",
+    "addr:street": "Jalan Diponegoro",
+    "amenity": "pharmacy",
+    "name": "Obat Murah",
+    "source": "Survey"
+  }
+},
+{
+  "type": "node",
+  "id": 3307310143,
+  "lat": -8.6612089,
+  "lon": 115.2149423,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "64",
+    "addr:street": "Jalan Diponegoro",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Raja Waras"
+  }
+},
+{
+  "type": "node",
+  "id": 3766776602,
+  "lat": -8.6533030,
+  "lon": 115.1269681,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Guardian",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3779315671,
+  "lat": -8.6773350,
+  "lon": 115.2308461,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "85",
+    "addr:street": "Jalan Tukad Yeh Aya",
+    "amenity": "pharmacy",
+    "name": "Apotik Hindi"
+  }
+},
+{
+  "type": "node",
+  "id": 3780439145,
+  "lat": -8.7029867,
+  "lon": 115.2195134,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotik Sesetan"
+  }
+},
+{
+  "type": "node",
+  "id": 3846419206,
+  "lat": -8.6363196,
+  "lon": 115.2148229,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "name": "Century"
+  }
+},
+{
+  "type": "node",
+  "id": 3848668310,
+  "lat": -8.6357673,
+  "lon": 115.2298602,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Sozo"
+  }
+},
+{
+  "type": "node",
+  "id": 3900954579,
+  "lat": -8.7330026,
+  "lon": 115.1777476,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "source": "gps"
+  }
+},
+{
+  "type": "node",
+  "id": 3904018980,
+  "lat": -8.7100605,
+  "lon": 115.1741493,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "source": "gps"
+  }
+},
+{
+  "type": "node",
+  "id": 3904018981,
+  "lat": -8.7157266,
+  "lon": 115.1739045,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "source": "gps"
+  }
+},
+{
+  "type": "node",
+  "id": 3904018993,
+  "lat": -8.7170529,
+  "lon": 115.1715035,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Royal Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 3909201930,
+  "lat": -8.7051580,
+  "lon": 115.2607552,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 3910905223,
+  "lat": -8.6280730,
+  "lon": 115.2603077,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "vivaGenerik"
+  }
+},
+{
+  "type": "node",
+  "id": 3919739720,
+  "lat": -8.6946370,
+  "lon": 115.2636902,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 3927188265,
+  "lat": -8.5174282,
+  "lon": 115.2633625,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "brand:wikipedia": "id:Kimia Farma",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4077669402,
+  "lat": -8.6991366,
+  "lon": 115.2190321,
+  "tags": {
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "name": "K24",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 4080821275,
+  "lat": -8.6782967,
+  "lon": 115.2050830,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Teuku Umar",
+    "amenity": "pharmacy",
+    "brand": "Apotek K-24",
+    "brand:wikidata": "Q56390232",
+    "healthcare": "pharmacy",
+    "name": "Apotek K-24",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 4115724439,
+  "lat": -8.6393849,
+  "lon": 115.2531361,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "opening_hours": "Mo-Su 08:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4115724441,
+  "lat": -8.6393493,
+  "lon": 115.2531866,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4171856863,
+  "lat": -8.6787204,
+  "lon": 115.2149980,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Raya Sesetan",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotik Qita"
+  }
+},
+{
+  "type": "node",
+  "id": 4171856883,
+  "lat": -8.6776144,
+  "lon": 115.2154240,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Raya Sesetan",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "name": "Apotik Sehat"
+  }
+},
+{
+  "type": "node",
+  "id": 4171857368,
+  "lat": -8.6848074,
+  "lon": 115.2157519,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Raya Sesetan",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotik Karya Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4177730870,
+  "lat": -8.7850063,
+  "lon": 115.1876955,
+  "tags": {
+    "addr:city": "Jimbaran, Bali",
+    "addr:housenumber": "3",
+    "addr:postcode": "80362",
+    "addr:street": "Jl. Batur Raya, Block A",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "drive_through": "yes",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "phone": "+62 361 8479785"
+  }
+},
+{
+  "type": "node",
+  "id": 4198906591,
+  "lat": -8.6306227,
+  "lon": 115.2238862,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Nangka",
+    "amenity": "pharmacy",
+    "name": "K24"
+  }
+},
+{
+  "type": "node",
+  "id": 4219293657,
+  "lat": -8.6765919,
+  "lon": 115.2168765,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "29",
+    "addr:street": "Jalan Waturenggong",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "name": "Apotik Setia Kawan",
+    "opening_hours": "Mo-Su 09:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4219293804,
+  "lat": -8.6768809,
+  "lon": 115.2169900,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Waturenggong",
+    "amenity": "pharmacy",
+    "name": "Apotik Sekar Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4219293841,
+  "lat": -8.6742730,
+  "lon": 115.2152586,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "210A",
+    "addr:street": "Jalan Diponegoro",
+    "amenity": "pharmacy",
+    "name": "Asia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4236778215,
+  "lat": -8.6818756,
+  "lon": 115.1935932,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "38A-B",
+    "addr:postcode": "80112",
+    "addr:street": "Jalan Teuku Umar Barat",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotik Puri Andika",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4236778252,
+  "lat": -8.6819466,
+  "lon": 115.1924768,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "21",
+    "addr:street": "Jalan Teuku Umar Barat",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotik Sekar",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4258364689,
+  "lat": -8.8047449,
+  "lon": 115.1594802,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4267681303,
+  "lat": -8.6178895,
+  "lon": 115.1960195,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Cokroaminoto",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4267788987,
+  "lat": -8.7246487,
+  "lon": 115.1736847,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Kuta Raya",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 4267877386,
+  "lat": -8.7659732,
+  "lon": 115.1782724,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4275635929,
+  "lat": -8.6388134,
+  "lon": 115.2066178,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "K24",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 4278133944,
+  "lat": -8.6607192,
+  "lon": 115.1985805,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Gunung Rinjani",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotik K24",
+    "opening_hours": "24/7",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4283966875,
+  "lat": -8.4476343,
+  "lon": 115.6161819,
+  "tags": {
+    "addr:city": "Amlapura",
+    "addr:housenumber": "55",
+    "addr:street": "Jalan Gajah Mada",
+    "amenity": "pharmacy",
+    "name": "Toko Obat Himalayan"
+  }
+},
+{
+  "type": "node",
+  "id": 4283967071,
+  "lat": -8.4481358,
+  "lon": 115.6162125,
+  "tags": {
+    "addr:city": "Amlapura",
+    "addr:housenumber": "65",
+    "addr:street": "Jalan Gajah Mada",
+    "amenity": "pharmacy",
+    "name": "Mega Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4290229356,
+  "lat": -8.4455131,
+  "lon": 115.6026868,
+  "tags": {
+    "addr:city": "Amlapura",
+    "addr:housenumber": "274",
+    "addr:street": "Jalan Untung Surapati",
+    "amenity": "pharmacy",
+    "name": "Kasih Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4407829591,
+  "lat": -8.6739482,
+  "lon": 115.5590844,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Toko Obat"
+  }
+},
+{
+  "type": "node",
+  "id": 4409389705,
+  "lat": -8.6899482,
+  "lon": 115.2263960,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "99X",
+    "addr:postcode": "80224",
+    "addr:street": "Tukad Pakerisan",
+    "amenity": "pharmacy",
+    "name": "Apotek Kimia Farma Tukad Pakerisan",
+    "phone": "+62 36-14742925"
+  }
+},
+{
+  "type": "node",
+  "id": 4414131115,
+  "lat": -8.7668552,
+  "lon": 115.1781333,
+  "tags": {
+    "addr:city": "Jimbaran",
+    "addr:housenumber": "89",
+    "addr:postcode": "80361",
+    "addr:street": "Jalan Bypass Ngurah Rai",
+    "amenity": "pharmacy",
+    "branch": "By Pass Ngurah Rai",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "phone": "+62 361 774118"
+  }
+},
+{
+  "type": "node",
+  "id": 4423613534,
+  "lat": -8.6485241,
+  "lon": 115.2366038,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan WR Supratman",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "name": "Apotik Multifarma"
+  }
+},
+{
+  "type": "node",
+  "id": 4423670590,
+  "lat": -8.1246721,
+  "lon": 115.3383676,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4430893489,
+  "lat": -8.7219544,
+  "lon": 115.1785030,
+  "tags": {
+    "addr:city": "Kuta",
+    "addr:street": "Jalan Raya Kuta",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4438497746,
+  "lat": -8.6394109,
+  "lon": 115.2042881,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "154",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "brand:wikipedia": "id:Kimia Farma",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4446961581,
+  "lat": -8.7381359,
+  "lon": 115.1681274,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "brand:wikipedia": "en:Kimia Farma",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4457710289,
+  "lat": -8.5501155,
+  "lon": 115.1702000,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apteka",
+    "name:ru": "Аптека"
+  }
+},
+{
+  "type": "node",
+  "id": 4467738297,
+  "lat": -8.5158487,
+  "lon": 115.2600787,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "brand:wikipedia": "en:Kimia Farma",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4467738304,
+  "lat": -8.4996900,
+  "lon": 115.1845363,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4467738318,
+  "lat": -8.1963072,
+  "lon": 114.9346188,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Mulia farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4467738711,
+  "lat": -8.1466889,
+  "lon": 114.6595518,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4467738715,
+  "lat": -8.2007039,
+  "lon": 114.8240679,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4467739104,
+  "lat": -8.3258712,
+  "lon": 115.1855939,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4580717198,
+  "lat": -8.8164503,
+  "lon": 115.0932198,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek pharmacy",
+    "name:es": "Apotek pharmacy",
+    "opening_hours": "Mo-Su 08:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4593508794,
+  "lat": -8.5218186,
+  "lon": 115.2682776,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotik kimia farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4625006080,
+  "lat": -8.6944912,
+  "lon": 115.1879102,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "497B",
+    "addr:street": "Jalan Imam Bonjol",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotik Kita Bersama"
+  }
+},
+{
+  "type": "node",
+  "id": 4663057810,
+  "lat": -8.6909914,
+  "lon": 115.1677416,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 4693173590,
+  "lat": -8.7962782,
+  "lon": 115.2193818,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4693187489,
+  "lat": -8.7987744,
+  "lon": 115.2226790,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Eka Wisadha"
+  }
+},
+{
+  "type": "node",
+  "id": 4696826701,
+  "lat": -8.5079947,
+  "lon": 115.2650887,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Guardian Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4747917122,
+  "lat": -8.1249344,
+  "lon": 115.0685194,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Amalia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 4812537021,
+  "lat": -8.5330809,
+  "lon": 115.2437207,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 4895544496,
+  "lat": -8.5373042,
+  "lon": 115.3230656,
+  "tags": {
+    "addr:city": "Gianyar",
+    "addr:street": "Jalan Ciung Wanara",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotik 8 Jaya",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 4903728656,
+  "lat": -8.7836324,
+  "lon": 115.1716539,
+  "tags": {
+    "addr:city": "Jimbaran",
+    "addr:housenumber": "100K",
+    "addr:street": "Jalan Uluwatu 2",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotik Rahayu Asih"
+  }
+},
+{
+  "type": "node",
+  "id": 4905042098,
+  "lat": -8.7810639,
+  "lon": 115.1763152,
+  "tags": {
+    "addr:city": "Jimbaran",
+    "addr:street": "Jalan Uluwatu 2",
+    "amenity": "pharmacy",
+    "brand": "Apotek K-24",
+    "brand:wikidata": "Q56390232",
+    "healthcare": "pharmacy",
+    "name": "Apotek K-24",
+    "opening_hours": "24/7",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5026076826,
+  "lat": -8.6597124,
+  "lon": 115.1398245,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Guardian",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5026104121,
+  "lat": -8.5119805,
+  "lon": 115.2609825,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Guardian pharmacy",
+    "opening_hours": "Mo-Su,PH 08:00-22:00",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5047603618,
+  "lat": -8.5057007,
+  "lon": 115.2598534,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 5050881921,
+  "lat": -8.7758350,
+  "lon": 115.1712157,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 5104442827,
+  "lat": -8.6373037,
+  "lon": 115.1762490,
+  "tags": {
+    "addr:city": "Kerobokan",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "name": "Apotik Hannah",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5104442927,
+  "lat": -8.6369042,
+  "lon": 115.1961431,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "name": "Apotik Mulia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 5104495419,
+  "lat": -8.6580689,
+  "lon": 115.1911819,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Mahendradatta",
+    "amenity": "pharmacy",
+    "name": "Apotik Letizia",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5246521830,
+  "lat": -8.6691690,
+  "lon": 115.1466883,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5246521854,
+  "lat": -8.7450228,
+  "lon": 115.1627587,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 5334459422,
+  "lat": -8.6765089,
+  "lon": 115.4914600,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5422061783,
+  "lat": -8.6229389,
+  "lon": 115.2566364,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5456218854,
+  "lat": -8.7207063,
+  "lon": 115.1718536,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "highway": "emergency_access_point",
+    "name": "Chemist"
+  }
+},
+{
+  "type": "node",
+  "id": 5568411238,
+  "lat": -8.6894965,
+  "lon": 115.1675136,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Guardian Pharmacy",
+    "opening_hours": "Mo-Su 08:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5568555372,
+  "lat": -8.6938412,
+  "lon": 115.1680936,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Guardian Pharmacy",
+    "name:de": "Guardian Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5599579522,
+  "lat": -8.7152511,
+  "lon": 115.1738942,
+  "tags": {
+    "addr:city": "Badung",
+    "addr:district": "Kuta",
+    "addr:street": "Jalan Raya Legian",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5653579541,
+  "lat": -8.6569188,
+  "lon": 115.1472793,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5655030615,
+  "lat": -8.6576574,
+  "lon": 115.1470885,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 5658156145,
+  "lat": -8.8018535,
+  "lon": 115.2322935,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian",
+    "opening_hours": "Mo-Su 09:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5658157604,
+  "lat": -8.8018658,
+  "lon": 115.2293318,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "healthcare": "pharmacy",
+    "name": "Guardian",
+    "opening_hours": "Mo-Su 09:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5795845454,
+  "lat": -8.8049722,
+  "lon": 115.1593669,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Аптека",
+    "opening_hours": "Fr 09:00-22:00; Su-Th 08:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5809657053,
+  "lat": -8.8195158,
+  "lon": 115.1525888,
+  "tags": {
+    "amenity": "pharmacy",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5926516527,
+  "lat": -8.5384744,
+  "lon": 115.3953434,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6259378800,
+  "lat": -8.7920284,
+  "lon": 115.1533849,
+  "tags": {
+    "addr:city": "Jimbaran",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6326673387,
+  "lat": -8.8184613,
+  "lon": 115.1536713,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia Farma Apotek",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6328171886,
+  "lat": -8.8069409,
+  "lon": 115.1589748,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6351454587,
+  "lat": -8.5810021,
+  "lon": 115.2777724,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6460725276,
+  "lat": -8.7717489,
+  "lon": 115.1730895,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Uluwatu",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 6579738087,
+  "lat": -8.5319233,
+  "lon": 115.5075242,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Tantra Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 6585496085,
+  "lat": -8.7116432,
+  "lon": 115.1769645,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6650774087,
+  "lat": -8.7745710,
+  "lon": 115.2225795,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia farma",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6704967520,
+  "lat": -8.5073384,
+  "lon": 115.2591251,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "node",
+  "id": 6715830479,
+  "lat": -8.5086825,
+  "lon": 115.2616968,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Guardian Pharmacy",
+    "not:brand:wikidata": "Q63371124"
+  }
+},
+{
+  "type": "node",
+  "id": 6718195623,
+  "lat": -8.6486693,
+  "lon": 115.1618688,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Guardian Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6720463911,
+  "lat": -8.5180875,
+  "lon": 115.2616287,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "brand:wikipedia": "ms:Guardian Malaysia",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Guardian",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6869904852,
+  "lat": -8.6068971,
+  "lon": 115.2528633,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6869934063,
+  "lat": -8.5280812,
+  "lon": 115.2462088,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6875238669,
+  "lat": -8.7246414,
+  "lon": 115.1742858,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 6875262818,
+  "lat": -8.6458405,
+  "lon": 115.1620173,
+  "tags": {
+    "amenity": "pharmacy",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7431937279,
+  "lat": -8.6748147,
+  "lon": 115.2134956,
+  "tags": {
+    "addr:city": "Denpasar",
+    "amenity": "pharmacy",
+    "name": "Apotek Vita Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 7432021351,
+  "lat": -8.6737766,
+  "lon": 115.2156132,
+  "tags": {
+    "addr:city": "Denpasar",
+    "amenity": "pharmacy",
+    "name": "Apotek Sinar Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 8015754185,
+  "lat": -8.6586616,
+  "lon": 115.1398895,
+  "tags": {
+    "addr:street": "Jalan Pantai Berawa",
+    "amenity": "pharmacy",
+    "name": "Kimia Pharma"
+  }
+},
+{
+  "type": "node",
+  "id": 9465098508,
+  "lat": -8.5088419,
+  "lon": 115.2680914,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 9803300032,
+  "lat": -8.6614059,
+  "lon": 115.1670966,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek Mukjizat Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 9916430690,
+  "lat": -8.6839445,
+  "lon": 115.1570507,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Guardian Seminyak Square"
+  }
+},
+{
+  "type": "node",
+  "id": 9916498851,
+  "lat": -8.6900602,
+  "lon": 115.1729717,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 9916499679,
+  "lat": -8.6948140,
+  "lon": 115.1681657,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Kimia Farma Raya Seminyaka"
+  }
+},
+{
+  "type": "node",
+  "id": 9916521074,
+  "lat": -8.6909981,
+  "lon": 115.1647351,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia Farma Apotek Camplung Tanduk"
+  }
+},
+{
+  "type": "node",
+  "id": 9917338744,
+  "lat": -8.6836215,
+  "lon": 115.1566223,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Watsons - Bali Seminyak Square"
+  }
+},
+{
+  "type": "node",
+  "id": 9932810036,
+  "lat": -8.6818423,
+  "lon": 115.1652993,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek Murah"
+  }
+},
+{
+  "type": "node",
+  "id": 9932813264,
+  "lat": -8.6819826,
+  "lon": 115.1672569,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek Nadi Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 9933092913,
+  "lat": -8.6880339,
+  "lon": 115.1674892,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Healing Pharmacy Health & Beauty Seminyak"
+  }
+},
+{
+  "type": "node",
+  "id": 9933344228,
+  "lat": -8.6990947,
+  "lon": 115.1694077,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Legian Farma Apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 9960933341,
+  "lat": -8.6894357,
+  "lon": 115.1674218,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Guardian - Bali Warung Made Seminyak (6445)"
+  }
+},
+{
+  "type": "node",
+  "id": 9969092917,
+  "lat": -8.6288222,
+  "lon": 115.1497017,
+  "tags": {
+    "amenity": "pharmacy",
+    "name:de": "Tennisplatz"
+  }
+},
+{
+  "type": "node",
+  "id": 10706259130,
+  "lat": -8.6539386,
+  "lon": 115.1265536,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Apotek",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "check_date": "2023-12-10",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Kimia Farma",
+    "name:id": "Kimia Farma",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10706286030,
+  "lat": -8.7998263,
+  "lon": 115.2176899,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Siligita",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 10706435736,
+  "lat": -8.7895343,
+  "lon": 115.1770122,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Apotek Jimbaran",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 10706454891,
+  "lat": -8.7955943,
+  "lon": 115.1619159,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Jaya Mahe Apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 10801036504,
+  "lat": -8.4286565,
+  "lon": 115.1441680,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 10801075000,
+  "lat": -8.4714268,
+  "lon": 115.1370883,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 10801087932,
+  "lat": -8.5329494,
+  "lon": 115.1273445,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 10965545173,
+  "lat": -8.3446475,
+  "lon": 115.6143925,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 10973997494,
+  "lat": -8.1566975,
+  "lon": 115.0432813,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11652416069,
+  "lat": -8.3356911,
+  "lon": 115.6486707,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11710169060,
+  "lat": -8.5678460,
+  "lon": 115.3847932,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Lepan Medika"
+  }
+},
+{
+  "type": "node",
+  "id": 11710792957,
+  "lat": -8.7834287,
+  "lon": 115.1664981,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2024-03-03",
+    "healthcare": "pharmacy",
+    "name": "Lumia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 11736466369,
+  "lat": -8.6744854,
+  "lon": 115.5615756,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11736486269,
+  "lat": -8.6735808,
+  "lon": 115.5601949,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11768390371,
+  "lat": -8.6774848,
+  "lon": 115.2586649,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 11840768011,
+  "lat": -8.7986046,
+  "lon": 115.1605210,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek Bhakti Widya Farma (BWF) 01 Bekul"
+  }
+},
+{
+  "type": "node",
+  "id": 11957665156,
+  "lat": -8.6977420,
+  "lon": 115.4492745,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11958393475,
+  "lat": -8.6684924,
+  "lon": 115.4503115,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12041381647,
+  "lat": -8.5148324,
+  "lon": 115.2603362,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 12168154492,
+  "lat": -8.5387575,
+  "lon": 115.3953415,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 12169637131,
+  "lat": -8.7036875,
+  "lon": 115.2578775,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Sanur Indah Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 12169668352,
+  "lat": -8.6290237,
+  "lon": 115.2240877,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 12247354773,
+  "lat": -8.1640484,
+  "lon": 115.1780131,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12317605347,
+  "lat": -8.6313210,
+  "lon": 115.1945277,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimiafarma"
+  }
+},
+{
+  "type": "node",
+  "id": 12317655169,
+  "lat": -8.6361017,
+  "lon": 115.1927471,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Kimia Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 12317660918,
+  "lat": -8.6745585,
+  "lon": 115.2187345,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia farma"
+  }
+},
+{
+  "type": "node",
+  "id": 12452392071,
+  "lat": -8.6471839,
+  "lon": 115.1250204,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "check_date": "2024-12-26",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "level": "0",
+    "name": "Guardian",
+    "name:en": "Guardian",
+    "opening_hours": "08:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12468698411,
+  "lat": -8.1998905,
+  "lon": 114.8240878,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12468698413,
+  "lat": -8.1588857,
+  "lon": 114.7182234,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12468701502,
+  "lat": -8.3338226,
+  "lon": 115.6407404,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12570542959,
+  "lat": -8.6492215,
+  "lon": 115.2655494,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12995413547,
+  "lat": -8.6344336,
+  "lon": 115.2317556,
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:province": "Bali",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "dispensing": "no",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Guardian",
+    "opening_hours": "Mo-Fr 10:00-22:00; Sa-Su 10:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13016415376,
+  "lat": -8.4524763,
+  "lon": 115.6025134,
+  "tags": {
+    "addr:city": "Kab. Karangasem",
+    "addr:district": "Kec. Karangasem",
+    "addr:province": "Bali",
+    "addr:street": "Jalan Panglima Besar Sudirman",
+    "addr:subdistrict": "Subagan",
+    "amenity": "pharmacy",
+    "brand": "Apotek K-24",
+    "brand:wikidata": "Q56390232",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apotek K-24",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 13271448802,
+  "lat": -8.7151893,
+  "lon": 115.1723173,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 13305670012,
+  "lat": -8.6547133,
+  "lon": 115.2091315,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Karya Farma"
+  }
+},
+{
+  "type": "node",
+  "id": 13437165247,
+  "lat": -8.6406807,
+  "lon": 115.1433887,
+  "tags": {
+    "addr:street": "Jalan Pantai Batu Bolong",
+    "amenity": "pharmacy",
+    "name": "FarmaKu",
+    "source": "Mapillary"
+  }
+},
+{
+  "type": "node",
+  "id": 13542381703,
+  "lat": -8.6553480,
+  "lon": 115.1317707,
+  "tags": {
+    "addr:street": "Jalan Pantai Batu Bolong",
+    "amenity": "pharmacy",
+    "name": "Semeton Pharmacy",
+    "source": "Mapillary"
+  }
+},
+{
+  "type": "node",
+  "id": 13542381862,
+  "lat": -8.6490900,
+  "lon": 115.1379492,
+  "tags": {
+    "addr:street": "Jalan Pantai Batu Bolong",
+    "amenity": "pharmacy",
+    "name": "Apotek Ganesh",
+    "source": "Mapillary"
+  }
+},
+{
+  "type": "node",
+  "id": 13649568680,
+  "lat": -8.8133549,
+  "lon": 115.1131725,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "911 Medical Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 13715984902,
+  "lat": -8.2239174,
+  "lon": 115.2508123,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2026-04-08",
+    "healthcare": "pharmacy",
+    "name": "Praktek Apoteker Medika"
+  }
+},
+{
+  "type": "node",
+  "id": 13716010501,
+  "lat": -8.5182438,
+  "lon": 115.2395541,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2026-04-08",
+    "healthcare": "pharmacy",
+    "name": "Apoteker"
+  }
+},
+{
+  "type": "node",
+  "id": 13882022418,
+  "lat": -8.5094885,
+  "lon": 115.5690811,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 13882024473,
+  "lat": -8.5089808,
+  "lon": 115.5683901,
+  "tags": {
+    "amenity": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 13991959901,
+  "lat": -8.7119980,
+  "lon": 115.1736660,
+  "tags": {
+    "addr:city": "Badung",
+    "addr:district": "Kuta",
+    "addr:province": "Bali",
+    "addr:street": "jalan pattimura",
+    "addr:subdistrict": "Legian",
+    "amenity": "pharmacy",
+    "name": "Apotek Raja Farma 777"
+  }
+},
+{
+  "type": "node",
+  "id": 14000606541,
+  "lat": -8.6730701,
+  "lon": 115.1503560,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "bagus Farma apotek"
+  }
+},
+{
+  "type": "node",
+  "id": 14014620201,
+  "lat": -8.8296945,
+  "lon": 115.1360130,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "kimia farma"
+  }
+},
+{
+  "type": "node",
+  "id": 14059320055,
+  "lat": -8.7054895,
+  "lon": 115.2546669,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "kimia farma"
+  }
+},
+{
+  "type": "node",
+  "id": 14059749427,
+  "lat": -8.7055632,
+  "lon": 115.2536389,
+  "tags": {
+    "amenity": "pharmacy",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 14062273268,
+  "lat": -8.7048297,
+  "lon": 115.2595582,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apotek Gopa Medical"
+  }
+},
+{
+  "type": "node",
+  "id": 14062273604,
+  "lat": -8.7033490,
+  "lon": 115.2609419,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Indobat"
+  }
+},
+{
+  "type": "node",
+  "id": 14107329601,
+  "lat": -8.4648982,
+  "lon": 115.6098806,
+  "tags": {
+    "addr:city": "Kab. Karangasem",
+    "addr:district": "Subagan",
+    "addr:postcode": "80813",
+    "addr:province": "Bali",
+    "addr:street": "Jalan Ahmad Yani",
+    "amenity": "pharmacy",
+    "check_date": "2026-08-20",
+    "check_date:opening_hours": "2026-08-20",
+    "contact:facebook": "apotekkuofficial",
+    "contact:instagram": "apotekkuofficial",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "email": "apotekkukarangasem01@gmail.com",
+    "healthcare": "pharmacy",
+    "name": "Apotekku",
+    "opening_hours": "24/7",
+    "phone": "+6281138318488",
+    "website": "http://apotekku.com"
+  }
+},
+{
+  "type": "node",
+  "id": 14152562901,
+  "lat": -8.5412848,
+  "lon": 115.3267116,
+  "tags": {
+    "addr:housenumber": "41",
+    "addr:street": "Jalan I. Gusti Ngurah Rai",
+    "amenity": "pharmacy",
+    "check_date": "2026-09-05",
+    "check_date:opening_hours": "2026-09-05",
+    "healthcare": "pharmacy",
+    "name": "Miar Medika",
+    "opening_hours": "Mo-Su 08:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14152594701,
+  "lat": -8.5393717,
+  "lon": 115.3222979,
+  "tags": {
+    "addr:street": "Jalan Ciung Wanara",
+    "amenity": "pharmacy",
+    "check_date": "2026-09-05",
+    "check_date:opening_hours": "2026-09-05",
+    "healthcare": "pharmacy",
+    "name": "Apotekku",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 14211053309,
+  "lat": -8.8113876,
+  "lon": 115.2243619,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 311207282,
+  "center": {
+    "lat": -8.7919759,
+    "lon": 115.1778678
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Pharmacy Education Building of Udayana"
+  }
+},
+{
+  "type": "way",
+  "id": 311364694,
+  "center": {
+    "lat": -8.6699423,
+    "lon": 115.2159628
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "125",
+    "addr:street": "Jalan Diponegoro",
+    "amenity": "pharmacy",
+    "amenity_1": "clinic",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "building": "yes",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma",
+    "opening_hours": "24/7",
+    "operator": "PT Kimia Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 321257231,
+  "center": {
+    "lat": -8.6773767,
+    "lon": 115.2114837
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Komodo",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Apotek Rahayu",
+    "source": "Survey"
+  }
+},
+{
+  "type": "way",
+  "id": 362938195,
+  "center": {
+    "lat": -8.6728999,
+    "lon": 115.2229890
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Raya Puputan",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "Apotik Anugerah"
+  }
+},
+{
+  "type": "way",
+  "id": 363142308,
+  "center": {
+    "lat": -8.6489191,
+    "lon": 115.2237392
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Cempaka",
+    "name:en": "Cempaka Chemist Store"
+  }
+},
+{
+  "type": "way",
+  "id": 367257207,
+  "center": {
+    "lat": -8.6748044,
+    "lon": 115.2155682
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Diponegoro",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Anugerah"
+  }
+},
+{
+  "type": "way",
+  "id": 372062958,
+  "center": {
+    "lat": -8.6490061,
+    "lon": 115.2208278
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Pattimura",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "Kimia Farma",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "way",
+  "id": 372062961,
+  "center": {
+    "lat": -8.6490396,
+    "lon": 115.2204548
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Pattimura",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Anugrah"
+  }
+},
+{
+  "type": "way",
+  "id": 372129636,
+  "center": {
+    "lat": -8.6513455,
+    "lon": 115.2171704
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Veteran",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Sumber Bahagia"
+  }
+},
+{
+  "type": "way",
+  "id": 373180006,
+  "center": {
+    "lat": -8.6523666,
+    "lon": 115.1991027
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Gunung Agung",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Gunung Agung"
+  }
+},
+{
+  "type": "way",
+  "id": 373180008,
+  "center": {
+    "lat": -8.6524721,
+    "lon": 115.2020677
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Gunung Agung",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "Kimia Farma",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "way",
+  "id": 375048187,
+  "center": {
+    "lat": -8.6596061,
+    "lon": 115.2029246
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Gunung Batukaru",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "building": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 375215751,
+  "center": {
+    "lat": -8.6492350,
+    "lon": 115.2288478
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Sad Dasa"
+  }
+},
+{
+  "type": "way",
+  "id": 379900680,
+  "center": {
+    "lat": -8.6437092,
+    "lon": 115.2492252
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "256",
+    "addr:street": "Jalan WR Supratman",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Griya Usadha"
+  }
+},
+{
+  "type": "way",
+  "id": 395858333,
+  "center": {
+    "lat": -8.6797542,
+    "lon": 115.1643100
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Semeton Pharmacy"
+  }
+},
+{
+  "type": "way",
+  "id": 419628492,
+  "center": {
+    "lat": -8.6355155,
+    "lon": 115.2209415
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "Anugerah",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 419639245,
+  "center": {
+    "lat": -8.6357420,
+    "lon": 115.2245152
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "239XX",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "Apotik Nita Anandi"
+  }
+},
+{
+  "type": "way",
+  "id": 421587903,
+  "center": {
+    "lat": -8.6819443,
+    "lon": 115.2534616
+  },
+  "tags": {
+    "addr:city": "Sanur",
+    "addr:housenumber": "10",
+    "addr:postcode": "80228",
+    "addr:street": "Danau Buyan",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Sanur"
+  }
+},
+{
+  "type": "way",
+  "id": 422210239,
+  "center": {
+    "lat": -8.6929734,
+    "lon": 115.2262842
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Tukad Pakerisan",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "drive_through": "no",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 424026229,
+  "center": {
+    "lat": -8.7659667,
+    "lon": 115.1781832
+  },
+  "tags": {
+    "addr:city": "Jimbaran",
+    "addr:street": "Jalan Bypass Ngurah Rai",
+    "amenity": "pharmacy",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 428482519,
+  "center": {
+    "lat": -8.6337103,
+    "lon": 115.2064396
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan H.O.S. Cokroaminoto",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Apotik Ada"
+  }
+},
+{
+  "type": "way",
+  "id": 428723486,
+  "center": {
+    "lat": -8.6734611,
+    "lon": 115.2073422
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Pulau Nusakambangan",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Apotik Hatta"
+  }
+},
+{
+  "type": "way",
+  "id": 429282174,
+  "center": {
+    "lat": -8.4369586,
+    "lon": 115.6121816
+  },
+  "tags": {
+    "addr:city": "Amlapura",
+    "addr:street": "Jalan Ngurah Rai",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Nugraha Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 429436256,
+  "center": {
+    "lat": -8.4504076,
+    "lon": 115.6055478
+  },
+  "tags": {
+    "addr:city": "Amlapura",
+    "addr:housenumber": "46B",
+    "addr:street": "Jalan Panglima Besar Sudirman",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Mitra Rahayu Medika"
+  }
+},
+{
+  "type": "way",
+  "id": 429436287,
+  "center": {
+    "lat": -8.4496489,
+    "lon": 115.6065837
+  },
+  "tags": {
+    "addr:city": "Amlapura",
+    "addr:street": "Jalan Panglima Besar Sudirman",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Nugraha Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 448761402,
+  "center": {
+    "lat": -8.6374196,
+    "lon": 115.1992326
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Bypass Gatot Subroto",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Pandu Medika"
+  }
+},
+{
+  "type": "way",
+  "id": 461684673,
+  "center": {
+    "lat": -8.6745329,
+    "lon": 115.2299572
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "7X",
+    "addr:street": "Tukad Musi",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Shtira Dipa"
+  }
+},
+{
+  "type": "way",
+  "id": 476960464,
+  "center": {
+    "lat": -8.1328819,
+    "lon": 115.0601822
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 486092042,
+  "center": {
+    "lat": -8.6941096,
+    "lon": 115.2187090
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "429",
+    "addr:street": "Jalan Raya Sesetan",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Endika Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 492726545,
+  "center": {
+    "lat": -8.6791446,
+    "lon": 115.2583625
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:housenumber": "232",
+    "addr:street": "Jalan Bypass Ngurah Rai",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "check_date": "2025-07-30",
+    "name": "Kimia Farma",
+    "roof:colour": "orange",
+    "roof:material": "roof_tiles",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 496241466,
+  "center": {
+    "lat": -8.5404879,
+    "lon": 115.3223038
+  },
+  "tags": {
+    "addr:city": "Gianyar",
+    "addr:street": "Jalan Ciung Wanara",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Apotik Herba"
+  }
+},
+{
+  "type": "way",
+  "id": 511082976,
+  "center": {
+    "lat": -8.1962283,
+    "lon": 114.9346812
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik"
+  }
+},
+{
+  "type": "way",
+  "id": 522871646,
+  "center": {
+    "lat": -8.6347678,
+    "lon": 115.1754418
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Dalung",
+    "brand": "Kimia Farma",
+    "brand:wikidata": "Q11264892",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Kimia Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 524545385,
+  "center": {
+    "lat": -8.6578602,
+    "lon": 115.1912049
+  },
+  "tags": {
+    "addr:city": "Denpasar",
+    "addr:street": "Jalan Mahendradatta",
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik Balimed",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 541213329,
+  "center": {
+    "lat": -8.5411046,
+    "lon": 115.3948518
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "dispensing": "yes",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "way",
+  "id": 559671772,
+  "center": {
+    "lat": -8.1906951,
+    "lon": 114.9654495
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik"
+  }
+},
+{
+  "type": "way",
+  "id": 560911349,
+  "center": {
+    "lat": -8.1929342,
+    "lon": 114.9349016
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik"
+  }
+},
+{
+  "type": "way",
+  "id": 565183841,
+  "center": {
+    "lat": -8.6897691,
+    "lon": 115.1674182
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Watsons Pharmacy"
+  }
+},
+{
+  "type": "way",
+  "id": 565191013,
+  "center": {
+    "lat": -8.6937948,
+    "lon": 115.1679537
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Guardian Pharmacy Raya Seminyak"
+  }
+},
+{
+  "type": "way",
+  "id": 565273691,
+  "center": {
+    "lat": -8.7011493,
+    "lon": 115.1765813
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Healthcare Kimia Farmaa"
+  }
+},
+{
+  "type": "way",
+  "id": 594294564,
+  "center": {
+    "lat": -8.6839021,
+    "lon": 115.1614139
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "healthcare": "pharmacy",
+    "name": "Guardian Pharmacy"
+  }
+},
+{
+  "type": "way",
+  "id": 594362901,
+  "center": {
+    "lat": -8.6822120,
+    "lon": 115.1643605
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotek Kimia Farma 232 Seminyak"
+  }
+},
+{
+  "type": "way",
+  "id": 594764996,
+  "center": {
+    "lat": -8.1198960,
+    "lon": 115.0921573
+  },
+  "tags": {
+    "addr:city": "Buleleng",
+    "amenity": "pharmacy",
+    "building": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apotek Mulia Farma 2"
+  }
+},
+{
+  "type": "way",
+  "id": 594765000,
+  "center": {
+    "lat": -8.1203180,
+    "lon": 115.0922175
+  },
+  "tags": {
+    "addr:city": "Buleleng",
+    "amenity": "pharmacy",
+    "building": "pharmacy",
+    "name": "Apotek Medika"
+  }
+},
+{
+  "type": "way",
+  "id": 598088307,
+  "center": {
+    "lat": -8.5784376,
+    "lon": 115.1814878
+  },
+  "tags": {
+    "addr:city": "Badung",
+    "addr:full": "Jalan Raya Abianbase, Kapal-Mengwi Badung",
+    "amenity": "pharmacy",
+    "building": "pharmacy",
+    "name": "Apotek Mita Farma"
+  }
+},
+{
+  "type": "way",
+  "id": 598088331,
+  "center": {
+    "lat": -8.5786448,
+    "lon": 115.1814361
+  },
+  "tags": {
+    "addr:city": "Badung",
+    "amenity": "pharmacy",
+    "building": "pharmacy",
+    "name": "Apotek Setia"
+  }
+},
+{
+  "type": "way",
+  "id": 873732193,
+  "center": {
+    "lat": -8.5087591,
+    "lon": 115.2680467
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Ubud",
+    "brand": "Guardian",
+    "brand:wikidata": "Q63371124",
+    "brand:wikipedia": "ms:Guardian Malaysia",
+    "building": "yes",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Guardian"
+  }
+},
+{
+  "type": "way",
+  "id": 1082017950,
+  "center": {
+    "lat": -8.6969939,
+    "lon": 115.1688371
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotek Kimia Farma Double Six"
+  }
+},
+{
+  "type": "way",
+  "id": 1091153160,
+  "center": {
+    "lat": -8.6373138,
+    "lon": 115.1761944
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "landuse": "retail"
+  }
+},
+{
+  "type": "way",
+  "id": 1092503398,
+  "center": {
+    "lat": -8.6315174,
+    "lon": 115.1686051
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "landuse": "retail"
+  }
+},
+{
+  "type": "way",
+  "id": 1092503464,
+  "center": {
+    "lat": -8.6327876,
+    "lon": 115.1704348
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "landuse": "retail"
+  }
+},
+{
+  "type": "way",
+  "id": 1092503491,
+  "center": {
+    "lat": -8.6305488,
+    "lon": 115.1722996
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "landuse": "retail"
+  }
+},
+{
+  "type": "way",
+  "id": 1285042527,
+  "center": {
+    "lat": -8.1935122,
+    "lon": 114.9242167
+  },
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "yes",
+    "name": "Apotik"
+  }
+}
+
+  ]
+}

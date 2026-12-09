@@ -4,32 +4,539 @@
     "name": "Apotek Sehat 1",
     "address": "Jl. Danau Tamblingan No. 12, Sanur",
     "phone": "+62361000101",
-    "lat": -8.6750,
-    "lng": 115.2611,
-    "hours": { "is24h": true, "open": null, "close": null },
+    "lat": -8.6774848,
+    "lng": 115.2586649,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
     "region": "Denpasar",
     "isSynthetic": false
   },
   {
     "id": "ph02",
     "name": "Apotek Sehat 2",
-    "address": "Jl. Teuku Umar No. 45, Denpasar",
+    "address": "Jl. Veteran No. 18, Denpasar",
     "phone": "+62361000102",
-    "lat": -8.6680,
-    "lng": 115.2060,
-    "hours": { "is24h": false, "open": "08:00", "close": "22:00" },
+    "lat": -8.6513455,
+    "lng": 115.2171704,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
     "region": "Denpasar",
     "isSynthetic": false
   },
   {
     "id": "ph03",
     "name": "Apotek Sehat 3",
-    "address": "Jl. Raya Seminyak No. 88, Badung",
+    "address": "Jl. Bypass Ngurah Rai No. 45, Sanur",
     "phone": "+62361000103",
-    "lat": -8.6913,
-    "lng": 115.1682,
-    "hours": { "is24h": false, "open": "18:00", "close": "02:00" },
+    "lat": -8.6791446,
+    "lng": 115.2583625,
+    "hours": {
+      "is24h": false,
+      "open": "18:00",
+      "close": "02:00"
+    },
+    "region": "Denpasar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph04",
+    "name": "Apotek Sehat 4",
+    "address": "Jl. Pattimura No. 27, Denpasar",
+    "phone": "+62361000104",
+    "lat": -8.6490061,
+    "lng": 115.2208278,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Denpasar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph05",
+    "name": "Apotek Sehat 5",
+    "address": "Jl. Raya Mengwi No. 14, Mangupura",
+    "phone": "+62361000105",
+    "lat": -8.5501155,
+    "lng": 115.1702,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
     "region": "Badung",
     "isSynthetic": false
+  },
+  {
+    "id": "ph06",
+    "name": "Apotek Sehat 6",
+    "address": "Jl. Raya Kuta No. 88, Badung",
+    "phone": "+62361000106",
+    "lat": -8.7219544,
+    "lng": 115.178503,
+    "hours": {
+      "is24h": false,
+      "open": "18:00",
+      "close": "02:00"
+    },
+    "region": "Badung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph07",
+    "name": "Apotek Sehat 7",
+    "address": "Jl. Bypass Ngurah Rai No. 102, Nusa Dua",
+    "phone": "+62361000107",
+    "lat": -8.7987744,
+    "lng": 115.222679,
+    "hours": {
+      "is24h": false,
+      "open": "09:00",
+      "close": "23:00"
+    },
+    "region": "Badung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph08",
+    "name": "Apotek Sehat 8",
+    "address": "Jl. Pantai Batu Bolong No. 32, Canggu",
+    "phone": "+62361000108",
+    "lat": -8.6406807,
+    "lng": 115.1433887,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Badung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph09",
+    "name": "Apotek Sehat 9",
+    "address": "Jl. Raya Ubud No. 19, Gianyar",
+    "phone": "+62361000109",
+    "lat": -8.5079947,
+    "lng": 115.2650887,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Gianyar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph10",
+    "name": "Apotek Sehat 10",
+    "address": "Jl. Monkey Forest No. 41, Ubud",
+    "phone": "+62361000110",
+    "lat": -8.5087591,
+    "lng": 115.2680467,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Gianyar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph11",
+    "name": "Apotek Sehat 11",
+    "address": "Jl. Ciung Wanara No. 9, Gianyar",
+    "phone": "+62361000111",
+    "lat": -8.5373042,
+    "lng": 115.3230656,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Gianyar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph12",
+    "name": "Apotek Sehat 12",
+    "address": "Jl. I Gusti Ngurah Rai No. 52, Gianyar",
+    "phone": "+62361000112",
+    "lat": -8.5412848,
+    "lng": 115.3267116,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Gianyar",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph13",
+    "name": "Apotek Sehat 13",
+    "address": "Jl. Pahlawan No. 11, Tabanan",
+    "phone": "+62361000113",
+    "lat": -8.5403239,
+    "lng": 115.1263976,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Tabanan",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph14",
+    "name": "Apotek Sehat 14",
+    "address": "Jl. Dr. Ir. Soekarno No. 30, Tabanan",
+    "phone": "+62361000114",
+    "lat": -8.5329494,
+    "lng": 115.1273445,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "region": "Tabanan",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph15",
+    "name": "Apotek Sehat 15",
+    "address": "Jl. Raya Penebel No. 7, Tabanan",
+    "phone": "+62361000115",
+    "lat": -8.4714268,
+    "lng": 115.1370883,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Tabanan",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph16",
+    "name": "Apotek Sehat 16",
+    "address": "Jl. Raya Marga No. 25, Tabanan",
+    "phone": "+62361000116",
+    "lat": -8.4286565,
+    "lng": 115.144168,
+    "hours": {
+      "is24h": false,
+      "open": "17:00",
+      "close": "02:00"
+    },
+    "region": "Tabanan",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph17",
+    "name": "Apotek Sehat 17",
+    "address": "Jl. Puputan No. 16, Semarapura",
+    "phone": "+62366000117",
+    "lat": -8.5384744,
+    "lng": 115.3953434,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Klungkung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph18",
+    "name": "Apotek Sehat 18",
+    "address": "Jl. Untung Surapati No. 22, Semarapura",
+    "phone": "+62366000118",
+    "lat": -8.5411046,
+    "lng": 115.3948518,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "region": "Klungkung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph19",
+    "name": "Apotek Sehat 19",
+    "address": "Jl. Raya Lepan No. 8, Klungkung",
+    "phone": "+62366000119",
+    "lat": -8.567846,
+    "lng": 115.3847932,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Klungkung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph20",
+    "name": "Apotek Sehat 20",
+    "address": "Jl. Raya Sampalan No. 5, Klungkung",
+    "phone": "+62366000120",
+    "lat": -8.6739482,
+    "lng": 115.5590844,
+    "hours": {
+      "is24h": false,
+      "open": "07:00",
+      "close": "20:00"
+    },
+    "region": "Klungkung",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph21",
+    "name": "Apotek Sehat 21",
+    "address": "Jl. Nusantara No. 10, Bangli",
+    "phone": "+62366000121",
+    "lat": -8.3347,
+    "lng": 115.3441,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Bangli",
+    "isSynthetic": true
+  },
+  {
+    "id": "ph22",
+    "name": "Apotek Sehat 22",
+    "address": "Jl. Kusumayudha No. 24, Bangli",
+    "phone": "+62366000122",
+    "lat": -8.3395,
+    "lng": 115.3492,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "region": "Bangli",
+    "isSynthetic": true
+  },
+  {
+    "id": "ph23",
+    "name": "Apotek Sehat 23",
+    "address": "Jl. Brigjen Ngurah Rai No. 33, Bangli",
+    "phone": "+62366000123",
+    "lat": -8.454,
+    "lng": 115.355,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Bangli",
+    "isSynthetic": true
+  },
+  {
+    "id": "ph24",
+    "name": "Apotek Sehat 24",
+    "address": "Jl. Raya Penelokan No. 15, Bangli",
+    "phone": "+62366000124",
+    "lat": -8.1246721,
+    "lng": 115.3383676,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "region": "Bangli",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph25",
+    "name": "Apotek Sehat 25",
+    "address": "Jl. Gajah Mada No. 21, Amlapura",
+    "phone": "+62363000125",
+    "lat": -8.4481358,
+    "lng": 115.6162125,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Karangasem",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph26",
+    "name": "Apotek Sehat 26",
+    "address": "Jl. Panglima Besar Sudirman No. 40, Amlapura",
+    "phone": "+62363000126",
+    "lat": -8.4496489,
+    "lng": 115.6065837,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Karangasem",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph27",
+    "name": "Apotek Sehat 27",
+    "address": "Jl. Ngurah Rai No. 18, Karangasem",
+    "phone": "+62363000127",
+    "lat": -8.4364688,
+    "lng": 115.6121111,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "region": "Karangasem",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph28",
+    "name": "Apotek Sehat 28",
+    "address": "Jl. Raya Abang No. 6, Karangasem",
+    "phone": "+62363000128",
+    "lat": -8.3446475,
+    "lng": 115.6143925,
+    "hours": {
+      "is24h": false,
+      "open": "07:00",
+      "close": "20:00"
+    },
+    "region": "Karangasem",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph29",
+    "name": "Apotek Sehat 29",
+    "address": "Jl. Ahmad Yani No. 35, Singaraja",
+    "phone": "+62362000129",
+    "lat": -8.119896,
+    "lng": 115.0921573,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Buleleng",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph30",
+    "name": "Apotek Sehat 30",
+    "address": "Jl. Sudirman No. 48, Singaraja",
+    "phone": "+62362000130",
+    "lat": -8.1249344,
+    "lng": 115.0685194,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Buleleng",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph31",
+    "name": "Apotek Sehat 31",
+    "address": "Jl. Raya Lovina No. 17, Buleleng",
+    "phone": "+62362000131",
+    "lat": -8.1566975,
+    "lng": 115.0432813,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "region": "Buleleng",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph32",
+    "name": "Apotek Sehat 32",
+    "address": "Jl. Seririt-Singaraja No. 60, Buleleng",
+    "phone": "+62362000132",
+    "lat": -8.1963072,
+    "lng": 114.9346188,
+    "hours": {
+      "is24h": false,
+      "open": "18:00",
+      "close": "02:00"
+    },
+    "region": "Buleleng",
+    "isSynthetic": false
+  },
+  {
+    "id": "ph33",
+    "name": "Apotek Sehat 33",
+    "address": "Jl. Ngurah Rai No. 22, Negara",
+    "phone": "+62365000133",
+    "lat": -8.3569,
+    "lng": 114.6169,
+    "hours": {
+      "is24h": true,
+      "open": null,
+      "close": null
+    },
+    "region": "Jembrana",
+    "isSynthetic": true
+  },
+  {
+    "id": "ph34",
+    "name": "Apotek Sehat 34",
+    "address": "Jl. Udayana No. 14, Negara",
+    "phone": "+62365000134",
+    "lat": -8.3598,
+    "lng": 114.6245,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "22:00"
+    },
+    "region": "Jembrana",
+    "isSynthetic": true
+  },
+  {
+    "id": "ph35",
+    "name": "Apotek Sehat 35",
+    "address": "Jl. Jend. Sudirman No. 31, Negara",
+    "phone": "+62365000135",
+    "lat": -8.3512,
+    "lng": 114.6075,
+    "hours": {
+      "is24h": false,
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "region": "Jembrana",
+    "isSynthetic": true
+  },
+  {
+    "id": "ph36",
+    "name": "Apotek Sehat 36",
+    "address": "Jl. Denpasar-Gilimanuk No. 50, Jembrana",
+    "phone": "+62365000136",
+    "lat": -8.368,
+    "lng": 114.642,
+    "hours": {
+      "is24h": false,
+      "open": "07:00",
+      "close": "20:00"
+    },
+    "region": "Jembrana",
+    "isSynthetic": true
   }
 ]
