@@ -246,6 +246,51 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (BuildContext context, _) {
             return LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
+                final bool wrapTopBar =
+                    constraints.maxWidth < 340 ||
+                    MediaQuery.textScalerOf(context).scale(16) >= 24;
+                final Widget brandWidget = GestureDetector(
+                  onLongPress: _openClockSheet,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        _BrandCross(color: colors.hijau),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            'ApotekDarurat',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.titleMedium?.copyWith(
+                              fontSize: 18,
+                              color: colors.teks,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+                final Widget themeButton = IconButton(
+                  onPressed: () => scope.onToggleTheme(currentBrightness),
+                  tooltip: isDark
+                      ? 'Ganti ke mode terang'
+                      : 'Ganti ke mode gelap',
+                  icon: Icon(
+                    isDark
+                        ? Icons.light_mode_outlined
+                        : Icons.dark_mode_outlined,
+                    color: colors.teks,
+                  ),
+                );
+                final Widget locationChip = LocationChip(
+                  label: locationController.chipLabel,
+                  isLoading: locationController.isRequesting,
+                  onTap: () => _openAreaSheet(isLocationUnavailable: false),
+                );
+
                 return SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
                   child: ConstrainedBox(
@@ -262,65 +307,36 @@ class _HomeScreenState extends State<HomeScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: GestureDetector(
-                                    onLongPress: _openClockSheet,
-                                    child: ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        minHeight: 48,
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: <Widget>[
-                                          _BrandCross(color: colors.hijau),
-                                          const SizedBox(width: 8),
-                                          Flexible(
-                                            child: Text(
-                                              'ApotekDarurat',
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: textTheme.titleSmall
-                                                  ?.copyWith(color: colors.teks),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+                            if (wrapTopBar)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(child: brandWidget),
+                                      themeButton,
+                                    ],
                                   ),
-                                ),
-                                IconButton(
-                                  onPressed: () =>
-                                      scope.onToggleTheme(currentBrightness),
-                                  tooltip: isDark
-                                      ? 'Ganti ke mode terang'
-                                      : 'Ganti ke mode gelap',
-                                  icon: Icon(
-                                    isDark
-                                        ? Icons.light_mode_outlined
-                                        : Icons.dark_mode_outlined,
-                                    color: colors.teks,
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                Flexible(
-                                  child: LocationChip(
-                                    label: locationController.chipLabel,
-                                    isLoading: locationController.isRequesting,
-                                    onTap: () => _openAreaSheet(
-                                      isLocationUnavailable: false,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 24),
+                                  const SizedBox(height: 6),
+                                  locationChip,
+                                ],
+                              )
+                            else
+                              Row(
+                                children: <Widget>[
+                                  Flexible(child: brandWidget),
+                                  const Spacer(),
+                                  themeButton,
+                                  const SizedBox(width: 4),
+                                  locationChip,
+                                ],
+                              ),
+                            const SizedBox(height: 28),
                             Text(
                               'Cari obat apa?',
                               style: textTheme.headlineMedium,
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 12),
                             SearchField(
                               controller: _textController,
                               onChanged: searchController.updateQuery,
@@ -378,12 +394,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ],
                                 ),
                             ],
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 28),
                             Text('Sering dicari', style: textTheme.titleMedium),
                             const SizedBox(height: 12),
                             Wrap(
                               spacing: 8,
-                              runSpacing: 12,
+                              runSpacing: 10,
                               children: searchController.popularTargets
                                   .map(
                                     (GenericTarget target) => QuickChip(
@@ -466,22 +482,22 @@ class _BrandCross extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 16,
-      height: 16,
+      width: 20,
+      height: 20,
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
           Container(
-            width: 5,
-            height: 16,
+            width: 6,
+            height: 20,
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
           Container(
-            width: 16,
-            height: 5,
+            width: 20,
+            height: 6,
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(2),

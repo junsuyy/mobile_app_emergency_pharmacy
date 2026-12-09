@@ -135,7 +135,7 @@ class _PharmacyMapState extends State<PharmacyMap> {
                   FlutterMap(
                     options: MapOptions(
                       initialCenter: pharmacyPoint,
-                      initialZoom: 15,
+                      initialZoom: 15.5,
                       initialCameraFit: sameSpot
                           ? null
                           : CameraFit.bounds(
@@ -143,8 +143,8 @@ class _PharmacyMapState extends State<PharmacyMap> {
                                 userPoint,
                                 pharmacyPoint,
                               ]),
-                              padding: const EdgeInsets.all(48),
-                              maxZoom: 16,
+                              padding: const EdgeInsets.fromLTRB(64, 92, 64, 72),
+                              maxZoom: 17,
                             ),
                       interactionOptions: const InteractionOptions(
                         flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
@@ -175,7 +175,7 @@ class _PharmacyMapState extends State<PharmacyMap> {
                           Marker(
                             point: userPoint,
                             width: 220,
-                            height: 88,
+                            height: 110,
                             alignment: Alignment.center,
                             child: _UserPositionMarker(label: widget.userLabel),
                           ),
@@ -224,7 +224,7 @@ class _PharmacyMapState extends State<PharmacyMap> {
   }
 }
 
-/// Inheritance: renders white-bordered user dot and area/self label readable in light and dark themes.
+/// Inheritance: renders white-bordered user dot centered on coordinate with label below.
 class _UserPositionMarker extends StatelessWidget {
   const _UserPositionMarker({required this.label});
 
@@ -235,31 +235,34 @@ class _UserPositionMarker extends StatelessWidget {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return Stack(
+      alignment: Alignment.center,
+      clipBehavior: Clip.none,
       children: <Widget>[
         Container(
-          width: 18,
-          height: 18,
+          width: 16,
+          height: 16,
           decoration: BoxDecoration(
             color: colors.hijau,
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.light.permukaan, width: 3),
           ),
         ),
-        const SizedBox(height: 2),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: colors.permukaan,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: colors.garis),
-          ),
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: textTheme.labelMedium?.copyWith(color: colors.teks),
+        Transform.translate(
+          offset: const Offset(0, 26),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: colors.permukaan,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: colors.garis),
+            ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.labelMedium?.copyWith(color: colors.teks),
+            ),
           ),
         ),
       ],
@@ -279,7 +282,8 @@ class _PharmacyPinMarker extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: MainAxisSize.max,
+      mainAxisAlignment: MainAxisAlignment.end,
       children: <Widget>[
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
