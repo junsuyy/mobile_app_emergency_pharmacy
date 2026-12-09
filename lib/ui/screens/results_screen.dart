@@ -7,17 +7,20 @@ import '../../controllers/results_state.dart';
 import '../../core/app_colors.dart';
 import '../../domain/area.dart';
 import '../../domain/coordinate.dart';
+import '../../domain/medicine.dart';
 import '../../domain/search_result.dart';
 import '../../domain/search_target.dart';
 import '../widgets/action_button.dart';
 import '../widgets/area_sheet.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/filter_chip.dart';
+import '../widgets/info_banner.dart';
 import '../widgets/pharmacy_hero_card.dart';
 import '../widgets/pharmacy_row.dart';
 import '../widgets/radius_sheet.dart';
 import 'detail_screen.dart';
 
-/// Inheritance: stateful screen displaying ranked in-stock pharmacy results and filters.
+/// Inheritance: stateful screen displaying ranked pharmacy results, filters, and all special states.
 class ResultsScreen extends StatefulWidget {
   const ResultsScreen({super.key, this.target});
 
@@ -46,11 +49,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   void _triggerSearchIfReady() {
     final SearchTarget? target = widget.target;
-    final AppScope scope = AppScope.of(context);
-    final Coordinate? origin = scope.locationController.coordinate;
-    if (target != null && origin != null) {
-      scope.resultsController.loadResults(target: target, origin: origin);
+    if (target == null) {
+      return;
     }
+    final AppScope scope = AppScope.of(context);
+    scope.resultsController.loadResults(
+      target: target,
+      origin: scope.locationController.coordinate,
+    );
   }
 
   Future<void> _openRadiusSheet(ResultsController controller) async {
@@ -70,14 +76,15 @@ class _ResultsScreenState extends State<ResultsScreen> {
     final Area? chosen = await AreaSheet.show(
       context,
       selectedArea: locationController.selectedArea,
-      isLocationUnavailable: true,
+      isLocationUnavailable: locationController.coordinate == null,
     );
     if (chosen != null && mounted) {
       locationController.selectArea(chosen);
-      final SearchTarget? target = widget.target;
-      if (target != null) {
+      final SearchTarget? activeTarget =
+          resultsController.target ?? widget.target;
+      if (activeTarget != null) {
         await resultsController.loadResults(
-          target: target,
+          target: activeTarget,
           origin: chosen.coordinate,
         );
       }
@@ -111,7 +118,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     if (!ok && mounted) {
       showLaunchFailureSnackBar(
         context,
-        'Tidak bisa membuka aplikasi peta di perangkat ini.',
+        'Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda.',
       );
     }
   }
@@ -124,49 +131,29 @@ class _ResultsScreenState extends State<ResultsScreen> {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.target?.label ?? 'Hasil pencarian')),
-      body: SafeArea(
-        child: widget.target == null
-            ? Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  'Pilih obat terlebih dahulu.',
-                  style: textTheme.bodyLarge?.copyWith(color: colors.teks2),
-                ),
-              )
-            : ListenableBuilder(
-                listenable: Listenable.merge(<Listenable>[
-                  resultsController,
-                  locationController,
-                ]),
-                builder: (BuildContext context, _) {
-                  if (locationController.coordinate == null) {
-                    return Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Pilih lokasi atau area agar jarak apotek bisa dihitung.',
-                            style: textTheme.bodyLarge?.copyWith(
-                              color: colors.teks2,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          OutlinedButton(
-                            onPressed: () => _pickAreaFallback(
-                              locationController,
-                              resultsController,
-                            ),
-                            child: const Text('Pilih area'),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[
+        resultsController,
+        locationController,
+      ]),
+      builder: (BuildContext context, _) {
+        final SearchTarget? activeTarget =
+            resultsController.target ?? widget.target;
 
-                  return Column(
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(activeTarget?.label ?? 'Hasil pencarian'),
+          ),
+          body: SafeArea(
+            child: activeTarget == null
+                ? Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      'Pilih obat terlebih dahulu.',
+                      style: textTheme.bodyLarge?.copyWith(color: colors.teks2),
+                    ),
+                  )
+                : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Padding(
@@ -194,45 +181,91 @@ class _ResultsScreenState extends State<ResultsScreen> {
                       const Divider(height: 1),
                       Expanded(
                         child: _buildBody(
-                          resultsController.state,
-                          resultsController.radiusKm,
-                          colors,
-                          textTheme,
+                          state: resultsController.state,
+                          activeTarget: activeTarget,
+                          resultsController: resultsController,
+                          locationController: locationController,
+                          colors: colors,
+                          textTheme: textTheme,
                         ),
                       ),
                     ],
-                  );
-                },
-              ),
-      ),
+                  ),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildBody(
-    ResultsState state,
-    int radiusKm,
-    AppColors colors,
-    TextTheme textTheme,
-  ) {
+  Widget _buildBody({
+    required ResultsState state,
+    required SearchTarget activeTarget,
+    required ResultsController resultsController,
+    required LocationController locationController,
+    required AppColors colors,
+    required TextTheme textTheme,
+  }) {
     switch (state) {
       case ResultsLoading():
-        return Center(
-          child: CircularProgressIndicator(color: colors.hijau),
+        return _LoadingSkeleton(colors: colors);
+      case ResultsLocationNeeded():
+        return _AreaPromptBody(
+          message:
+              'Lokasi tidak aktif. Pilih area untuk melihat apotek di sekitarnya.',
+          onPickArea: () =>
+              _pickAreaFallback(locationController, resultsController),
         );
-      case ResultsEmpty():
+      case ResultsOutsideCoverage():
+        return _AreaPromptBody(
+          message:
+              'Layanan ini baru mencakup Bali. Pilih area untuk melanjutkan.',
+          onPickArea: () =>
+              _pickAreaFallback(locationController, resultsController),
+        );
+      case ResultsError(:final String message):
         return Padding(
           padding: const EdgeInsets.all(16),
-          child: Text(
-            'Belum ada apotek berstok dalam radius $radiusKm km. Coba perluas jarak atau matikan filter Buka sekarang.',
-            style: textTheme.bodyLarge?.copyWith(color: colors.teks2),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              InfoBanner(message: message, isWarning: true),
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: resultsController.retry,
+                child: const Text('Coba lagi'),
+              ),
+            ],
           ),
         );
-      case ResultsData(:final List<SearchResult> results, :final DateTime searchedAt):
+      case ResultsEmpty():
+        return EmptyState(
+          state: state,
+          onExpandRadius: resultsController.expandToNextRadius,
+          onSelectSubstitute: (Medicine medicine) =>
+              resultsController.selectSubstitute(medicine),
+        );
+      case ResultsData(
+        :final List<SearchResult> results,
+        :final DateTime searchedAt,
+      ):
         final SearchResult top = results.first;
         final List<SearchResult> others = results.skip(1).toList();
+        final String? prescriptionWarning = _prescriptionWarning(
+          activeTarget,
+          results,
+        );
+
         return ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: <Widget>[
+            if (prescriptionWarning != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: InfoBanner(
+                  message: prescriptionWarning,
+                  isWarning: true,
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: PharmacyHeroCard(
@@ -255,6 +288,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
               for (final SearchResult item in others) ...<Widget>[
                 PharmacyRow(
                   result: item,
+                  now: searchedAt,
                   onTap: () => _openDetail(item, searchedAt),
                 ),
                 const Divider(height: 1),
@@ -270,5 +304,92 @@ class _ResultsScreenState extends State<ResultsScreen> {
           ],
         );
     }
+  }
+
+  String? _prescriptionWarning(
+    SearchTarget target,
+    List<SearchResult> results,
+  ) {
+    if (target is BrandTarget && target.medicine.warningText != null) {
+      return target.medicine.warningText;
+    }
+    for (final SearchResult item in results) {
+      if (item.medicine.warningText != null) {
+        return item.medicine.warningText;
+      }
+    }
+    return null;
+  }
+}
+
+/// Inheritance: displays an area-selection prompt for missing or out-of-coverage location.
+class _AreaPromptBody extends StatelessWidget {
+  const _AreaPromptBody({
+    required this.message,
+    required this.onPickArea,
+  });
+
+  final String message;
+  final VoidCallback onPickArea;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = AppColors.of(context);
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            message,
+            style: textTheme.bodyLarge?.copyWith(color: colors.teks),
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton(
+            onPressed: onPickArea,
+            child: const Text('Pilih area'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Inheritance: static grey placeholder rows shown while loading without self-running animation.
+class _LoadingSkeleton extends StatelessWidget {
+  const _LoadingSkeleton({required this.colors});
+
+  final AppColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Container(
+            height: 180,
+            decoration: BoxDecoration(
+              color: colors.permukaan2,
+              borderRadius: BorderRadius.circular(20),
+            ),
+          ),
+          const SizedBox(height: 16),
+          for (int i = 0; i < 3; i++) ...<Widget>[
+            Container(
+              height: 56,
+              decoration: BoxDecoration(
+                color: colors.permukaan2,
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ],
+      ),
+    );
   }
 }

@@ -40,7 +40,7 @@ class DetailScreen extends StatelessWidget {
     if (!ok && context.mounted) {
       showLaunchFailureSnackBar(
         context,
-        'Tidak bisa membuka aplikasi peta di perangkat ini.',
+        'Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda.',
       );
     }
   }
@@ -89,6 +89,8 @@ class DetailScreen extends StatelessWidget {
         : '${formatDistanceKm(item.distanceKm)} dari posisi Anda';
 
     final DateTime now = referenceTime ?? DateTime.now();
+    final bool isStale = item.stockEntry.isStale(now);
+    final bool needsPrescription = !item.medicine.canHaveSubstitute;
     final bool stackActions = MediaQuery.textScalerOf(context).scale(16) >= 24;
     final Widget callButton = ActionButton.primary(
       label: 'Telepon',
@@ -114,9 +116,17 @@ class DetailScreen extends StatelessWidget {
                   children: <Widget>[
                     Text(item.pharmacy.name, style: textTheme.headlineMedium),
                     const SizedBox(height: 12),
-                    StatusBadge(
-                      status: item.stockEntry.status,
-                      isOpen: item.isOpen,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: <Widget>[
+                        StatusBadge(
+                          status: item.stockEntry.status,
+                          isOpen: item.isOpen,
+                        ),
+                        if (needsPrescription) const PrescriptionBadge(),
+                        if (isStale) const StaleDataBadge(),
+                      ],
                     ),
                     if (item.medicine.warningText != null) ...<Widget>[
                       const SizedBox(height: 16),

@@ -27,10 +27,12 @@ class PharmacyRow extends StatelessWidget {
   const PharmacyRow({
     super.key,
     required this.result,
+    required this.now,
     required this.onTap,
   });
 
   final SearchResult result;
+  final DateTime now;
   final VoidCallback onTap;
 
   @override
@@ -38,6 +40,8 @@ class PharmacyRow extends StatelessWidget {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
     final bool stackStatus = MediaQuery.textScalerOf(context).scale(16) >= 24;
+    final bool isStale = result.stockEntry.isStale(now);
+    final bool needsPrescription = !result.medicine.canHaveSubstitute;
 
     final Widget infoColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,6 +55,17 @@ class PharmacyRow extends StatelessWidget {
           '${formatDistanceKm(result.distanceKm)} · ${result.pharmacy.openingHours.closingLabel()}',
           style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
         ),
+        if (needsPrescription || isStale) ...<Widget>[
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: <Widget>[
+              if (needsPrescription) const PrescriptionBadge(),
+              if (isStale) const StaleDataBadge(),
+            ],
+          ),
+        ],
       ],
     );
 

@@ -219,7 +219,7 @@ Catatan: chip memakai kata "Lokasi Anda" untuk GPS, bukan nama area, karena nama
 - Skenario demo C berjalan.
 
 Catatan: aplikasi tidak mendeteksi koneksi internet. Bila Navigasi gagal dibuka, tampilkan "Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda." sesuai `DESIGN.md`.
-- [ ] Validasi di HP (skenario C dan tiap kondisi)  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP (skenario C dan tiap kondisi)  Catatan: ______  Commit: S7 Done______
 
 ### S8. Poles dan siap demo (M)
 

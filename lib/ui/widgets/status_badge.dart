@@ -3,6 +3,46 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_colors.dart';
 import '../../domain/stock_status.dart';
 
+class _PillBadge extends StatelessWidget {
+  const _PillBadge({
+    required this.background,
+    required this.foreground,
+    required this.icon,
+    required this.label,
+  });
+
+  final Color background;
+  final Color foreground;
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      decoration: ShapeDecoration(
+        color: background,
+        shape: const StadiumBorder(),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(icon, size: 16, color: foreground),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              style: textTheme.labelMedium?.copyWith(color: foreground),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Inheritance: displays stock or closed status with icon, label, and semantic color tokens.
 class StatusBadge extends StatelessWidget {
   const StatusBadge({
@@ -17,7 +57,6 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors colors = AppColors.of(context);
-    final TextTheme textTheme = Theme.of(context).textTheme;
     final ({Color bg, Color fg, IconData icon, String label}) badge =
         switch ((isOpen, status)) {
       (false, _) => (
@@ -40,25 +79,43 @@ class StatusBadge extends StatelessWidget {
       ),
     };
 
-    return Container(
-      decoration: ShapeDecoration(
-        color: badge.bg,
-        shape: const StadiumBorder(),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(badge.icon, size: 16, color: badge.fg),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              badge.label,
-              style: textTheme.labelMedium?.copyWith(color: badge.fg),
-            ),
-          ),
-        ],
-      ),
+    return _PillBadge(
+      background: badge.bg,
+      foreground: badge.fg,
+      icon: badge.icon,
+      label: badge.label,
+    );
+  }
+}
+
+/// Inheritance: displays prescription-required badge using caution theme tokens.
+class PrescriptionBadge extends StatelessWidget {
+  const PrescriptionBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = AppColors.of(context);
+    return _PillBadge(
+      background: colors.terbatasBg,
+      foreground: colors.terbatasFg,
+      icon: Icons.medical_information_outlined,
+      label: 'Perlu resep',
+    );
+  }
+}
+
+/// Inheritance: displays tutup-styled stale data badge for stock older than 24 hours.
+class StaleDataBadge extends StatelessWidget {
+  const StaleDataBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = AppColors.of(context);
+    return _PillBadge(
+      background: colors.tutupBg,
+      foreground: colors.tutupFg,
+      icon: Icons.history,
+      label: 'Data lama, hubungi apotek',
     );
   }
 }

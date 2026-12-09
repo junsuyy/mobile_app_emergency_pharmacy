@@ -13,6 +13,7 @@ import 'services/location_provider.dart';
 import 'services/medicine_search_service.dart';
 import 'services/pharmacy_search_service.dart';
 import 'services/route_provider.dart';
+import 'services/substitute_service.dart';
 import 'services/text_matcher.dart';
 import 'ui/screens/home_screen.dart';
 
@@ -128,6 +129,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
           repository: sharedRepository,
           clock: clock,
         ),
+        substituteService: SubstituteService(repository: sharedRepository),
       );
     }
   }
