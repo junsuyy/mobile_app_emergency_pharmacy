@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../controllers/location_controller.dart';
 import '../../core/app_colors.dart';
+import '../../domain/coordinate.dart';
 import '../../domain/search_result.dart';
 import '../../services/action_launcher.dart';
 import '../widgets/action_button.dart';
 import '../widgets/info_banner.dart';
+import '../widgets/pharmacy_map.dart';
 import '../widgets/pharmacy_row.dart';
 import '../widgets/status_badge.dart';
 
@@ -73,6 +76,18 @@ class DetailScreen extends StatelessWidget {
       );
     }
 
+    final AppScope scope = AppScope.of(context);
+    final LocationController locationController = scope.locationController;
+    final Coordinate? userCoordinate = locationController.coordinate;
+    final bool isManualArea =
+        !locationController.isUsingGps && locationController.selectedArea != null;
+    final String userLabel = isManualArea
+        ? locationController.selectedArea!.name
+        : 'Anda';
+    final String distanceLabel = isManualArea
+        ? '${formatDistanceKm(item.distanceKm)} dari ${locationController.selectedArea!.name}'
+        : '${formatDistanceKm(item.distanceKm)} dari posisi Anda';
+
     final DateTime now = referenceTime ?? DateTime.now();
     final bool stackActions = MediaQuery.textScalerOf(context).scale(16) >= 24;
     final Widget callButton = ActionButton.primary(
@@ -121,7 +136,7 @@ class DetailScreen extends StatelessWidget {
                     _DetailRow(
                       icon: Icons.near_me_outlined,
                       label: 'Jarak',
-                      value: '${formatDistanceKm(item.distanceKm)} dari lokasi Anda',
+                      value: distanceLabel,
                     ),
                     const SizedBox(height: 14),
                     _DetailRow(
@@ -147,6 +162,17 @@ class DetailScreen extends StatelessWidget {
                       label: 'Pembaruan stok',
                       value: formatUpdatedAt(item.stockEntry.updatedAt, now),
                     ),
+                    if (userCoordinate != null) ...<Widget>[
+                      const SizedBox(height: 20),
+                      PharmacyMap(
+                        origin: userCoordinate,
+                        destination: item.pharmacy.coordinate,
+                        pharmacyName: item.pharmacy.name,
+                        userLabel: userLabel,
+                        distanceKm: item.distanceKm,
+                        routeProvider: scope.routeProvider,
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     const InfoBanner(
                       message:

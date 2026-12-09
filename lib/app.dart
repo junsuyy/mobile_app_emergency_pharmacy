@@ -12,6 +12,7 @@ import 'services/app_clock.dart';
 import 'services/location_provider.dart';
 import 'services/medicine_search_service.dart';
 import 'services/pharmacy_search_service.dart';
+import 'services/route_provider.dart';
 import 'services/text_matcher.dart';
 import 'ui/screens/home_screen.dart';
 
@@ -23,6 +24,7 @@ class AppScope extends InheritedWidget {
     required this.locationController,
     required this.resultsController,
     required this.actionLauncher,
+    required this.routeProvider,
     required super.child,
   });
 
@@ -30,6 +32,7 @@ class AppScope extends InheritedWidget {
   final LocationController locationController;
   final ResultsController resultsController;
   final ActionLauncher actionLauncher;
+  final RouteProvider routeProvider;
 
   static AppScope of(BuildContext context) {
     final AppScope? scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -42,7 +45,8 @@ class AppScope extends InheritedWidget {
     return medicineSearchController != oldWidget.medicineSearchController ||
         locationController != oldWidget.locationController ||
         resultsController != oldWidget.resultsController ||
-        actionLauncher != oldWidget.actionLauncher;
+        actionLauncher != oldWidget.actionLauncher ||
+        routeProvider != oldWidget.routeProvider;
   }
 }
 
@@ -54,12 +58,14 @@ class ApotekDaruratApp extends StatefulWidget {
     this.locationController,
     this.resultsController,
     this.actionLauncher,
+    this.routeProvider,
   });
 
   final MedicineSearchController? searchController;
   final LocationController? locationController;
   final ResultsController? resultsController;
   final ActionLauncher? actionLauncher;
+  final RouteProvider? routeProvider;
 
   @override
   State<ApotekDaruratApp> createState() => _ApotekDaruratAppState();
@@ -84,6 +90,10 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
 
   ActionLauncher get _actionLauncher {
     return widget.actionLauncher ?? const UrlActionLauncher();
+  }
+
+  RouteProvider get _routeProvider {
+    return widget.routeProvider ?? const StraightLineRouteProvider();
   }
 
   @override
@@ -137,6 +147,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
       locationController: _locationController,
       resultsController: _resultsController,
       actionLauncher: _actionLauncher,
+      routeProvider: _routeProvider,
       child: MaterialApp(
         title: 'ApotekDarurat',
         debugShowCheckedModeBanner: false,

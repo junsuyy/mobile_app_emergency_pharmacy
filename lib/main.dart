@@ -8,6 +8,7 @@ import 'data/pharmacy_repository.dart';
 import 'services/app_clock.dart';
 import 'services/location_provider.dart';
 import 'services/medicine_search_service.dart';
+import 'services/route_provider.dart';
 import 'services/text_matcher.dart';
 
 void main() {
@@ -32,6 +33,7 @@ void main() {
     ApotekDaruratApp(
       searchController: searchController,
       locationController: locationController,
+      routeProvider: const StraightLineRouteProvider(),
     ),
   );
 }

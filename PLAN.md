@@ -187,7 +187,7 @@ Catatan: chip memakai kata "Lokasi Anda" untuk GPS, bukan nama area, karena nama
 - `flutter_map` dan `latlong2` hanya diimpor di `lib/ui`.
 
 **Tulis sendiri (lu):** `RouteProvider` dan `StraightLineRouteProvider`.
-- [ ] Validasi di HP (internet hidup dan mati)  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP (internet hidup dan mati)  Catatan: ______  Commit: S6b Done______
 
 ### S6c. Rute jalan OSRM (S, opsional)
 
