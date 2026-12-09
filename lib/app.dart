@@ -27,6 +27,8 @@ class AppScope extends InheritedWidget {
     required this.actionLauncher,
     required this.routeProvider,
     required this.clock,
+    required this.themeMode,
+    required this.onToggleTheme,
     required super.child,
   });
 
@@ -36,6 +38,8 @@ class AppScope extends InheritedWidget {
   final ActionLauncher actionLauncher;
   final RouteProvider routeProvider;
   final AppClock clock;
+  final ThemeMode themeMode;
+  final void Function(Brightness currentBrightness) onToggleTheme;
 
   static AppScope of(BuildContext context) {
     final AppScope? scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -50,7 +54,8 @@ class AppScope extends InheritedWidget {
         resultsController != oldWidget.resultsController ||
         actionLauncher != oldWidget.actionLauncher ||
         routeProvider != oldWidget.routeProvider ||
-        clock != oldWidget.clock;
+        clock != oldWidget.clock ||
+        themeMode != oldWidget.themeMode;
   }
 }
 
@@ -82,6 +87,15 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
   LocationController? _ownedLocationController;
   ResultsController? _ownedResultsController;
   late final AppClock _clock;
+  ThemeMode _themeMode = ThemeMode.system;
+
+  void _toggleTheme(Brightness currentBrightness) {
+    setState(() {
+      _themeMode = currentBrightness == Brightness.dark
+          ? ThemeMode.light
+          : ThemeMode.dark;
+    });
+  }
 
   MedicineSearchController get _searchController {
     return widget.searchController ?? _ownedSearchController!;
@@ -157,12 +171,14 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
       actionLauncher: _actionLauncher,
       routeProvider: _routeProvider,
       clock: _clock,
+      themeMode: _themeMode,
+      onToggleTheme: _toggleTheme,
       child: MaterialApp(
         title: 'ApotekDarurat',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
-        themeMode: ThemeMode.system,
+        themeMode: _themeMode,
         builder: (BuildContext context, Widget? child) {
           final SystemUiOverlayStyle? overlayStyle =
               Theme.of(context).appBarTheme.systemOverlayStyle;

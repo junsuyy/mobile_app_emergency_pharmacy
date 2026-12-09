@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_colors.dart';
 import '../../domain/search_result.dart';
+import '../../domain/stock_status.dart';
 import 'status_badge.dart';
 
 String formatDistanceKm(double distanceKm) {
@@ -11,18 +12,18 @@ String formatDistanceKm(double distanceKm) {
 String formatUpdatedAt(DateTime updatedAt, DateTime reference) {
   final Duration diff = reference.difference(updatedAt);
   if (diff.inMinutes < 1) {
-    return 'Diperbarui baru saja';
+    return 'Stok dicek baru saja';
   }
   if (diff.inHours < 1) {
-    return 'Diperbarui ${diff.inMinutes} menit lalu';
+    return 'Stok dicek ${diff.inMinutes} menit lalu';
   }
   if (diff.inDays < 1) {
-    return 'Diperbarui ${diff.inHours} jam lalu';
+    return 'Stok dicek ${diff.inHours} jam lalu';
   }
-  return 'Diperbarui ${diff.inDays} hari lalu';
+  return 'Stok dicek ${diff.inDays} hari lalu';
 }
 
-/// Inheritance: flat divider-separated list row for secondary pharmacy results without stock update times.
+/// Inheritance: compact two-line divider-separated row for secondary pharmacy results.
 class PharmacyRow extends StatelessWidget {
   const PharmacyRow({
     super.key,
@@ -39,71 +40,104 @@ class PharmacyRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
-    final bool stackStatus = MediaQuery.textScalerOf(context).scale(16) >= 24;
+    final bool stackTopRow = MediaQuery.textScalerOf(context).scale(16) >= 24;
     final bool isStale = result.stockEntry.isStale(now);
     final bool needsPrescription = !result.medicine.canHaveSubstitute;
+    final String distanceText = formatDistanceKm(result.distanceKm);
 
-    final Widget infoColumn = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          result.pharmacy.name,
-          style: textTheme.titleMedium?.copyWith(color: colors.teks),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '${formatDistanceKm(result.distanceKm)} · ${result.pharmacy.openingHours.closingLabel()}',
-          style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
-        ),
-        if (needsPrescription || isStale) ...<Widget>[
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: <Widget>[
-              if (needsPrescription) const PrescriptionBadge(),
-              if (isStale) const StaleDataBadge(),
-            ],
-          ),
-        ],
-      ],
-    );
-
-    final StatusBadge badge = StatusBadge(
-      status: result.stockEntry.status,
-      isOpen: result.isOpen,
-    );
-
-    final String statusText =
-        result.isOpen ? result.stockEntry.status.label : 'Tutup';
+    final ({IconData icon, Color color, String word}) statusMeta =
+        switch ((result.isOpen, result.stockEntry.status)) {
+      (false, _) => (
+        icon: Icons.schedule,
+        color: colors.tutupFg,
+        word: 'Tutup',
+      ),
+      (true, StockStatus.tersedia) => (
+        icon: Icons.check_circle_outline,
+        color: colors.tersediaFg,
+        word: result.stockEntry.status.label,
+      ),
+      (true, StockStatus.terbatas || StockStatus.habis) => (
+        icon: Icons.warning_amber_rounded,
+        color: colors.terbatasFg,
+        word: StockStatus.terbatas.label,
+      ),
+    };
 
     return Semantics(
       button: true,
-      label:
-          '${result.pharmacy.name}, ${formatDistanceKm(result.distanceKm)}, $statusText',
+      label: '${result.pharmacy.name}, $distanceText, ${statusMeta.word}',
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: stackStatus
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                if (stackTopRow) ...<Widget>[
+                  Text(
+                    result.pharmacy.name,
+                    style: textTheme.titleMedium?.copyWith(color: colors.teks),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    distanceText,
+                    style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
+                  ),
+                ] else
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
                     children: <Widget>[
-                      infoColumn,
-                      const SizedBox(height: 8),
-                      badge,
-                    ],
-                  )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Expanded(child: infoColumn),
+                      Expanded(
+                        child: Text(
+                          result.pharmacy.name,
+                          style: textTheme.titleMedium?.copyWith(
+                            color: colors.teks,
+                          ),
+                        ),
+                      ),
                       const SizedBox(width: 12),
-                      badge,
+                      Text(
+                        distanceText,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colors.teks2,
+                        ),
+                      ),
                     ],
                   ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Icon(statusMeta.icon, size: 16, color: statusMeta.color),
+                        const SizedBox(width: 4),
+                        Text(
+                          statusMeta.word,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: statusMeta.color,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      '· ${result.pharmacy.openingHours.closingLabel()}',
+                      style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
+                    ),
+                    if (needsPrescription) const PrescriptionBadge(),
+                    if (isStale) const StaleDataBadge(),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

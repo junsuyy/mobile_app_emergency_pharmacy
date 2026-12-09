@@ -233,6 +233,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final LocationController locationController = scope.locationController;
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
+    final Brightness currentBrightness = Theme.of(context).brightness;
+    final bool isDark = currentBrightness == Brightness.dark;
 
     return Scaffold(
       body: SafeArea(
@@ -242,164 +244,250 @@ class _HomeScreenState extends State<HomeScreen> {
             locationController,
           ]),
           builder: (BuildContext context, _) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: GestureDetector(
-                          onLongPress: _openClockSheet,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 48),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                'ApotekDarurat',
+            return LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: (constraints.maxHeight - 32).clamp(
+                        0.0,
+                        double.infinity,
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: GestureDetector(
+                                    onLongPress: _openClockSheet,
+                                    child: ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        minHeight: 48,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: <Widget>[
+                                          _BrandCross(color: colors.hijau),
+                                          const SizedBox(width: 8),
+                                          Flexible(
+                                            child: Text(
+                                              'ApotekDarurat',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: textTheme.titleSmall
+                                                  ?.copyWith(color: colors.teks),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: () =>
+                                      scope.onToggleTheme(currentBrightness),
+                                  tooltip: isDark
+                                      ? 'Ganti ke mode terang'
+                                      : 'Ganti ke mode gelap',
+                                  icon: Icon(
+                                    isDark
+                                        ? Icons.light_mode_outlined
+                                        : Icons.dark_mode_outlined,
+                                    color: colors.teks,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: LocationChip(
+                                    label: locationController.chipLabel,
+                                    isLoading: locationController.isRequesting,
+                                    onTap: () => _openAreaSheet(
+                                      isLocationUnavailable: false,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 24),
+                            Text(
+                              'Cari obat apa?',
+                              style: textTheme.headlineMedium,
+                            ),
+                            const SizedBox(height: 16),
+                            SearchField(
+                              controller: _textController,
+                              onChanged: searchController.updateQuery,
+                              onClear: () {
+                                _textController.clear();
+                                searchController.clearQuery();
+                              },
+                            ),
+                            if (searchController.loadError != null) ...<Widget>[
+                              const SizedBox(height: 16),
+                              Text(
+                                searchController.loadError!,
+                                style: textTheme.bodyLarge?.copyWith(
+                                  color: colors.darurat,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              OutlinedButton(
+                                onPressed: searchController.initialize,
+                                child: const Text('Coba lagi'),
+                              ),
+                            ],
+                            if (searchController.hasQuery) ...<Widget>[
+                              const SizedBox(height: 12),
+                              if (searchController.showNotFound)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  child: Text(
+                                    'Obat tidak ada di daftar. Coba nama merek atau zat aktifnya.',
+                                    style: textTheme.bodyLarge?.copyWith(
+                                      color: colors.teks2,
+                                    ),
+                                  ),
+                                )
+                              else
+                                Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: <Widget>[
+                                    for (
+                                      int i = 0;
+                                      i < searchController.suggestions.length;
+                                      i++
+                                    ) ...<Widget>[
+                                      if (i > 0) const Divider(height: 1),
+                                      SuggestionRow(
+                                        target: searchController.suggestions[i],
+                                        onTap: () => _openResults(
+                                          searchController.suggestions[i],
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                            ],
+                            const SizedBox(height: 24),
+                            Text('Sering dicari', style: textTheme.titleMedium),
+                            const SizedBox(height: 12),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 12,
+                              children: searchController.popularTargets
+                                  .map(
+                                    (GenericTarget target) => QuickChip(
+                                      label: target.group.activeIngredient,
+                                      onTap: () => _openResults(target),
+                                    ),
+                                  )
+                                  .toList(growable: false),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 32),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Semantics(
+                                button: true,
+                                child: InkWell(
+                                  onTap: _dialEmergency112,
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      minHeight: 48,
+                                    ),
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        'Darurat medis? Telepon 112',
+                                        style: textTheme.bodyLarge?.copyWith(
+                                          color: colors.darurat,
+                                          fontWeight: FontWeight.w700,
+                                          decoration: TextDecoration.underline,
+                                          decorationColor: colors.darurat,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Mode demo: stok simulasi',
                                 style: textTheme.bodyMedium?.copyWith(
                                   color: colors.teks2,
                                 ),
                               ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: LocationChip(
-                          label: locationController.chipLabel,
-                          isLoading: locationController.isRequesting,
-                          onTap: () =>
-                              _openAreaSheet(isLocationUnavailable: false),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  Text('Cari obat apa?', style: textTheme.headlineMedium),
-                  const SizedBox(height: 16),
-                  SearchField(
-                    controller: _textController,
-                    onChanged: searchController.updateQuery,
-                    onClear: () {
-                      _textController.clear();
-                      searchController.clearQuery();
-                    },
-                  ),
-                  if (searchController.loadError != null) ...<Widget>[
-                    const SizedBox(height: 16),
-                    Text(
-                      searchController.loadError!,
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: colors.darurat,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: searchController.initialize,
-                      child: const Text('Coba lagi'),
-                    ),
-                  ],
-                  if (searchController.hasQuery) ...<Widget>[
-                    const SizedBox(height: 12),
-                    if (searchController.showNotFound)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Text(
-                          'Obat tidak ada di daftar. Coba nama merek atau zat aktifnya.',
-                          style: textTheme.bodyLarge?.copyWith(
-                            color: colors.teks2,
-                          ),
-                        ),
-                      )
-                    else
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          for (
-                            int i = 0;
-                            i < searchController.suggestions.length;
-                            i++
-                          ) ...<Widget>[
-                            if (i > 0) const Divider(height: 1),
-                            SuggestionRow(
-                              target: searchController.suggestions[i],
-                              onTap: () => _openResults(
-                                searchController.suggestions[i],
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                  ],
-                  const SizedBox(height: 24),
-                  Text('Sering dicari', style: textTheme.titleMedium),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 12,
-                    children: searchController.popularTargets
-                        .map(
-                          (GenericTarget target) => QuickChip(
-                            label: target.group.activeIngredient,
-                            onTap: () => _openResults(target),
-                          ),
-                        )
-                        .toList(growable: false),
-                  ),
-                  const SizedBox(height: 24),
-                  Semantics(
-                    button: true,
-                    child: InkWell(
-                      onTap: _dialEmergency112,
-                      borderRadius: BorderRadius.circular(12),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 48),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Icon(
-                              Icons.phone_in_talk_outlined,
-                              size: 20,
-                              color: colors.darurat,
-                            ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                'Darurat medis? Telepon 112',
-                                style: textTheme.bodyLarge?.copyWith(
-                                  color: colors.darurat,
-                                  fontWeight: FontWeight.w700,
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: colors.darurat,
+                              if (scope.clock case final SimulatedClock simClock
+                                  when simClock.isSimulated) ...<Widget>[
+                                const SizedBox(height: 4),
+                                Text(
+                                  'Jam simulasi: ${_formatClockTime(simClock.now())}',
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    color: colors.hijau,
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ],
+                              ],
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Mode demo: stok simulasi',
-                    style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
-                  ),
-                  if (scope.clock case final SimulatedClock simClock
-                      when simClock.isSimulated) ...<Widget>[
-                    const SizedBox(height: 4),
-                    Text(
-                      'Jam simulasi: ${_formatClockTime(simClock.now())}',
-                      style: textTheme.bodyMedium?.copyWith(color: colors.hijau),
-                    ),
-                  ],
-                ],
-              ),
+                );
+              },
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// Inheritance: small medical cross brand emblem matching the Android launch icon.
+class _BrandCross extends StatelessWidget {
+  const _BrandCross({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 16,
+      height: 16,
+      child: Stack(
+        alignment: Alignment.center,
+        children: <Widget>[
+          Container(
+            width: 5,
+            height: 16,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          Container(
+            width: 16,
+            height: 5,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ask-matt": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "516f7650d0077f3f473aa21f3cdda6d7525c06c1163dfd7ce152405a8bac52e5",
+      "skillPath": "skills/engineering/ask-matt/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

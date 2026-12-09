@@ -21,8 +21,8 @@ class ResultsFilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
-    final Color background = selected ? colors.hijau : colors.permukaan2;
-    final Color foreground = selected ? colors.diAtasHijau : colors.teks;
+    final Color background = selected ? colors.tersediaBg : colors.permukaan2;
+    final Color foreground = selected ? colors.tersediaFg : colors.teks;
 
     return Semantics(
       button: true,
@@ -43,10 +43,6 @@ class ResultsFilterChip extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  if (selected) ...<Widget>[
-                    Icon(Icons.check, size: 18, color: foreground),
-                    const SizedBox(width: 6),
-                  ],
                   Flexible(
                     child: Text(
                       label,
@@ -56,7 +52,10 @@ class ResultsFilterChip extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (trailingIcon != null) ...<Widget>[
+                  if (selected) ...<Widget>[
+                    const SizedBox(width: 6),
+                    Icon(Icons.check, size: 18, color: foreground),
+                  ] else if (trailingIcon != null) ...<Widget>[
                     const SizedBox(width: 4),
                     Icon(trailingIcon, size: 20, color: foreground),
                   ],

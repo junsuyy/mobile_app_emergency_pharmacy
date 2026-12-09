@@ -27,23 +27,9 @@ class PharmacyHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
-    final bool stackActions = MediaQuery.textScalerOf(context).scale(16) >= 24;
     final bool isStale = result.stockEntry.isStale(now);
     final bool needsPrescription = !result.medicine.canHaveSubstitute;
-
-    final Widget callButton = ActionButton.primary(
-      label: 'Telepon',
-      icon: Icons.phone_outlined,
-      semanticsLabel: 'Telepon ${result.pharmacy.name}',
-      onPressed: onCall ?? () {},
-    );
-    final Widget navigateButton = ActionButton.secondary(
-      label: 'Navigasi',
-      icon: Icons.directions_outlined,
-      semanticsLabel:
-          'Navigasi ke ${result.pharmacy.name}, ${formatDistanceKm(result.distanceKm)}',
-      onPressed: onNavigate ?? () {},
-    );
+    final String distanceText = formatDistanceKm(result.distanceKm);
 
     return Material(
       color: colors.permukaan,
@@ -71,16 +57,17 @@ class PharmacyHeroCard extends StatelessWidget {
                 result.pharmacy.name,
                 style: textTheme.titleLarge?.copyWith(color: colors.teks),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
+              Text(
+                distanceText,
+                style: textTheme.displaySmall?.copyWith(color: colors.teks),
+              ),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
-                  Text(
-                    formatDistanceKm(result.distanceKm),
-                    style: textTheme.titleMedium?.copyWith(color: colors.teks),
-                  ),
                   StatusBadge(
                     status: result.stockEntry.status,
                     isOpen: result.isOpen,
@@ -91,27 +78,21 @@ class PharmacyHeroCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                '${result.pharmacy.openingHours.closingLabel()} · ${formatUpdatedAt(result.stockEntry.updatedAt, now)}',
+                result.pharmacy.openingHours.closingLabel(),
+                style: textTheme.bodyLarge?.copyWith(color: colors.teks),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                formatUpdatedAt(result.stockEntry.updatedAt, now),
                 style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
               ),
               const SizedBox(height: 16),
-              if (stackActions)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    callButton,
-                    const SizedBox(height: 10),
-                    navigateButton,
-                  ],
-                )
-              else
-                Row(
-                  children: <Widget>[
-                    Expanded(child: callButton),
-                    const SizedBox(width: 12),
-                    Expanded(child: navigateButton),
-                  ],
-                ),
+              PharmacyActionBar(
+                pharmacyName: result.pharmacy.name,
+                distanceText: distanceText,
+                onCall: onCall ?? () {},
+                onNavigate: onNavigate ?? () {},
+              ),
             ],
           ),
         ),

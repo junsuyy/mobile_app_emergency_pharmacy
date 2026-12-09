@@ -157,23 +157,41 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                        child: Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            ResultsFilterChip(
-                              label: 'Buka sekarang',
-                              selected: resultsController.openNowOnly,
-                              onTap: () => resultsController.setOpenNowOnly(
-                                !resultsController.openNowOnly,
+                            if (locationController.coordinate != null) ...<Widget>[
+                              Text(
+                                _contextSubtitle(
+                                  locationController,
+                                  resultsController.radiusKm,
+                                ),
+                                style: textTheme.bodyMedium?.copyWith(
+                                  color: colors.teks2,
+                                ),
                               ),
-                            ),
-                            ResultsFilterChip(
-                              label: 'Dalam ${resultsController.radiusKm} km',
-                              selected: false,
-                              trailingIcon: Icons.keyboard_arrow_down,
-                              onTap: () => _openRadiusSheet(resultsController),
+                              const SizedBox(height: 10),
+                            ],
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: <Widget>[
+                                ResultsFilterChip(
+                                  label: 'Buka sekarang',
+                                  selected: resultsController.openNowOnly,
+                                  onTap: () => resultsController.setOpenNowOnly(
+                                    !resultsController.openNowOnly,
+                                  ),
+                                ),
+                                ResultsFilterChip(
+                                  label: '${resultsController.radiusKm} km',
+                                  selected: false,
+                                  trailingIcon: Icons.keyboard_arrow_down,
+                                  onTap: () =>
+                                      _openRadiusSheet(resultsController),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -319,6 +337,15 @@ class _ResultsScreenState extends State<ResultsScreen> {
       }
     }
     return null;
+  }
+
+  String _contextSubtitle(LocationController locationController, int radiusKm) {
+    final String place =
+        !locationController.isUsingGps &&
+            locationController.selectedArea != null
+        ? locationController.selectedArea!.name
+        : 'posisi Anda';
+    return 'Dekat $place · $radiusKm km';
   }
 }
 

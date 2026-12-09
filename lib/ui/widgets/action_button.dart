@@ -55,3 +55,54 @@ class ActionButton extends StatelessWidget {
     );
   }
 }
+
+/// Inheritance: responsive secondary-Telepon and primary-Navigasi action pair.
+class PharmacyActionBar extends StatelessWidget {
+  const PharmacyActionBar({
+    super.key,
+    required this.pharmacyName,
+    required this.distanceText,
+    required this.onCall,
+    required this.onNavigate,
+  });
+
+  final String pharmacyName;
+  final String distanceText;
+  final VoidCallback onCall;
+  final VoidCallback onNavigate;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool stackActions = MediaQuery.textScalerOf(context).scale(16) >= 24;
+    final Widget callButton = ActionButton.secondary(
+      label: 'Telepon',
+      icon: Icons.phone_outlined,
+      semanticsLabel: 'Telepon $pharmacyName',
+      onPressed: onCall,
+    );
+    final Widget navigateButton = ActionButton.primary(
+      label: 'Navigasi',
+      icon: Icons.directions_outlined,
+      semanticsLabel: 'Navigasi ke $pharmacyName, $distanceText',
+      onPressed: onNavigate,
+    );
+
+    if (stackActions) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          navigateButton,
+          const SizedBox(height: 10),
+          callButton,
+        ],
+      );
+    }
+    return Row(
+      children: <Widget>[
+        Expanded(child: callButton),
+        const SizedBox(width: 12),
+        Expanded(child: navigateButton),
+      ],
+    );
+  }
+}

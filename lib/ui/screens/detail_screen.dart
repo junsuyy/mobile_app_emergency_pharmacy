@@ -12,7 +12,7 @@ import '../widgets/pharmacy_map.dart';
 import '../widgets/pharmacy_row.dart';
 import '../widgets/status_badge.dart';
 
-/// Inheritance: displays full pharmacy details, disclaimer, and pinned bottom actions.
+/// Inheritance: displays full pharmacy details, map preview, disclaimer, and pinned bottom actions.
 class DetailScreen extends StatelessWidget {
   const DetailScreen({
     super.key,
@@ -91,23 +91,10 @@ class DetailScreen extends StatelessWidget {
     final DateTime now = referenceTime ?? DateTime.now();
     final bool isStale = item.stockEntry.isStale(now);
     final bool needsPrescription = !item.medicine.canHaveSubstitute;
-    final bool stackActions = MediaQuery.textScalerOf(context).scale(16) >= 24;
-    final Widget callButton = ActionButton.primary(
-      label: 'Telepon',
-      icon: Icons.phone_outlined,
-      semanticsLabel: 'Telepon ${item.pharmacy.name}',
-      onPressed: () => _dialPharmacy(context, item.pharmacy.phone),
-    );
-    final Widget navigateButton = ActionButton.secondary(
-      label: 'Navigasi',
-      icon: Icons.directions_outlined,
-      semanticsLabel:
-          'Navigasi ke ${item.pharmacy.name}, ${formatDistanceKm(item.distanceKm)}',
-      onPressed: () => _openNavigation(context, item),
-    );
+    final String distanceText = formatDistanceKm(item.distanceKm);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail apotek')),
+      appBar: AppBar(title: Text(item.pharmacy.name)),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -117,8 +104,6 @@ class DetailScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(item.pharmacy.name, style: textTheme.headlineMedium),
-                    const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -131,6 +116,16 @@ class DetailScreen extends StatelessWidget {
                         if (isStale) const StaleDataBadge(),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      '${item.medicine.brand} (${item.medicine.activeIngredient} ${item.medicine.strength}, ${item.medicine.form})',
+                      style: textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      formatUpdatedAt(item.stockEntry.updatedAt, now),
+                      style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
+                    ),
                     if (item.medicine.warningText != null) ...<Widget>[
                       const SizedBox(height: 16),
                       InfoBanner(
@@ -139,41 +134,21 @@ class DetailScreen extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 20),
-                    _DetailRow(
-                      icon: Icons.medication_outlined,
-                      label: 'Obat',
-                      value:
-                          '${item.medicine.brand} (${item.medicine.activeIngredient} ${item.medicine.strength}, ${item.medicine.form})',
+                    Text(distanceLabel, style: textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.pharmacy.openingHours.closingLabel(),
+                      style: textTheme.bodyLarge,
                     ),
-                    const SizedBox(height: 14),
-                    _DetailRow(
-                      icon: Icons.near_me_outlined,
-                      label: 'Jarak',
-                      value: distanceLabel,
+                    const SizedBox(height: 4),
+                    Text(
+                      item.pharmacy.address,
+                      style: textTheme.bodyLarge,
                     ),
-                    const SizedBox(height: 14),
-                    _DetailRow(
-                      icon: Icons.location_on_outlined,
-                      label: 'Alamat',
-                      value: item.pharmacy.address,
-                    ),
-                    const SizedBox(height: 14),
-                    _DetailRow(
-                      icon: Icons.schedule_outlined,
-                      label: 'Jam buka',
-                      value: item.pharmacy.openingHours.closingLabel(),
-                    ),
-                    const SizedBox(height: 14),
-                    _DetailRow(
-                      icon: Icons.phone_outlined,
-                      label: 'Telepon',
-                      value: item.pharmacy.phone,
-                    ),
-                    const SizedBox(height: 14),
-                    _DetailRow(
-                      icon: Icons.update_outlined,
-                      label: 'Pembaruan stok',
-                      value: formatUpdatedAt(item.stockEntry.updatedAt, now),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.pharmacy.phone,
+                      style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
                     ),
                     if (userCoordinate != null) ...<Widget>[
                       const SizedBox(height: 20),
@@ -187,9 +162,9 @@ class DetailScreen extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 20),
-                    const InfoBanner(
-                      message:
-                          'Stok adalah perkiraan. Telepon apotek untuk memastikan.',
+                    Text(
+                      'Stok adalah perkiraan. Telepon apotek untuk memastikan.',
+                      style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
                     ),
                   ],
                 ),
@@ -198,72 +173,16 @@ class DetailScreen extends StatelessWidget {
             const Divider(height: 1),
             Padding(
               padding: const EdgeInsets.all(16),
-              child: stackActions
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        callButton,
-                        const SizedBox(height: 10),
-                        navigateButton,
-                      ],
-                    )
-                  : Row(
-                      children: <Widget>[
-                        Expanded(child: callButton),
-                        const SizedBox(width: 12),
-                        Expanded(child: navigateButton),
-                      ],
-                    ),
+              child: PharmacyActionBar(
+                pharmacyName: item.pharmacy.name,
+                distanceText: distanceText,
+                onCall: () => _dialPharmacy(context, item.pharmacy.phone),
+                onNavigate: () => _openNavigation(context, item),
+              ),
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-/// Inheritance: displays one labeled icon-value row inside pharmacy detail content.
-class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppColors colors = AppColors.of(context);
-    final TextTheme textTheme = Theme.of(context).textTheme;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(top: 2),
-          child: Icon(icon, size: 20, color: colors.teks2),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                label,
-                style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                value,
-                style: textTheme.bodyLarge?.copyWith(color: colors.teks),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

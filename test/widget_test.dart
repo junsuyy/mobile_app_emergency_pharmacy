@@ -234,7 +234,13 @@ void main() {
 
       await tester.tap(find.text('Apotek Sehat 1'));
       await tester.pumpAndSettle();
-      expect(find.text('Detail apotek'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Apotek Sehat 1'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Jl. Danau Tamblingan No. 12, Sanur'), findsOneWidget);
       expect(
         find.text('Stok adalah perkiraan. Telepon apotek untuk memastikan.'),
@@ -336,6 +342,43 @@ void main() {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   });
 
+  testWidgets('Tombol toggle tema mengganti mode terang dan gelap secara manual', (
+    WidgetTester tester,
+  ) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+
+    final LocationController locationController = LocationController(
+      locationProvider: const _FakeLocationProvider(
+        LocationFailure(LocationFailureReason.permissionDenied),
+      ),
+    )..markInitialPromptShown();
+
+    await tester.pumpWidget(
+      ApotekDaruratApp(locationController: locationController),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
+      AppColors.light.latar,
+    );
+
+    await tester.tap(find.byIcon(Icons.dark_mode_outlined));
+    await tester.pumpAndSettle();
+    expect(
+      AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
+      AppColors.dark.latar,
+    );
+
+    await tester.tap(find.byIcon(Icons.light_mode_outlined));
+    await tester.pumpAndSettle();
+    expect(
+      AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
+      AppColors.light.latar,
+    );
+  });
+
   testWidgets(
     'Hasil menampilkan hero card, filter Buka sekarang, dan ganti radius tanpa overflow',
     (WidgetTester tester) async {
@@ -383,20 +426,38 @@ void main() {
       await tester.tap(find.widgetWithText(QuickChip, 'Paracetamol'));
       await tester.pumpAndSettle();
 
+      expect(find.text('Dekat posisi Anda · 5 km'), findsOneWidget);
       expect(find.text('Terdekat dan buka'), findsOneWidget);
       expect(find.text('Apotek Sehat 1'), findsOneWidget);
       expect(find.text('Tersedia'), findsOneWidget);
       expect(find.text('Telepon'), findsOneWidget);
       expect(find.text('Navigasi'), findsOneWidget);
-      expect(find.textContaining('Diperbarui'), findsOneWidget);
+      expect(
+        tester
+            .widget<ActionButton>(find.widgetWithText(ActionButton, 'Navigasi'))
+            .isPrimary,
+        isTrue,
+      );
+      expect(
+        tester
+            .widget<ActionButton>(find.widgetWithText(ActionButton, 'Telepon'))
+            .isPrimary,
+        isFalse,
+      );
+      expect(
+        tester.widget<Text>(find.text('0,0 km')).style?.fontSize,
+        32,
+      );
+      expect(find.textContaining('Stok dicek'), findsOneWidget);
       expect(find.byType(PharmacyRow), findsNothing);
 
       // Ganti radius ke 10 km: ph02 masih tersaring karena tutup pukul 01.00.
-      await tester.tap(find.text('Dalam 5 km'));
+      await tester.tap(find.text('5 km'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Dalam 10 km'));
       await tester.pumpAndSettle();
-      expect(find.text('Dalam 10 km'), findsOneWidget);
+      expect(find.text('Dekat posisi Anda · 10 km'), findsOneWidget);
+      expect(find.text('10 km'), findsOneWidget);
       expect(find.text('Apotek Sehat 2'), findsNothing);
 
       // Matikan filter Buka sekarang: ph02 tampil di baris biasa dengan status Tutup.
@@ -473,7 +534,13 @@ void main() {
       // Ketuk kartu untuk masuk ke Detail, verifikasi konten & tombol menempel di bawah.
       await tester.tap(find.text('Apotek Sehat 1'));
       await tester.pumpAndSettle();
-      expect(find.text('Detail apotek'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Apotek Sehat 1'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Sanmol (Paracetamol 500 mg, Tablet)'), findsOneWidget);
       expect(find.text('Jl. Danau Tamblingan, Sanur'), findsOneWidget);
       expect(find.text('Buka 24 jam'), findsOneWidget);
@@ -598,6 +665,8 @@ void main() {
           actionLauncher: _FakeActionLauncher(),
           routeProvider: const StraightLineRouteProvider(),
           clock: _FakeClock(now),
+          themeMode: ThemeMode.dark,
+          onToggleTheme: (_) {},
           child: MaterialApp(
             theme: AppTheme.dark,
             home: DetailScreen(result: sampleResult, referenceTime: now),
@@ -737,6 +806,8 @@ void main() {
                 launcher ?? _FakeActionLauncher(navigationResult: false),
             routeProvider: const StraightLineRouteProvider(),
             clock: _FakeClock(demoNight),
+            themeMode: ThemeMode.light,
+            onToggleTheme: (_) {},
             child: MaterialApp(
               key: UniqueKey(),
               theme: AppTheme.light,
@@ -821,6 +892,8 @@ void main() {
           actionLauncher: _FakeActionLauncher(),
           routeProvider: const StraightLineRouteProvider(),
           clock: _FakeClock(demoNight),
+          themeMode: ThemeMode.light,
+          onToggleTheme: (_) {},
           child: MaterialApp(
             key: UniqueKey(),
             theme: AppTheme.light,
