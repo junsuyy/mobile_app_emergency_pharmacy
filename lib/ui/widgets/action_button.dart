@@ -13,6 +13,7 @@ class ActionButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.semanticsLabel,
   }) : isPrimary = true;
 
   const ActionButton.secondary({
@@ -20,26 +21,37 @@ class ActionButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.semanticsLabel,
   }) : isPrimary = false;
 
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
   final bool isPrimary;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
-    if (isPrimary) {
-      return FilledButton.icon(
-        onPressed: onPressed,
-        icon: Icon(icon),
-        label: Text(label),
-      );
+    final Widget button = isPrimary
+        ? FilledButton.icon(
+            onPressed: onPressed,
+            icon: Icon(icon),
+            label: Text(label),
+          )
+        : OutlinedButton.icon(
+            onPressed: onPressed,
+            icon: Icon(icon),
+            label: Text(label),
+          );
+
+    if (semanticsLabel == null) {
+      return button;
     }
-    return OutlinedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label),
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      label: semanticsLabel,
+      child: button,
     );
   }
 }

@@ -26,6 +26,7 @@ class AppScope extends InheritedWidget {
     required this.resultsController,
     required this.actionLauncher,
     required this.routeProvider,
+    required this.clock,
     required super.child,
   });
 
@@ -34,6 +35,7 @@ class AppScope extends InheritedWidget {
   final ResultsController resultsController;
   final ActionLauncher actionLauncher;
   final RouteProvider routeProvider;
+  final AppClock clock;
 
   static AppScope of(BuildContext context) {
     final AppScope? scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -47,7 +49,8 @@ class AppScope extends InheritedWidget {
         locationController != oldWidget.locationController ||
         resultsController != oldWidget.resultsController ||
         actionLauncher != oldWidget.actionLauncher ||
-        routeProvider != oldWidget.routeProvider;
+        routeProvider != oldWidget.routeProvider ||
+        clock != oldWidget.clock;
   }
 }
 
@@ -60,6 +63,7 @@ class ApotekDaruratApp extends StatefulWidget {
     this.resultsController,
     this.actionLauncher,
     this.routeProvider,
+    this.clock,
   });
 
   final MedicineSearchController? searchController;
@@ -67,6 +71,7 @@ class ApotekDaruratApp extends StatefulWidget {
   final ResultsController? resultsController;
   final ActionLauncher? actionLauncher;
   final RouteProvider? routeProvider;
+  final AppClock? clock;
 
   @override
   State<ApotekDaruratApp> createState() => _ApotekDaruratAppState();
@@ -76,6 +81,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
   MedicineSearchController? _ownedSearchController;
   LocationController? _ownedLocationController;
   ResultsController? _ownedResultsController;
+  late final AppClock _clock;
 
   MedicineSearchController get _searchController {
     return widget.searchController ?? _ownedSearchController!;
@@ -100,11 +106,11 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
   @override
   void initState() {
     super.initState();
-    final SystemClock clock = SystemClock();
+    _clock = widget.clock ?? SimulatedClock();
     final PharmacyRepository? sharedRepository =
         (widget.searchController == null || widget.resultsController == null)
             ? PharmacyRepository(
-                dataSource: JsonAssetDataSource(now: clock.now),
+                dataSource: JsonAssetDataSource(now: _clock.now),
               )
             : null;
 
@@ -127,7 +133,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
         repository: sharedRepository!,
         searchService: PharmacySearchService(
           repository: sharedRepository,
-          clock: clock,
+          clock: _clock,
         ),
         substituteService: SubstituteService(repository: sharedRepository),
       );
@@ -150,6 +156,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
       resultsController: _resultsController,
       actionLauncher: _actionLauncher,
       routeProvider: _routeProvider,
+      clock: _clock,
       child: MaterialApp(
         title: 'ApotekDarurat',
         debugShowCheckedModeBanner: false,

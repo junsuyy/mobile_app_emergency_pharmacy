@@ -17,7 +17,7 @@ import 'services/text_matcher.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final SystemClock clock = SystemClock();
+  final SimulatedClock clock = SimulatedClock();
   final PharmacyRepository repository = PharmacyRepository(
     dataSource: JsonAssetDataSource(now: clock.now),
   );
@@ -43,6 +43,7 @@ void main() {
       locationController: locationController,
       resultsController: resultsController,
       routeProvider: const StraightLineRouteProvider(),
+      clock: clock,
     ),
   );
 }

@@ -235,7 +235,7 @@ Catatan: aplikasi tidak mendeteksi koneksi internet. Bila Navigasi gagal dibuka,
 - Tiga skenario demo berjalan berturut-turut tanpa error, pada jam simulasi 01.00.
 - `flutter analyze` dan `flutter test` bersih.
 
-- [ ] Validasi di HP  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP  Catatan: ______  Commit: S8 Done______
 
 ## 5. Paket data (dikerjakan lu bersama agen)
 

@@ -29,20 +29,24 @@ class RadiusSheet extends StatelessWidget {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text('Pilih jarak pencarian', style: textTheme.titleLarge),
-          const SizedBox(height: 16),
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: AppRules.radiusStepsKm.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (BuildContext context, int index) {
+    final double maxHeight = MediaQuery.sizeOf(context).height * 0.7;
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxHeight),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('Pilih jarak pencarian', style: textTheme.titleLarge),
+            const SizedBox(height: 16),
+            Flexible(
+              child: ListView.separated(
+                shrinkWrap: true,
+                itemCount: AppRules.radiusStepsKm.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (BuildContext context, int index) {
               final int km = AppRules.radiusStepsKm[index];
               final bool isSelected = km == selectedRadiusKm;
               return Semantics(
@@ -75,7 +79,9 @@ class RadiusSheet extends StatelessWidget {
               );
             },
           ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

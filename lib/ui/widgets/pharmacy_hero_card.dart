@@ -34,11 +34,14 @@ class PharmacyHeroCard extends StatelessWidget {
     final Widget callButton = ActionButton.primary(
       label: 'Telepon',
       icon: Icons.phone_outlined,
+      semanticsLabel: 'Telepon ${result.pharmacy.name}',
       onPressed: onCall ?? () {},
     );
     final Widget navigateButton = ActionButton.secondary(
       label: 'Navigasi',
       icon: Icons.directions_outlined,
+      semanticsLabel:
+          'Navigasi ke ${result.pharmacy.name}, ${formatDistanceKm(result.distanceKm)}',
       onPressed: onNavigate ?? () {},
     );
 

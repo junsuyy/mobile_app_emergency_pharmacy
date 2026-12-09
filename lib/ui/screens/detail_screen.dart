@@ -95,11 +95,14 @@ class DetailScreen extends StatelessWidget {
     final Widget callButton = ActionButton.primary(
       label: 'Telepon',
       icon: Icons.phone_outlined,
+      semanticsLabel: 'Telepon ${item.pharmacy.name}',
       onPressed: () => _dialPharmacy(context, item.pharmacy.phone),
     );
     final Widget navigateButton = ActionButton.secondary(
       label: 'Navigasi',
       icon: Icons.directions_outlined,
+      semanticsLabel:
+          'Navigasi ke ${item.pharmacy.name}, ${formatDistanceKm(item.distanceKm)}',
       onPressed: () => _openNavigation(context, item),
     );
 

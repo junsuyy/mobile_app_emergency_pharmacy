@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:apotek_darurat/app.dart';
@@ -7,6 +8,7 @@ import 'package:apotek_darurat/controllers/medicine_search_controller.dart';
 import 'package:apotek_darurat/controllers/results_controller.dart';
 import 'package:apotek_darurat/core/app_colors.dart';
 import 'package:apotek_darurat/core/app_theme.dart';
+import 'package:apotek_darurat/data/json_asset_data_source.dart';
 import 'package:apotek_darurat/data/pharmacy_data_source.dart';
 import 'package:apotek_darurat/data/pharmacy_repository.dart';
 import 'package:apotek_darurat/domain/area.dart';
@@ -34,6 +36,7 @@ import 'package:apotek_darurat/ui/widgets/pharmacy_map.dart';
 import 'package:apotek_darurat/ui/widgets/pharmacy_row.dart';
 import 'package:apotek_darurat/ui/widgets/quick_chip.dart';
 import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/services.dart' show CachingAssetBundle;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -594,6 +597,7 @@ void main() {
           ),
           actionLauncher: _FakeActionLauncher(),
           routeProvider: const StraightLineRouteProvider(),
+          clock: _FakeClock(now),
           child: MaterialApp(
             theme: AppTheme.dark,
             home: DetailScreen(result: sampleResult, referenceTime: now),
@@ -630,85 +634,179 @@ void main() {
     },
   );
 
-  testWidgets('Skenario C, obat resep, data lama >24 jam, luar Bali, dan gagal navigasi', (
-    WidgetTester tester,
-  ) async {
-    final DateTime demoNight = DateTime(2026, 5, 1, 1, 0);
-    final Coordinate sanur = Coordinate(lat: -8.6750, lng: 115.2611);
-    final Coordinate denpasar = Coordinate(lat: -8.6680, lng: 115.2060);
-    final OverTheCounterMedicine sanmol = OverTheCounterMedicine(
-      id: 'md01',
-      brand: 'Sanmol',
-      activeIngredient: 'Paracetamol',
-      strength: '500 mg',
-      form: 'Tablet',
-    );
-    final OverTheCounterMedicine biogesic = OverTheCounterMedicine(
-      id: 'md11',
-      brand: 'Biogesic',
-      activeIngredient: 'Paracetamol',
-      strength: '500 mg',
-      form: 'Tablet',
-    );
-    final PrescriptionMedicine amoxsan = PrescriptionMedicine(
-      id: 'md04',
-      brand: 'Amoxsan',
-      activeIngredient: 'Amoxicillin',
-      strength: '500 mg',
-      form: 'Kapsul',
-    );
-    final _S7DataSource dataSource = _S7DataSource(
-      pharmacies: <Pharmacy>[
-        Pharmacy(
-          id: 'ph01',
-          name: 'Apotek Sehat 1',
-          address: 'Jl. Danau Tamblingan No. 12, Sanur',
-          phone: '+62361000101',
-          coordinate: sanur,
-          openingHours: OpeningHours(is24h: true),
-          region: 'Sanur',
-        ),
-        Pharmacy(
-          id: 'ph02',
-          name: 'Apotek Sehat 2',
-          address: 'Jl. Teuku Umar No. 45, Denpasar',
-          phone: '+62361000102',
-          coordinate: denpasar,
-          openingHours: OpeningHours(is24h: false, open: '08:00', close: '22:00'),
-          region: 'Denpasar',
-        ),
-      ],
-      medicines: <Medicine>[sanmol, biogesic, amoxsan],
-      stocks: <StockEntry>[
-        StockEntry(
-          pharmacyId: 'ph01',
-          medicineId: 'md01',
-          quantity: 12,
-          updatedAt: demoNight.subtract(const Duration(minutes: 15)),
-        ),
-        StockEntry(
-          pharmacyId: 'ph02',
-          medicineId: 'md04',
-          quantity: 8,
-          updatedAt: demoNight.subtract(const Duration(hours: 25)),
-        ),
-      ],
-    );
-    final PharmacyRepository repository = PharmacyRepository(dataSource: dataSource);
-    final ResultsController resultsController = ResultsController(
-      repository: repository,
-      searchService: PharmacySearchService(
+  testWidgets(
+    'Skenario C, obat resep, data lama >24 jam, luar Bali, dan gagal navigasi',
+    (WidgetTester tester) async {
+      final DateTime demoNight = DateTime(2026, 5, 1, 1, 0);
+      final Coordinate sanur = Coordinate(lat: -8.6750, lng: 115.2611);
+      final Coordinate denpasar = Coordinate(lat: -8.6680, lng: 115.2060);
+      final OverTheCounterMedicine sanmol = OverTheCounterMedicine(
+        id: 'md01',
+        brand: 'Sanmol',
+        activeIngredient: 'Paracetamol',
+        strength: '500 mg',
+        form: 'Tablet',
+      );
+      final OverTheCounterMedicine biogesic = OverTheCounterMedicine(
+        id: 'md11',
+        brand: 'Biogesic',
+        activeIngredient: 'Paracetamol',
+        strength: '500 mg',
+        form: 'Tablet',
+      );
+      final PrescriptionMedicine amoxsan = PrescriptionMedicine(
+        id: 'md04',
+        brand: 'Amoxsan',
+        activeIngredient: 'Amoxicillin',
+        strength: '500 mg',
+        form: 'Kapsul',
+      );
+      final _S7DataSource dataSource = _S7DataSource(
+        pharmacies: <Pharmacy>[
+          Pharmacy(
+            id: 'ph01',
+            name: 'Apotek Sehat 1',
+            address: 'Jl. Danau Tamblingan No. 12, Sanur',
+            phone: '+62361000101',
+            coordinate: sanur,
+            openingHours: OpeningHours(is24h: true),
+            region: 'Sanur',
+          ),
+          Pharmacy(
+            id: 'ph02',
+            name: 'Apotek Sehat 2',
+            address: 'Jl. Teuku Umar No. 45, Denpasar',
+            phone: '+62361000102',
+            coordinate: denpasar,
+            openingHours: OpeningHours(
+              is24h: false,
+              open: '08:00',
+              close: '22:00',
+            ),
+            region: 'Denpasar',
+          ),
+        ],
+        medicines: <Medicine>[sanmol, biogesic, amoxsan],
+        stocks: <StockEntry>[
+          StockEntry(
+            pharmacyId: 'ph01',
+            medicineId: 'md01',
+            quantity: 12,
+            updatedAt: demoNight.subtract(const Duration(minutes: 15)),
+          ),
+          StockEntry(
+            pharmacyId: 'ph02',
+            medicineId: 'md04',
+            quantity: 8,
+            updatedAt: demoNight.subtract(const Duration(hours: 25)),
+          ),
+        ],
+      );
+      final PharmacyRepository repository = PharmacyRepository(
+        dataSource: dataSource,
+      );
+      final ResultsController resultsController = ResultsController(
         repository: repository,
-        clock: _FakeClock(demoNight),
-      ),
-      substituteService: SubstituteService(repository: repository),
-    );
-    final LocationController locationController = LocationController(
-      locationProvider: _FakeLocationProvider(LocationSuccess(sanur)),
-    )..markInitialPromptShown();
-    await locationController.requestGpsLocation();
+        searchService: PharmacySearchService(
+          repository: repository,
+          clock: _FakeClock(demoNight),
+        ),
+        substituteService: SubstituteService(repository: repository),
+      );
+      final LocationController locationController = LocationController(
+        locationProvider: _FakeLocationProvider(LocationSuccess(sanur)),
+      )..markInitialPromptShown();
+      await locationController.requestGpsLocation();
 
-    Future<void> pumpResults(SearchTarget target, {_FakeActionLauncher? launcher}) async {
+      Future<void> pumpResults(
+        SearchTarget target, {
+        _FakeActionLauncher? launcher,
+      }) async {
+        await tester.pumpWidget(
+          AppScope(
+            medicineSearchController: MedicineSearchController(
+              repository: repository,
+              searchService: MedicineSearchService(
+                repository: repository,
+                matcher: const FuzzyMatcher(),
+              ),
+            ),
+            locationController: locationController,
+            resultsController: resultsController,
+            actionLauncher:
+                launcher ?? _FakeActionLauncher(navigationResult: false),
+            routeProvider: const StraightLineRouteProvider(),
+            clock: _FakeClock(demoNight),
+            child: MaterialApp(
+              key: UniqueKey(),
+              theme: AppTheme.light,
+              home: ResultsScreen(key: UniqueKey(), target: target),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      // 1. Skenario C: Biogesic kosong -> perluas radius + pilih pengganti Sanmol.
+      await pumpResults(BrandTarget(biogesic));
+      expect(
+        find.text(
+          'Tidak ada apotek buka yang punya Biogesic (Paracetamol 500 mg) dalam 5 km.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Cari sampai 10 km'), findsOneWidget);
+      await tester.tap(find.text('Lihat obat pengganti'));
+      await tester.pumpAndSettle();
+      expect(find.text('Obat pengganti dengan zat aktif sama'), findsOneWidget);
+      await tester.tap(find.text('Sanmol'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apotek Sehat 1'), findsOneWidget);
+
+      // Gagal Navigasi menampilkan pesan sesuai DESIGN.md.
+      await tester.tap(find.widgetWithText(ActionButton, 'Navigasi'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda.',
+        ),
+        findsOneWidget,
+      );
+
+      // 2. Obat resep + stok > 24 jam tampil lencana dan peringatan di Hasil & Detail.
+      await pumpResults(BrandTarget(amoxsan));
+      await tester.tap(find.text('Cari sampai 10 km'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Buka sekarang'));
+      await tester.pumpAndSettle();
+      expect(find.text('Perlu resep'), findsOneWidget);
+      expect(find.text('Data lama, hubungi apotek'), findsOneWidget);
+      expect(
+        find.text(
+          'Obat ini perlu resep dokter. Hubungi apotek sebelum datang.',
+        ),
+        findsOneWidget,
+      );
+
+      // Masuk ke DetailScreen: lencana resep, data lama, dan peringatan tetap tampil.
+      await tester.tap(find.text('Apotek Sehat 2'));
+      await tester.pumpAndSettle();
+      expect(find.text('Perlu resep'), findsOneWidget);
+      expect(find.text('Data lama, hubungi apotek'), findsOneWidget);
+      expect(
+        find.text(
+          'Obat ini perlu resep dokter. Hubungi apotek sebelum datang.',
+        ),
+        findsOneWidget,
+      );
+
+      // 3. Koordinat di luar Bali menampilkan pesan cakupan.
+      final LocationController outsideLocation = LocationController(
+        locationProvider: _FakeLocationProvider(
+          LocationSuccess(Coordinate(lat: -6.2088, lng: 106.8456)),
+        ),
+      )..markInitialPromptShown();
+      await outsideLocation.requestGpsLocation();
       await tester.pumpWidget(
         AppScope(
           medicineSearchController: MedicineSearchController(
@@ -718,97 +816,135 @@ void main() {
               matcher: const FuzzyMatcher(),
             ),
           ),
-          locationController: locationController,
+          locationController: outsideLocation,
           resultsController: resultsController,
-          actionLauncher: launcher ?? _FakeActionLauncher(navigationResult: false),
+          actionLauncher: _FakeActionLauncher(),
           routeProvider: const StraightLineRouteProvider(),
+          clock: _FakeClock(demoNight),
           child: MaterialApp(
             key: UniqueKey(),
             theme: AppTheme.light,
-            home: ResultsScreen(key: UniqueKey(), target: target),
+            home: ResultsScreen(key: UniqueKey(), target: BrandTarget(sanmol)),
           ),
         ),
       );
       await tester.pumpAndSettle();
-    }
+      expect(
+        find.text(
+          'Layanan ini baru mencakup Bali. Pilih area untuk melanjutkan.',
+        ),
+        findsOneWidget,
+      );
+    });
 
-    // 1. Skenario C: Biogesic kosong -> perluas radius + pilih pengganti Sanmol.
-    await pumpResults(BrandTarget(biogesic));
+  testWidgets('S8: tekan lama atur jam simulasi 01.00 dan jalankan skenario A, B, C berurutan', (
+    WidgetTester tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+
+    final SimulatedClock simulatedClock = SimulatedClock();
+    final PharmacyRepository repository = PharmacyRepository(
+      dataSource: JsonAssetDataSource(
+        now: simulatedClock.now,
+        bundle: _LocalAssetBundle(),
+      ),
+    );
+    await repository.load();
+
+    final MedicineSearchController searchController = MedicineSearchController(
+      repository: repository,
+      searchService: MedicineSearchService(
+        repository: repository,
+        matcher: const FuzzyMatcher(),
+      ),
+    );
+    await searchController.initialize();
+
+    final ResultsController resultsController = ResultsController(
+      repository: repository,
+      searchService: PharmacySearchService(
+        repository: repository,
+        clock: simulatedClock,
+      ),
+      substituteService: SubstituteService(repository: repository),
+    );
+
+    final LocationController locationController = LocationController(
+      locationProvider: _FakeLocationProvider(
+        LocationSuccess(Coordinate(lat: -8.6750, lng: 115.2611)),
+      ),
+    )..markInitialPromptShown();
+    await locationController.requestGpsLocation();
+
+    await tester.pumpWidget(
+      ApotekDaruratApp(
+        searchController: searchController,
+        locationController: locationController,
+        resultsController: resultsController,
+        clock: simulatedClock,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tekan lama nama aplikasi untuk menyetel jam simulasi 01.00.
+    await tester.longPress(find.text('ApotekDarurat'));
+    await tester.pumpAndSettle();
+    expect(find.text('Jam simulasi demo'), findsOneWidget);
+    await tester.ensureVisible(find.text('Set 01.00 (demo malam)'));
+    await tester.tap(find.text('Set 01.00 (demo malam)'));
+    await tester.pumpAndSettle();
+    expect(simulatedClock.isSimulated, isTrue);
+    expect(simulatedClock.now().hour, 1);
+    expect(find.text('Jam simulasi: 01.00'), findsOneWidget);
+
+    // Skenario A: ketuk chip Paracetamol -> Apotek Sehat 1 (24 jam, Sanur).
+    await tester.ensureVisible(find.widgetWithText(QuickChip, 'Paracetamol'));
+    await tester.tap(find.widgetWithText(QuickChip, 'Paracetamol'));
+    await tester.pumpAndSettle();
+    expect(find.text('Terdekat dan buka'), findsOneWidget);
+    expect(find.text('Apotek Sehat 1'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Telepon Apotek Sehat 1'),
+      findsOneWidget,
+    );
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Skenario B: cari Panadol -> ph01 stok 0 dilewati, Apotek Sehat 3 (18-02) tampil.
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.enterText(find.byType(TextField), 'Panadol');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Panadol (Paracetamol 500 mg)'));
+    await tester.tap(find.text('Panadol (Paracetamol 500 mg)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Apotek Sehat 3'), findsOneWidget);
+    expect(find.text('Apotek Sehat 1'), findsNothing);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Skenario C: cari Biogesic -> kosong dalam 5 km -> pilih pengganti Sanmol -> Apotek Sehat 1.
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.enterText(find.byType(TextField), 'Biogesic');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Biogesic (Paracetamol 500 mg)'));
+    await tester.tap(find.text('Biogesic (Paracetamol 500 mg)'));
+    await tester.pumpAndSettle();
     expect(
       find.text('Tidak ada apotek buka yang punya Biogesic (Paracetamol 500 mg) dalam 5 km.'),
       findsOneWidget,
     );
-    expect(find.text('Cari sampai 10 km'), findsOneWidget);
+    await tester.ensureVisible(find.text('Lihat obat pengganti'));
     await tester.tap(find.text('Lihat obat pengganti'));
     await tester.pumpAndSettle();
-    expect(find.text('Obat pengganti dengan zat aktif sama'), findsOneWidget);
+    await tester.ensureVisible(find.text('Sanmol'));
     await tester.tap(find.text('Sanmol'));
     await tester.pumpAndSettle();
     expect(find.text('Apotek Sehat 1'), findsOneWidget);
-
-    // Gagal Navigasi menampilkan pesan sesuai DESIGN.md.
-    await tester.tap(find.widgetWithText(ActionButton, 'Navigasi'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda.'),
-      findsOneWidget,
-    );
-
-    // 2. Obat resep + stok > 24 jam tampil lencana dan peringatan di Hasil & Detail.
-    await pumpResults(BrandTarget(amoxsan));
-    await tester.tap(find.text('Cari sampai 10 km'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Buka sekarang'));
-    await tester.pumpAndSettle();
-    expect(find.text('Perlu resep'), findsOneWidget);
-    expect(find.text('Data lama, hubungi apotek'), findsOneWidget);
-    expect(
-      find.text('Obat ini perlu resep dokter. Hubungi apotek sebelum datang.'),
-      findsOneWidget,
-    );
-
-    // Masuk ke DetailScreen: lencana resep, data lama, dan peringatan tetap tampil.
-    await tester.tap(find.text('Apotek Sehat 2'));
-    await tester.pumpAndSettle();
-    expect(find.text('Perlu resep'), findsOneWidget);
-    expect(find.text('Data lama, hubungi apotek'), findsOneWidget);
-    expect(
-      find.text('Obat ini perlu resep dokter. Hubungi apotek sebelum datang.'),
-      findsOneWidget,
-    );
-
-    // 3. Koordinat di luar Bali menampilkan pesan cakupan.
-    final LocationController outsideLocation = LocationController(
-      locationProvider: _FakeLocationProvider(
-        LocationSuccess(Coordinate(lat: -6.2088, lng: 106.8456)),
-      ),
-    )..markInitialPromptShown();
-    await outsideLocation.requestGpsLocation();
-    await tester.pumpWidget(
-      AppScope(
-        medicineSearchController: MedicineSearchController(
-          repository: repository,
-          searchService: MedicineSearchService(
-            repository: repository,
-            matcher: const FuzzyMatcher(),
-          ),
-        ),
-        locationController: outsideLocation,
-        resultsController: resultsController,
-        actionLauncher: _FakeActionLauncher(),
-        routeProvider: const StraightLineRouteProvider(),
-        child: MaterialApp(
-          key: UniqueKey(),
-          theme: AppTheme.light,
-          home: ResultsScreen(key: UniqueKey(), target: BrandTarget(sanmol)),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Layanan ini baru mencakup Bali. Pilih area untuk melanjutkan.'),
-      findsOneWidget,
-    );
   });
 }
 
@@ -831,4 +967,12 @@ class _S7DataSource implements PharmacyDataSource {
 
   @override
   Future<List<StockEntry>> loadStock() async => stocks;
+}
+
+class _LocalAssetBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async {
+    final Uint8List bytes = File(key).readAsBytesSync();
+    return ByteData.sublistView(bytes);
+  }
 }

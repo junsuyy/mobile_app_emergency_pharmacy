@@ -132,6 +132,22 @@ void main() {
       expect(current.isAfter(after), isFalse);
     });
 
+    test('SimulatedClock overrides hour/minute cleanly and resets to system time', () {
+      final SimulatedClock clock = SimulatedClock();
+      expect(clock.isSimulated, isFalse);
+
+      final DateTime noon = DateTime(2026, 5, 1, 12, 0);
+      clock.setHourMinute(1, 0, relativeTo: noon);
+      expect(clock.isSimulated, isTrue);
+      expect(clock.now(), DateTime(2026, 5, 2, 1, 0));
+
+      clock.setTime(DateTime(2026, 5, 1, 1, 0));
+      expect(clock.now(), DateTime(2026, 5, 1, 1, 0));
+
+      clock.useSystemTime();
+      expect(clock.isSimulated, isFalse);
+    });
+
     test('throws catchable DataLoadException on missing or corrupt JSON', () async {
       final _StubAssetBundle brokenBundle = _StubAssetBundle(<String, String>{
         'assets/data/medicines.json': '{not-valid-json',

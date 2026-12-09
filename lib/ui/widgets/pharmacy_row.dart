@@ -74,29 +74,37 @@ class PharmacyRow extends StatelessWidget {
       isOpen: result.isOpen,
     );
 
-    return InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 56),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: stackStatus
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    infoColumn,
-                    const SizedBox(height: 8),
-                    badge,
-                  ],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: <Widget>[
-                    Expanded(child: infoColumn),
-                    const SizedBox(width: 12),
-                    badge,
-                  ],
-                ),
+    final String statusText =
+        result.isOpen ? result.stockEntry.status.label : 'Tutup';
+
+    return Semantics(
+      button: true,
+      label:
+          '${result.pharmacy.name}, ${formatDistanceKm(result.distanceKm)}, $statusText',
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: stackStatus
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      infoColumn,
+                      const SizedBox(height: 8),
+                      badge,
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: <Widget>[
+                      Expanded(child: infoColumn),
+                      const SizedBox(width: 12),
+                      badge,
+                    ],
+                  ),
+          ),
         ),
       ),
     );
