@@ -106,7 +106,7 @@ void main() {
 
       expect(pharmacies, hasLength(36));
       expect(medicines, hasLength(15));
-      expect(stocks, hasLength(6));
+      expect(stocks, hasLength(205));
       expect(medicines.whereType<OverTheCounterMedicine>(), hasLength(12));
       expect(medicines.whereType<PrescriptionMedicine>(), hasLength(3));
 

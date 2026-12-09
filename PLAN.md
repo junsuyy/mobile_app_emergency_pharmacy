@@ -280,7 +280,7 @@ Format berkas ada di `ARCHITECTURE.md` bagian 8. Tiga paket ini bukan slice kode
 - Tidak ada stok negatif. Semua `pharmacyId` dan `medicineId` merujuk ke data yang ada.
 
 **Tulis sendiri (lu):** tentukan titik demo (koordinat Sanur atau tempat lain) dan baca ulang tiga skenario di data untuk memastikan masuk akal.
-- [ ] Validasi  Catatan: ______  Commit: ______
+- [Done!] Validasi  Catatan: ______  Commit: D3 Done______
 
 ## 6. Jadwal perkiraan (hitung ulang setelah S0 dan S1)
 

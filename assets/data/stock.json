@@ -1,8 +1,1232 @@
 [
-  { "pharmacyId": "ph01", "medicineId": "md01", "quantity": 12, "updatedMinutesAgo": 15 },
-  { "pharmacyId": "ph01", "medicineId": "md02", "quantity": 0, "updatedMinutesAgo": 30 },
-  { "pharmacyId": "ph01", "medicineId": "md03", "quantity": 4, "updatedMinutesAgo": 60 },
-  { "pharmacyId": "ph02", "medicineId": "md01", "quantity": 3, "updatedMinutesAgo": 1500 },
-  { "pharmacyId": "ph02", "medicineId": "md04", "quantity": 8, "updatedMinutesAgo": 45 },
-  { "pharmacyId": "ph03", "medicineId": "md02", "quantity": 10, "updatedMinutesAgo": 20 }
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md01",
+    "quantity": 12,
+    "updatedMinutesAgo": 15
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 1500
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md02",
+    "quantity": 0,
+    "updatedMinutesAgo": 30
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md02",
+    "quantity": 10,
+    "updatedMinutesAgo": 20
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md11",
+    "quantity": 0,
+    "updatedMinutesAgo": 25
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md11",
+    "quantity": 0,
+    "updatedMinutesAgo": 40
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md03",
+    "quantity": 4,
+    "updatedMinutesAgo": 60
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md04",
+    "quantity": 8,
+    "updatedMinutesAgo": 45
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md12",
+    "quantity": 0,
+    "updatedMinutesAgo": 50
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 31
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 42
+  },
+  {
+    "pharmacyId": "ph01",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 90
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md11",
+    "quantity": 0,
+    "updatedMinutesAgo": 35
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 31
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 42
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 53
+  },
+  {
+    "pharmacyId": "ph02",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 103
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md01",
+    "quantity": 12,
+    "updatedMinutesAgo": 25
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 42
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 53
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 64
+  },
+  {
+    "pharmacyId": "ph03",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 116
+  },
+  {
+    "pharmacyId": "ph04",
+    "medicineId": "md01",
+    "quantity": 13,
+    "updatedMinutesAgo": 30
+  },
+  {
+    "pharmacyId": "ph04",
+    "medicineId": "md11",
+    "quantity": 0,
+    "updatedMinutesAgo": 35
+  },
+  {
+    "pharmacyId": "ph04",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 53
+  },
+  {
+    "pharmacyId": "ph04",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 64
+  },
+  {
+    "pharmacyId": "ph04",
+    "medicineId": "md09",
+    "quantity": 4,
+    "updatedMinutesAgo": 75
+  },
+  {
+    "pharmacyId": "ph04",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 129
+  },
+  {
+    "pharmacyId": "ph05",
+    "medicineId": "md01",
+    "quantity": 14,
+    "updatedMinutesAgo": 35
+  },
+  {
+    "pharmacyId": "ph05",
+    "medicineId": "md02",
+    "quantity": 12,
+    "updatedMinutesAgo": 53
+  },
+  {
+    "pharmacyId": "ph05",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 64
+  },
+  {
+    "pharmacyId": "ph05",
+    "medicineId": "md09",
+    "quantity": 4,
+    "updatedMinutesAgo": 75
+  },
+  {
+    "pharmacyId": "ph05",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 86
+  },
+  {
+    "pharmacyId": "ph05",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 142
+  },
+  {
+    "pharmacyId": "ph06",
+    "medicineId": "md01",
+    "quantity": 15,
+    "updatedMinutesAgo": 40
+  },
+  {
+    "pharmacyId": "ph06",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph06",
+    "medicineId": "md09",
+    "quantity": 4,
+    "updatedMinutesAgo": 75
+  },
+  {
+    "pharmacyId": "ph06",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 86
+  },
+  {
+    "pharmacyId": "ph06",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 97
+  },
+  {
+    "pharmacyId": "ph06",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 155
+  },
+  {
+    "pharmacyId": "ph07",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 94
+  },
+  {
+    "pharmacyId": "ph07",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 86
+  },
+  {
+    "pharmacyId": "ph07",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 97
+  },
+  {
+    "pharmacyId": "ph07",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 108
+  },
+  {
+    "pharmacyId": "ph07",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 168
+  },
+  {
+    "pharmacyId": "ph08",
+    "medicineId": "md01",
+    "quantity": 11,
+    "updatedMinutesAgo": 50
+  },
+  {
+    "pharmacyId": "ph08",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 97
+  },
+  {
+    "pharmacyId": "ph08",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 108
+  },
+  {
+    "pharmacyId": "ph08",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 119
+  },
+  {
+    "pharmacyId": "ph08",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 181
+  },
+  {
+    "pharmacyId": "ph09",
+    "medicineId": "md01",
+    "quantity": 12,
+    "updatedMinutesAgo": 55
+  },
+  {
+    "pharmacyId": "ph09",
+    "medicineId": "md02",
+    "quantity": 11,
+    "updatedMinutesAgo": 81
+  },
+  {
+    "pharmacyId": "ph09",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 108
+  },
+  {
+    "pharmacyId": "ph09",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 119
+  },
+  {
+    "pharmacyId": "ph09",
+    "medicineId": "md07",
+    "quantity": 4,
+    "updatedMinutesAgo": 130
+  },
+  {
+    "pharmacyId": "ph09",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 194
+  },
+  {
+    "pharmacyId": "ph10",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 121
+  },
+  {
+    "pharmacyId": "ph10",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph10",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 119
+  },
+  {
+    "pharmacyId": "ph10",
+    "medicineId": "md07",
+    "quantity": 4,
+    "updatedMinutesAgo": 130
+  },
+  {
+    "pharmacyId": "ph10",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph10",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 207
+  },
+  {
+    "pharmacyId": "ph11",
+    "medicineId": "md01",
+    "quantity": 14,
+    "updatedMinutesAgo": 65
+  },
+  {
+    "pharmacyId": "ph11",
+    "medicineId": "md02",
+    "quantity": 8,
+    "updatedMinutesAgo": 95
+  },
+  {
+    "pharmacyId": "ph11",
+    "medicineId": "md07",
+    "quantity": 4,
+    "updatedMinutesAgo": 130
+  },
+  {
+    "pharmacyId": "ph11",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph11",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 152
+  },
+  {
+    "pharmacyId": "ph11",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 220
+  },
+  {
+    "pharmacyId": "ph12",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 139
+  },
+  {
+    "pharmacyId": "ph12",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph12",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 152
+  },
+  {
+    "pharmacyId": "ph12",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 163
+  },
+  {
+    "pharmacyId": "ph12",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 233
+  },
+  {
+    "pharmacyId": "ph13",
+    "medicineId": "md01",
+    "quantity": 10,
+    "updatedMinutesAgo": 75
+  },
+  {
+    "pharmacyId": "ph13",
+    "medicineId": "md02",
+    "quantity": 10,
+    "updatedMinutesAgo": 109
+  },
+  {
+    "pharmacyId": "ph13",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 152
+  },
+  {
+    "pharmacyId": "ph13",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 163
+  },
+  {
+    "pharmacyId": "ph13",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 174
+  },
+  {
+    "pharmacyId": "ph13",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 246
+  },
+  {
+    "pharmacyId": "ph14",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 157
+  },
+  {
+    "pharmacyId": "ph14",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph14",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 163
+  },
+  {
+    "pharmacyId": "ph14",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 174
+  },
+  {
+    "pharmacyId": "ph14",
+    "medicineId": "md05",
+    "quantity": 4,
+    "updatedMinutesAgo": 185
+  },
+  {
+    "pharmacyId": "ph14",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 259
+  },
+  {
+    "pharmacyId": "ph15",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 166
+  },
+  {
+    "pharmacyId": "ph15",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 174
+  },
+  {
+    "pharmacyId": "ph15",
+    "medicineId": "md05",
+    "quantity": 4,
+    "updatedMinutesAgo": 185
+  },
+  {
+    "pharmacyId": "ph15",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 196
+  },
+  {
+    "pharmacyId": "ph15",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 272
+  },
+  {
+    "pharmacyId": "ph16",
+    "medicineId": "md01",
+    "quantity": 13,
+    "updatedMinutesAgo": 90
+  },
+  {
+    "pharmacyId": "ph16",
+    "medicineId": "md05",
+    "quantity": 4,
+    "updatedMinutesAgo": 185
+  },
+  {
+    "pharmacyId": "ph16",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 196
+  },
+  {
+    "pharmacyId": "ph16",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 207
+  },
+  {
+    "pharmacyId": "ph16",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 285
+  },
+  {
+    "pharmacyId": "ph17",
+    "medicineId": "md01",
+    "quantity": 14,
+    "updatedMinutesAgo": 95
+  },
+  {
+    "pharmacyId": "ph17",
+    "medicineId": "md02",
+    "quantity": 9,
+    "updatedMinutesAgo": 137
+  },
+  {
+    "pharmacyId": "ph17",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 196
+  },
+  {
+    "pharmacyId": "ph17",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 207
+  },
+  {
+    "pharmacyId": "ph17",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 218
+  },
+  {
+    "pharmacyId": "ph17",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 298
+  },
+  {
+    "pharmacyId": "ph18",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 193
+  },
+  {
+    "pharmacyId": "ph18",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph18",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 207
+  },
+  {
+    "pharmacyId": "ph18",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 218
+  },
+  {
+    "pharmacyId": "ph18",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 229
+  },
+  {
+    "pharmacyId": "ph18",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 311
+  },
+  {
+    "pharmacyId": "ph19",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 202
+  },
+  {
+    "pharmacyId": "ph19",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 218
+  },
+  {
+    "pharmacyId": "ph19",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 229
+  },
+  {
+    "pharmacyId": "ph19",
+    "medicineId": "md10",
+    "quantity": 4,
+    "updatedMinutesAgo": 240
+  },
+  {
+    "pharmacyId": "ph19",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 324
+  },
+  {
+    "pharmacyId": "ph20",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 211
+  },
+  {
+    "pharmacyId": "ph20",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 229
+  },
+  {
+    "pharmacyId": "ph20",
+    "medicineId": "md10",
+    "quantity": 4,
+    "updatedMinutesAgo": 240
+  },
+  {
+    "pharmacyId": "ph20",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 251
+  },
+  {
+    "pharmacyId": "ph20",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 97
+  },
+  {
+    "pharmacyId": "ph21",
+    "medicineId": "md01",
+    "quantity": 12,
+    "updatedMinutesAgo": 25
+  },
+  {
+    "pharmacyId": "ph21",
+    "medicineId": "md02",
+    "quantity": 8,
+    "updatedMinutesAgo": 45
+  },
+  {
+    "pharmacyId": "ph21",
+    "medicineId": "md10",
+    "quantity": 4,
+    "updatedMinutesAgo": 240
+  },
+  {
+    "pharmacyId": "ph21",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 251
+  },
+  {
+    "pharmacyId": "ph21",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph21",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 110
+  },
+  {
+    "pharmacyId": "ph22",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 49
+  },
+  {
+    "pharmacyId": "ph22",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph22",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 251
+  },
+  {
+    "pharmacyId": "ph22",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph22",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 273
+  },
+  {
+    "pharmacyId": "ph22",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 123
+  },
+  {
+    "pharmacyId": "ph23",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 58
+  },
+  {
+    "pharmacyId": "ph23",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph23",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 273
+  },
+  {
+    "pharmacyId": "ph23",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 284
+  },
+  {
+    "pharmacyId": "ph23",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 136
+  },
+  {
+    "pharmacyId": "ph24",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 67
+  },
+  {
+    "pharmacyId": "ph24",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 273
+  },
+  {
+    "pharmacyId": "ph24",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 284
+  },
+  {
+    "pharmacyId": "ph24",
+    "medicineId": "md08",
+    "quantity": 4,
+    "updatedMinutesAgo": 295
+  },
+  {
+    "pharmacyId": "ph24",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 149
+  },
+  {
+    "pharmacyId": "ph25",
+    "medicineId": "md01",
+    "quantity": 10,
+    "updatedMinutesAgo": 45
+  },
+  {
+    "pharmacyId": "ph25",
+    "medicineId": "md02",
+    "quantity": 12,
+    "updatedMinutesAgo": 73
+  },
+  {
+    "pharmacyId": "ph25",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 284
+  },
+  {
+    "pharmacyId": "ph25",
+    "medicineId": "md08",
+    "quantity": 4,
+    "updatedMinutesAgo": 295
+  },
+  {
+    "pharmacyId": "ph25",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 306
+  },
+  {
+    "pharmacyId": "ph25",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 162
+  },
+  {
+    "pharmacyId": "ph26",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 1600
+  },
+  {
+    "pharmacyId": "ph26",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph26",
+    "medicineId": "md08",
+    "quantity": 4,
+    "updatedMinutesAgo": 295
+  },
+  {
+    "pharmacyId": "ph26",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 306
+  },
+  {
+    "pharmacyId": "ph26",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 317
+  },
+  {
+    "pharmacyId": "ph26",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 175
+  },
+  {
+    "pharmacyId": "ph27",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 94
+  },
+  {
+    "pharmacyId": "ph27",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 306
+  },
+  {
+    "pharmacyId": "ph27",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 317
+  },
+  {
+    "pharmacyId": "ph27",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 28
+  },
+  {
+    "pharmacyId": "ph27",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 188
+  },
+  {
+    "pharmacyId": "ph28",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 103
+  },
+  {
+    "pharmacyId": "ph28",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 317
+  },
+  {
+    "pharmacyId": "ph28",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 28
+  },
+  {
+    "pharmacyId": "ph28",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 39
+  },
+  {
+    "pharmacyId": "ph28",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 201
+  },
+  {
+    "pharmacyId": "ph29",
+    "medicineId": "md01",
+    "quantity": 14,
+    "updatedMinutesAgo": 65
+  },
+  {
+    "pharmacyId": "ph29",
+    "medicineId": "md02",
+    "quantity": 11,
+    "updatedMinutesAgo": 101
+  },
+  {
+    "pharmacyId": "ph29",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 28
+  },
+  {
+    "pharmacyId": "ph29",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 39
+  },
+  {
+    "pharmacyId": "ph29",
+    "medicineId": "md06",
+    "quantity": 4,
+    "updatedMinutesAgo": 50
+  },
+  {
+    "pharmacyId": "ph29",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 214
+  },
+  {
+    "pharmacyId": "ph30",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 121
+  },
+  {
+    "pharmacyId": "ph30",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph30",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 39
+  },
+  {
+    "pharmacyId": "ph30",
+    "medicineId": "md06",
+    "quantity": 4,
+    "updatedMinutesAgo": 50
+  },
+  {
+    "pharmacyId": "ph30",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 61
+  },
+  {
+    "pharmacyId": "ph30",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 227
+  },
+  {
+    "pharmacyId": "ph31",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 1600
+  },
+  {
+    "pharmacyId": "ph31",
+    "medicineId": "md06",
+    "quantity": 4,
+    "updatedMinutesAgo": 50
+  },
+  {
+    "pharmacyId": "ph31",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 61
+  },
+  {
+    "pharmacyId": "ph31",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 72
+  },
+  {
+    "pharmacyId": "ph31",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 240
+  },
+  {
+    "pharmacyId": "ph32",
+    "medicineId": "md01",
+    "quantity": 11,
+    "updatedMinutesAgo": 80
+  },
+  {
+    "pharmacyId": "ph32",
+    "medicineId": "md07",
+    "quantity": 11,
+    "updatedMinutesAgo": 61
+  },
+  {
+    "pharmacyId": "ph32",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 72
+  },
+  {
+    "pharmacyId": "ph32",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph32",
+    "medicineId": "md14",
+    "quantity": 4,
+    "updatedMinutesAgo": 253
+  },
+  {
+    "pharmacyId": "ph33",
+    "medicineId": "md01",
+    "quantity": 12,
+    "updatedMinutesAgo": 85
+  },
+  {
+    "pharmacyId": "ph33",
+    "medicineId": "md02",
+    "quantity": 10,
+    "updatedMinutesAgo": 129
+  },
+  {
+    "pharmacyId": "ph33",
+    "medicineId": "md08",
+    "quantity": 11,
+    "updatedMinutesAgo": 72
+  },
+  {
+    "pharmacyId": "ph33",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph33",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 94
+  },
+  {
+    "pharmacyId": "ph33",
+    "medicineId": "md04",
+    "quantity": 7,
+    "updatedMinutesAgo": 266
+  },
+  {
+    "pharmacyId": "ph34",
+    "medicineId": "md01",
+    "quantity": 3,
+    "updatedMinutesAgo": 157
+  },
+  {
+    "pharmacyId": "ph34",
+    "medicineId": "md11",
+    "quantity": 7,
+    "updatedMinutesAgo": 120
+  },
+  {
+    "pharmacyId": "ph34",
+    "medicineId": "md09",
+    "quantity": 11,
+    "updatedMinutesAgo": 1750
+  },
+  {
+    "pharmacyId": "ph34",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 94
+  },
+  {
+    "pharmacyId": "ph34",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 105
+  },
+  {
+    "pharmacyId": "ph34",
+    "medicineId": "md12",
+    "quantity": 7,
+    "updatedMinutesAgo": 279
+  },
+  {
+    "pharmacyId": "ph35",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 166
+  },
+  {
+    "pharmacyId": "ph35",
+    "medicineId": "md10",
+    "quantity": 11,
+    "updatedMinutesAgo": 94
+  },
+  {
+    "pharmacyId": "ph35",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 105
+  },
+  {
+    "pharmacyId": "ph35",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 116
+  },
+  {
+    "pharmacyId": "ph35",
+    "medicineId": "md15",
+    "quantity": 7,
+    "updatedMinutesAgo": 292
+  },
+  {
+    "pharmacyId": "ph36",
+    "medicineId": "md01",
+    "quantity": 9,
+    "updatedMinutesAgo": 1600
+  },
+  {
+    "pharmacyId": "ph36",
+    "medicineId": "md03",
+    "quantity": 0,
+    "updatedMinutesAgo": 105
+  },
+  {
+    "pharmacyId": "ph36",
+    "medicineId": "md05",
+    "quantity": 11,
+    "updatedMinutesAgo": 116
+  },
+  {
+    "pharmacyId": "ph36",
+    "medicineId": "md06",
+    "quantity": 11,
+    "updatedMinutesAgo": 127
+  },
+  {
+    "pharmacyId": "ph36",
+    "medicineId": "md13",
+    "quantity": 4,
+    "updatedMinutesAgo": 305
+  }
 ]
