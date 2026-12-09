@@ -135,7 +135,7 @@ Pakai ini untuk S0-rev (bagian 4). Isi bagian dalam kurung siku sebelum menempel
 - Aplikasi tidak mogok pada kedua kondisi. Koordinat tidak disimpan ke penyimpanan (R10).
 
 Catatan: chip memakai kata "Lokasi Anda" untuk GPS, bukan nama area, karena nama area dari koordinat butuh layanan tambahan yang tidak ada di `ARCHITECTURE.md`.
-- [ ] Validasi di HP (izin diberikan dan ditolak)  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP (izin diberikan dan ditolak)  Catatan: ______  Commit: S4 Done______
 
 ### S5. Hasil pencarian (L)
 
