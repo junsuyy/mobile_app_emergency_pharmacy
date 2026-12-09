@@ -6,6 +6,7 @@ import '../../controllers/medicine_search_controller.dart';
 import '../../core/app_colors.dart';
 import '../../domain/area.dart';
 import '../../domain/search_target.dart';
+import '../widgets/action_button.dart';
 import '../widgets/area_sheet.dart';
 import '../widgets/location_chip.dart';
 import '../widgets/quick_chip.dart';
@@ -109,6 +110,16 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => ResultsScreen(target: target),
       ),
     );
+  }
+
+  Future<void> _dialEmergency112() async {
+    final bool ok = await AppScope.of(context).actionLauncher.dialPhone('112');
+    if (!ok && mounted) {
+      showLaunchFailureSnackBar(
+        context,
+        'Tidak bisa membuka aplikasi telepon di perangkat ini.',
+      );
+    }
   }
 
   @override
@@ -226,11 +237,38 @@ class _HomeScreenState extends State<HomeScreen> {
                         )
                         .toList(growable: false),
                   ),
-                  const SizedBox(height: 32),
-                  // TODO(S6): hubungkan ke ActionLauncher untuk membuka dialer 112.
-                  Text(
-                    'Darurat medis? Telepon 112',
-                    style: textTheme.bodyLarge?.copyWith(color: colors.darurat),
+                  const SizedBox(height: 24),
+                  Semantics(
+                    button: true,
+                    child: InkWell(
+                      onTap: _dialEmergency112,
+                      borderRadius: BorderRadius.circular(12),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(
+                              Icons.phone_in_talk_outlined,
+                              size: 20,
+                              color: colors.darurat,
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                'Darurat medis? Telepon 112',
+                                style: textTheme.bodyLarge?.copyWith(
+                                  color: colors.darurat,
+                                  fontWeight: FontWeight.w700,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: colors.darurat,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Text(

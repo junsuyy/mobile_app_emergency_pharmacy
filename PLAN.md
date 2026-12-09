@@ -168,7 +168,7 @@ Catatan: chip memakai kata "Lokasi Anda" untuk GPS, bukan nama area, karena nama
 - Tautan 112 di Beranda membuka dialer berisi 112, tidak menelepon otomatis.
 - Tombol di Detail menempel di bawah layar.
 
-- [ ] Validasi di HP (ketiganya)  Catatan: ______  Commit: ______
+- [Done!] Validasi di HP (ketiganya)  Catatan: ______  Commit: S6 Done______
 
 ### S6b. Peta di Detail (M)
 

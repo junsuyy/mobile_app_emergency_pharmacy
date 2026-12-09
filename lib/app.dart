@@ -7,6 +7,7 @@ import 'controllers/results_controller.dart';
 import 'core/app_theme.dart';
 import 'data/json_asset_data_source.dart';
 import 'data/pharmacy_repository.dart';
+import 'services/action_launcher.dart';
 import 'services/app_clock.dart';
 import 'services/location_provider.dart';
 import 'services/medicine_search_service.dart';
@@ -21,12 +22,14 @@ class AppScope extends InheritedWidget {
     required this.medicineSearchController,
     required this.locationController,
     required this.resultsController,
+    required this.actionLauncher,
     required super.child,
   });
 
   final MedicineSearchController medicineSearchController;
   final LocationController locationController;
   final ResultsController resultsController;
+  final ActionLauncher actionLauncher;
 
   static AppScope of(BuildContext context) {
     final AppScope? scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -38,7 +41,8 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope oldWidget) {
     return medicineSearchController != oldWidget.medicineSearchController ||
         locationController != oldWidget.locationController ||
-        resultsController != oldWidget.resultsController;
+        resultsController != oldWidget.resultsController ||
+        actionLauncher != oldWidget.actionLauncher;
   }
 }
 
@@ -49,11 +53,13 @@ class ApotekDaruratApp extends StatefulWidget {
     this.searchController,
     this.locationController,
     this.resultsController,
+    this.actionLauncher,
   });
 
   final MedicineSearchController? searchController;
   final LocationController? locationController;
   final ResultsController? resultsController;
+  final ActionLauncher? actionLauncher;
 
   @override
   State<ApotekDaruratApp> createState() => _ApotekDaruratAppState();
@@ -74,6 +80,10 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
 
   ResultsController get _resultsController {
     return widget.resultsController ?? _ownedResultsController!;
+  }
+
+  ActionLauncher get _actionLauncher {
+    return widget.actionLauncher ?? const UrlActionLauncher();
   }
 
   @override
@@ -126,6 +136,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
       medicineSearchController: _searchController,
       locationController: _locationController,
       resultsController: _resultsController,
+      actionLauncher: _actionLauncher,
       child: MaterialApp(
         title: 'ApotekDarurat',
         debugShowCheckedModeBanner: false,

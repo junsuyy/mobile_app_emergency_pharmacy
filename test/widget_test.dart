@@ -12,11 +12,13 @@ import 'package:apotek_darurat/domain/medicine.dart';
 import 'package:apotek_darurat/domain/opening_hours.dart';
 import 'package:apotek_darurat/domain/pharmacy.dart';
 import 'package:apotek_darurat/domain/stock_entry.dart';
+import 'package:apotek_darurat/services/action_launcher.dart';
 import 'package:apotek_darurat/services/app_clock.dart';
 import 'package:apotek_darurat/services/location_provider.dart';
 import 'package:apotek_darurat/services/medicine_search_service.dart';
 import 'package:apotek_darurat/services/pharmacy_search_service.dart';
 import 'package:apotek_darurat/services/text_matcher.dart';
+import 'package:apotek_darurat/ui/widgets/action_button.dart';
 import 'package:apotek_darurat/ui/widgets/location_chip.dart';
 import 'package:apotek_darurat/ui/widgets/pharmacy_hero_card.dart';
 import 'package:apotek_darurat/ui/widgets/pharmacy_row.dart';
@@ -98,6 +100,23 @@ class _FakeLocationProvider implements LocationProvider {
   Future<LocationResult> current() async => result;
 }
 
+class _FakeActionLauncher extends ActionLauncher {
+  final List<String> dialedPhones = <String>[];
+  final List<Coordinate> openedDirections = <Coordinate>[];
+
+  @override
+  Future<bool> dialPhone(String phoneNumber) async {
+    dialedPhones.add(phoneNumber);
+    return true;
+  }
+
+  @override
+  Future<bool> openDirections(Coordinate destination) async {
+    openedDirections.add(destination);
+    return true;
+  }
+}
+
 void main() {
   testWidgets('Beranda meminta izin sekali, menampilkan chip lokasi, 8 chip obat, dan navigasi', (
     WidgetTester tester,
@@ -148,9 +167,14 @@ void main() {
 
     await tester.tap(find.text('Apotek Sehat 1'));
     await tester.pumpAndSettle();
-    expect(find.text('Info lengkap apotek'), findsOneWidget);
+    expect(find.text('Detail apotek'), findsOneWidget);
+    expect(find.text('Jl. Danau Tamblingan No. 12, Sanur'), findsOneWidget);
+    expect(
+      find.text('Stok adalah perkiraan. Telepon apotek untuk memastikan.'),
+      findsOneWidget,
+    );
 
-    await tester.tap(find.text('Kembali ke hasil'));
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byType(PharmacyHeroCard), findsOneWidget);
 
@@ -314,5 +338,82 @@ void main() {
     expect(find.byType(PharmacyRow), findsOneWidget);
     expect(find.text('Apotek Sehat 2'), findsOneWidget);
     expect(find.text('Tutup'), findsOneWidget);
+  });
+
+  testWidgets('Tautan 112, Telepon, Navigasi, dan Detail terhubung ke ActionLauncher', (
+    WidgetTester tester,
+  ) async {
+    final _FakeClock clock = _FakeClock(DateTime(2026, 5, 1, 1, 0));
+    final _FakeActionLauncher actionLauncher = _FakeActionLauncher();
+    final PharmacyRepository repository = PharmacyRepository(
+      dataSource: _FakeDataSource(clock.now()),
+    );
+    final MedicineSearchController searchController = MedicineSearchController(
+      repository: repository,
+      searchService: MedicineSearchService(
+        repository: repository,
+        matcher: const FuzzyMatcher(),
+      ),
+    );
+    await searchController.initialize();
+
+    final ResultsController resultsController = ResultsController(
+      repository: repository,
+      searchService: PharmacySearchService(
+        repository: repository,
+        clock: clock,
+      ),
+    );
+    final LocationController locationController = LocationController(
+      locationProvider: _FakeLocationProvider(
+        LocationSuccess(Coordinate(lat: -8.6750, lng: 115.2611)),
+      ),
+    )..markInitialPromptShown();
+    await locationController.requestGpsLocation();
+
+    await tester.pumpWidget(
+      ApotekDaruratApp(
+        searchController: searchController,
+        locationController: locationController,
+        resultsController: resultsController,
+        actionLauncher: actionLauncher,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tautan 112 membuka dialer berisi 112.
+    await tester.ensureVisible(find.text('Darurat medis? Telepon 112'));
+    await tester.tap(find.text('Darurat medis? Telepon 112'));
+    await tester.pumpAndSettle();
+    expect(actionLauncher.dialedPhones, <String>['112']);
+
+    // Buka Hasil dan uji tombol Telepon & Navigasi pada kartu teratas.
+    await tester.ensureVisible(find.widgetWithText(QuickChip, 'Paracetamol'));
+    await tester.tap(find.widgetWithText(QuickChip, 'Paracetamol'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ActionButton, 'Telepon'));
+    await tester.tap(find.widgetWithText(ActionButton, 'Navigasi'));
+    await tester.pumpAndSettle();
+    expect(actionLauncher.dialedPhones, <String>['112', '0361-111111']);
+    expect(actionLauncher.openedDirections, hasLength(1));
+    expect(actionLauncher.openedDirections.single.lat, -8.6750);
+
+    // Ketuk kartu untuk masuk ke Detail, verifikasi konten & tombol menempel di bawah.
+    await tester.tap(find.text('Apotek Sehat 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Detail apotek'), findsOneWidget);
+    expect(find.text('Sanmol (Paracetamol 500 mg, Tablet)'), findsOneWidget);
+    expect(find.text('Jl. Danau Tamblingan, Sanur'), findsOneWidget);
+    expect(find.text('Buka 24 jam'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ActionButton, 'Telepon'));
+    await tester.tap(find.widgetWithText(ActionButton, 'Navigasi'));
+    await tester.pumpAndSettle();
+    expect(
+      actionLauncher.dialedPhones,
+      <String>['112', '0361-111111', '0361-111111'],
+    );
+    expect(actionLauncher.openedDirections, hasLength(2));
   });
 }

@@ -8,6 +8,20 @@ String formatDistanceKm(double distanceKm) {
   return '${distanceKm.toStringAsFixed(1).replaceAll('.', ',')} km';
 }
 
+String formatUpdatedAt(DateTime updatedAt, DateTime reference) {
+  final Duration diff = reference.difference(updatedAt);
+  if (diff.inMinutes < 1) {
+    return 'Diperbarui baru saja';
+  }
+  if (diff.inHours < 1) {
+    return 'Diperbarui ${diff.inMinutes} menit lalu';
+  }
+  if (diff.inDays < 1) {
+    return 'Diperbarui ${diff.inHours} jam lalu';
+  }
+  return 'Diperbarui ${diff.inDays} hari lalu';
+}
+
 /// Inheritance: flat divider-separated list row for secondary pharmacy results without stock update times.
 class PharmacyRow extends StatelessWidget {
   const PharmacyRow({

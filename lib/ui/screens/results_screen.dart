@@ -9,6 +9,7 @@ import '../../domain/area.dart';
 import '../../domain/coordinate.dart';
 import '../../domain/search_result.dart';
 import '../../domain/search_target.dart';
+import '../widgets/action_button.dart';
 import '../widgets/area_sheet.dart';
 import '../widgets/filter_chip.dart';
 import '../widgets/pharmacy_hero_card.dart';
@@ -83,10 +84,36 @@ class _ResultsScreenState extends State<ResultsScreen> {
     }
   }
 
-  void _openDetail() {
+  void _openDetail(SearchResult result, DateTime searchedAt) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const DetailScreen()),
+      MaterialPageRoute<void>(
+        builder: (_) => DetailScreen(
+          result: result,
+          referenceTime: searchedAt,
+        ),
+      ),
     );
+  }
+
+  Future<void> _dialPharmacy(String phone) async {
+    final bool ok = await AppScope.of(context).actionLauncher.dialPhone(phone);
+    if (!ok && mounted) {
+      showLaunchFailureSnackBar(
+        context,
+        'Tidak bisa membuka aplikasi telepon di perangkat ini.',
+      );
+    }
+  }
+
+  Future<void> _openNavigation(Coordinate coordinate) async {
+    final bool ok =
+        await AppScope.of(context).actionLauncher.openDirections(coordinate);
+    if (!ok && mounted) {
+      showLaunchFailureSnackBar(
+        context,
+        'Tidak bisa membuka aplikasi peta di perangkat ini.',
+      );
+    }
   }
 
   @override
@@ -211,7 +238,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
               child: PharmacyHeroCard(
                 result: top,
                 now: searchedAt,
-                onTap: _openDetail,
+                onTap: () => _openDetail(top, searchedAt),
+                onCall: () => _dialPharmacy(top.pharmacy.phone),
+                onNavigate: () => _openNavigation(top.pharmacy.coordinate),
               ),
             ),
             if (others.isNotEmpty) ...<Widget>[
@@ -224,7 +253,10 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
               const Divider(height: 1),
               for (final SearchResult item in others) ...<Widget>[
-                PharmacyRow(result: item, onTap: _openDetail),
+                PharmacyRow(
+                  result: item,
+                  onTap: () => _openDetail(item, searchedAt),
+                ),
                 const Divider(height: 1),
               ],
             ],

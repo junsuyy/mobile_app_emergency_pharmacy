@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_colors.dart';
 import '../../domain/search_result.dart';
+import 'action_button.dart';
 import 'pharmacy_row.dart';
 import 'status_badge.dart';
 
@@ -28,15 +29,15 @@ class PharmacyHeroCard extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final bool stackActions = MediaQuery.textScalerOf(context).scale(16) >= 24;
 
-    final Widget callButton = FilledButton.icon(
+    final Widget callButton = ActionButton.primary(
+      label: 'Telepon',
+      icon: Icons.phone_outlined,
       onPressed: onCall ?? () {},
-      icon: const Icon(Icons.phone_outlined),
-      label: const Text('Telepon'),
     );
-    final Widget navigateButton = OutlinedButton.icon(
+    final Widget navigateButton = ActionButton.secondary(
+      label: 'Navigasi',
+      icon: Icons.directions_outlined,
       onPressed: onNavigate ?? () {},
-      icon: const Icon(Icons.directions_outlined),
-      label: const Text('Navigasi'),
     );
 
     return Material(
@@ -83,7 +84,7 @@ class PharmacyHeroCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                '${result.pharmacy.openingHours.closingLabel()} · ${_formatUpdatedAt(result.stockEntry.updatedAt, now)}',
+                '${result.pharmacy.openingHours.closingLabel()} · ${formatUpdatedAt(result.stockEntry.updatedAt, now)}',
                 style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
               ),
               const SizedBox(height: 16),
@@ -109,19 +110,5 @@ class PharmacyHeroCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _formatUpdatedAt(DateTime updatedAt, DateTime reference) {
-    final Duration diff = reference.difference(updatedAt);
-    if (diff.inMinutes < 1) {
-      return 'Diperbarui baru saja';
-    }
-    if (diff.inHours < 1) {
-      return 'Diperbarui ${diff.inMinutes} menit lalu';
-    }
-    if (diff.inDays < 1) {
-      return 'Diperbarui ${diff.inHours} jam lalu';
-    }
-    return 'Diperbarui ${diff.inDays} hari lalu';
   }
 }
