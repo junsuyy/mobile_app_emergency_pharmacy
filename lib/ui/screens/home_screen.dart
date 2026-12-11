@@ -9,6 +9,7 @@ import '../../domain/search_target.dart';
 import '../../services/app_clock.dart';
 import '../widgets/action_button.dart';
 import '../widgets/area_sheet.dart';
+import '../widgets/demo_clock_sheet.dart';
 import '../widgets/location_chip.dart';
 import '../widgets/quick_chip.dart';
 import '../widgets/search_field.dart';
@@ -34,8 +35,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     _promptScheduled = true;
-    final LocationController locationController =
-        AppScope.of(context).locationController;
+    final LocationController locationController = AppScope.of(context)
+        .locationController;
     if (locationController.markInitialPromptShown()) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
@@ -77,8 +78,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
-    final LocationController locationController =
-        AppScope.of(context).locationController;
+    final LocationController locationController = AppScope.of(context)
+        .locationController;
     if (allowLocation == true) {
       final bool ok = await locationController.requestGpsLocation();
       if (!ok && mounted) {
@@ -91,8 +92,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _openAreaSheet({required bool isLocationUnavailable}) async {
-    final LocationController locationController =
-        AppScope.of(context).locationController;
+    final LocationController locationController = AppScope.of(context)
+        .locationController;
     locationController.clearManualSelectionPrompt();
 
     final Area? chosen = await AreaSheet.show(
@@ -107,9 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _openResults(SearchTarget target) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ResultsScreen(target: target),
-      ),
+      MaterialPageRoute<void>(builder: (_) => ResultsScreen(target: target)),
     );
   }
 
@@ -123,104 +122,9 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  String _formatClockTime(DateTime time) {
-    final String hh = time.hour.toString().padLeft(2, '0');
-    final String mm = time.minute.toString().padLeft(2, '0');
-    return '$hh.$mm';
-  }
-
   Future<void> _openClockSheet() async {
-    final AppClock clock = AppScope.of(context).clock;
-    if (clock is! SimulatedClock) {
-      return;
-    }
-
-    final AppColors colors = AppColors.of(context);
-    final TextTheme textTheme = Theme.of(context).textTheme;
-
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (BuildContext sheetContext) {
-        final double maxHeight = MediaQuery.sizeOf(sheetContext).height * 0.7;
-        return ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: maxHeight),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text('Jam simulasi demo', style: textTheme.titleLarge),
-                const SizedBox(height: 6),
-                Text(
-                  clock.isSimulated
-                      ? 'Aktif: ${_formatClockTime(clock.now())}'
-                      : 'Aktif: Mengikuti jam HP',
-                  style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
-                ),
-                const SizedBox(height: 16),
-                _ClockOptionRow(
-                  label: 'Pakai jam HP',
-                  selected: !clock.isSimulated,
-                  onTap: () {
-                    clock.useSystemTime();
-                    Navigator.of(sheetContext).pop();
-                  },
-                ),
-                const Divider(height: 1),
-                _ClockOptionRow(
-                  label: 'Set 01.00 (demo malam)',
-                  selected:
-                      clock.isSimulated &&
-                      clock.now().hour == 1 &&
-                      clock.now().minute == 0,
-                  onTap: () {
-                    clock.setHourMinute(1, 0);
-                    Navigator.of(sheetContext).pop();
-                  },
-                ),
-                const Divider(height: 1),
-                _ClockOptionRow(
-                  label: 'Set 10.00 (demo siang)',
-                  selected:
-                      clock.isSimulated &&
-                      clock.now().hour == 10 &&
-                      clock.now().minute == 0,
-                  onTap: () {
-                    clock.setHourMinute(10, 0);
-                    Navigator.of(sheetContext).pop();
-                  },
-                ),
-                const Divider(height: 1),
-                _ClockOptionRow(
-                  label: 'Pilih jam lain...',
-                  selected: false,
-                  onTap: () async {
-                    Navigator.of(sheetContext).pop();
-                    final TimeOfDay? picked = await showTimePicker(
-                      context: context,
-                      initialTime: TimeOfDay.fromDateTime(clock.now()),
-                    );
-                    if (picked != null && mounted) {
-                      setState(() {
-                        clock.setHourMinute(picked.hour, picked.minute);
-                      });
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-
-    if (mounted) {
+    final bool changed = await showDemoClockSheet(context);
+    if (changed && mounted) {
       setState(() {});
     }
   }
@@ -292,10 +196,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
 
                 return SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      minHeight: (constraints.maxHeight - 32).clamp(
+                      minHeight: (constraints.maxHeight - 24).clamp(
                         0.0,
                         double.infinity,
                       ),
@@ -331,75 +235,106 @@ class _HomeScreenState extends State<HomeScreen> {
                                   locationChip,
                                 ],
                               ),
-                            const SizedBox(height: 28),
-                            Text(
-                              'Cari obat apa?',
-                              style: textTheme.headlineMedium,
-                            ),
-                            const SizedBox(height: 12),
-                            SearchField(
-                              controller: _textController,
-                              onChanged: searchController.updateQuery,
-                              onClear: () {
-                                _textController.clear();
-                                searchController.clearQuery();
-                              },
-                            ),
-                            if (searchController.loadError != null) ...<Widget>[
-                              const SizedBox(height: 16),
-                              Text(
-                                searchController.loadError!,
-                                style: textTheme.bodyLarge?.copyWith(
-                                  color: colors.darurat,
-                                ),
+                            const SizedBox(height: 8),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 12,
                               ),
-                              const SizedBox(height: 12),
-                              OutlinedButton(
-                                onPressed: searchController.initialize,
-                                child: const Text('Coba lagi'),
+                              decoration: BoxDecoration(
+                                color: colors.permukaan,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: colors.garis),
                               ),
-                            ],
-                            if (searchController.hasQuery) ...<Widget>[
-                              const SizedBox(height: 12),
-                              if (searchController.showNotFound)
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 12,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    'Cari obat apa?',
+                                    style: textTheme.headlineMedium,
                                   ),
-                                  child: Text(
-                                    'Obat tidak ada di daftar. Coba nama merek atau zat aktifnya.',
-                                    style: textTheme.bodyLarge?.copyWith(
-                                      color: colors.teks2,
-                                    ),
-                                  ),
-                                )
-                              else
-                                Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    for (
-                                      int i = 0;
-                                      i < searchController.suggestions.length;
-                                      i++
-                                    ) ...<Widget>[
-                                      if (i > 0) const Divider(height: 1),
-                                      SuggestionRow(
-                                        target: searchController.suggestions[i],
-                                        onTap: () => _openResults(
-                                          searchController.suggestions[i],
-                                        ),
+                                  if (!searchController.hasQuery) ...<Widget>[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      'Cek perkiraan stok di apotek sekitar Anda.',
+                                      style: textTheme.bodyMedium?.copyWith(
+                                        color: colors.teks2,
                                       ),
-                                    ],
+                                    ),
                                   ],
-                                ),
-                            ],
-                            const SizedBox(height: 28),
-                            Text('Sering dicari', style: textTheme.titleMedium),
+                                  const SizedBox(height: 8),
+                                  SearchField(
+                                    controller: _textController,
+                                    onChanged: searchController.updateQuery,
+                                    onClear: () {
+                                      _textController.clear();
+                                      searchController.clearQuery();
+                                    },
+                                  ),
+                                  if (searchController.loadError !=
+                                      null) ...<Widget>[
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      searchController.loadError!,
+                                      style: textTheme.bodyLarge?.copyWith(
+                                        color: colors.darurat,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    OutlinedButton(
+                                      onPressed: searchController.initialize,
+                                      child: const Text('Coba lagi'),
+                                    ),
+                                  ],
+                                  if (searchController.hasQuery) ...<Widget>[
+                                    const SizedBox(height: 4),
+                                    if (searchController.showNotFound)
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 6,
+                                        ),
+                                        child: Text(
+                                          'Obat tidak ada di daftar. Coba nama merek atau zat aktifnya.',
+                                          style: textTheme.bodyLarge?.copyWith(
+                                            color: colors.teks2,
+                                          ),
+                                        ),
+                                      )
+                                    else
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: <Widget>[
+                                          for (
+                                            int i = 0;
+                                            i <
+                                                searchController
+                                                    .suggestions
+                                                    .length;
+                                            i++
+                                          ) ...<Widget>[
+                                            if (i > 0) const Divider(height: 1),
+                                            SuggestionRow(
+                                              target: searchController
+                                                  .suggestions[i],
+                                              onTap: () => _openResults(
+                                                searchController.suggestions[i],
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                  ],
+                                ],
+                              ),
+                            ),
                             const SizedBox(height: 12),
+                            Text('Sering dicari', style: textTheme.titleMedium),
+                            const SizedBox(height: 6),
                             Wrap(
                               spacing: 8,
-                              runSpacing: 10,
+                              runSpacing: 8,
                               children: searchController.popularTargets
                                   .map(
                                     (GenericTarget target) => QuickChip(
@@ -412,52 +347,75 @@ class _HomeScreenState extends State<HomeScreen> {
                           ],
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 32),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Semantics(
-                                button: true,
-                                child: InkWell(
-                                  onTap: _dialEmergency112,
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                      minHeight: 48,
-                                    ),
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        'Darurat medis? Telepon 112',
-                                        style: textTheme.bodyLarge?.copyWith(
-                                          color: colors.darurat,
-                                          fontWeight: FontWeight.w700,
-                                          decoration: TextDecoration.underline,
-                                          decorationColor: colors.darurat,
-                                        ),
+                          padding: const EdgeInsets.only(top: 24),
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.only(top: 12),
+                            decoration: BoxDecoration(
+                              border: Border(
+                                top: BorderSide(color: colors.garis),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Semantics(
+                                  button: true,
+                                  child: InkWell(
+                                    onTap: _dialEmergency112,
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        minHeight: 48,
+                                      ),
+                                      child: Row(
+                                        children: <Widget>[
+                                          Icon(
+                                            Icons.emergency_outlined,
+                                            size: 18,
+                                            color: colors.darurat,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              'Darurat medis? Telepon 112',
+                                              style: textTheme.bodyLarge
+                                                  ?.copyWith(
+                                                    color: colors.darurat,
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                            ),
+                                          ),
+                                          Icon(
+                                            Icons.chevron_right,
+                                            size: 20,
+                                            color: colors.darurat,
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'Mode demo: stok simulasi',
-                                style: textTheme.bodyMedium?.copyWith(
-                                  color: colors.teks2,
-                                ),
-                              ),
-                              if (scope.clock case final SimulatedClock simClock
-                                  when simClock.isSimulated) ...<Widget>[
-                                const SizedBox(height: 4),
+                                const SizedBox(height: 2),
                                 Text(
-                                  'Jam simulasi: ${_formatClockTime(simClock.now())}',
+                                  'Mode demo: stok simulasi',
                                   style: textTheme.bodyMedium?.copyWith(
-                                    color: colors.hijau,
+                                    color: colors.teks2,
                                   ),
                                 ),
+                                if (scope.clock
+                                    case final SimulatedClock simClock
+                                    when simClock.isSimulated) ...<Widget>[
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Jam simulasi: ${formatClockTime(simClock.now())}',
+                                    style: textTheme.bodyMedium?.copyWith(
+                                      color: colors.hijau,
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ),
                       ],
@@ -504,50 +462,6 @@ class _BrandCross extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Inheritance: selectable clock preset row inside the simulated demo time bottom sheet.
-class _ClockOptionRow extends StatelessWidget {
-  const _ClockOptionRow({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppColors colors = AppColors.of(context);
-    final TextTheme textTheme = Theme.of(context).textTheme;
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    label,
-                    style: textTheme.bodyLarge?.copyWith(color: colors.teks),
-                  ),
-                ),
-                if (selected) Icon(Icons.check, size: 24, color: colors.hijau),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

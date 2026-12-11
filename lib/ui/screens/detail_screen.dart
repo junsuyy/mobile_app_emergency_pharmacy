@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../controllers/location_controller.dart';
+import '../../controllers/results_controller.dart';
 import '../../core/app_colors.dart';
 import '../../domain/coordinate.dart';
+import '../../domain/pharmacy.dart';
 import '../../domain/search_result.dart';
 import '../../services/action_launcher.dart';
 import '../widgets/action_button.dart';
@@ -12,16 +14,18 @@ import '../widgets/pharmacy_map.dart';
 import '../widgets/pharmacy_row.dart';
 import '../widgets/status_badge.dart';
 
-/// Inheritance: displays full pharmacy details, map preview, disclaimer, and pinned bottom actions.
+/// Inheritance: displays full pharmacy details for either a medicine stock match or directory entry.
 class DetailScreen extends StatelessWidget {
   const DetailScreen({
     super.key,
     this.result,
     this.referenceTime,
+    this.nearby,
   });
 
   final SearchResult? result;
   final DateTime? referenceTime;
+  final NearbyPharmacy? nearby;
 
   Future<void> _dialPharmacy(BuildContext context, String phone) async {
     final ActionLauncher launcher = AppScope.of(context).actionLauncher;
@@ -34,9 +38,12 @@ class DetailScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _openNavigation(BuildContext context, SearchResult item) async {
+  Future<void> _openNavigation(
+    BuildContext context,
+    Coordinate destination,
+  ) async {
     final ActionLauncher launcher = AppScope.of(context).actionLauncher;
-    final bool ok = await launcher.openDirections(item.pharmacy.coordinate);
+    final bool ok = await launcher.openDirections(destination);
     if (!ok && context.mounted) {
       showLaunchFailureSnackBar(
         context,
@@ -50,8 +57,9 @@ class DetailScreen extends StatelessWidget {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
     final SearchResult? item = result;
+    final NearbyPharmacy? directoryItem = nearby;
 
-    if (item == null) {
+    if (item == null && directoryItem == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Detail apotek')),
         body: SafeArea(
@@ -76,6 +84,10 @@ class DetailScreen extends StatelessWidget {
       );
     }
 
+    final Pharmacy pharmacy = item?.pharmacy ?? directoryItem!.pharmacy;
+    final double distanceKm = item?.distanceKm ?? directoryItem!.distanceKm;
+    final bool isOpen = item?.isOpen ?? directoryItem!.isOpen;
+
     final AppScope scope = AppScope.of(context);
     final LocationController locationController = scope.locationController;
     final Coordinate? userCoordinate = locationController.coordinate;
@@ -85,16 +97,17 @@ class DetailScreen extends StatelessWidget {
         ? locationController.selectedArea!.name
         : 'Anda';
     final String distanceLabel = isManualArea
-        ? '${formatDistanceKm(item.distanceKm)} dari ${locationController.selectedArea!.name}'
-        : '${formatDistanceKm(item.distanceKm)} dari posisi Anda';
+        ? '${formatDistanceKm(distanceKm)} dari ${locationController.selectedArea!.name}'
+        : '${formatDistanceKm(distanceKm)} dari posisi Anda';
 
     final DateTime now = referenceTime ?? DateTime.now();
-    final bool isStale = item.stockEntry.isStale(now);
-    final bool needsPrescription = !item.medicine.canHaveSubstitute;
-    final String distanceText = formatDistanceKm(item.distanceKm);
+    final bool isStale = item != null && item.stockEntry.isStale(now);
+    final bool needsPrescription =
+        item != null && !item.medicine.canHaveSubstitute;
+    final String distanceText = formatDistanceKm(distanceKm);
 
     return Scaffold(
-      appBar: AppBar(title: Text(item.pharmacy.name)),
+      appBar: AppBar(title: Text(pharmacy.name)),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -110,35 +123,45 @@ class DetailScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: <Widget>[
-                              StatusBadge(
-                                status: item.stockEntry.status,
-                                isOpen: item.isOpen,
-                              ),
-                              if (needsPrescription) const PrescriptionBadge(),
-                              if (isStale) const StaleDataBadge(),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            '${item.medicine.brand} (${item.medicine.activeIngredient} ${item.medicine.strength}, ${item.medicine.form})',
-                            style: textTheme.titleLarge,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            formatUpdatedAt(item.stockEntry.updatedAt, now),
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: colors.teks2,
+                          if (item != null) ...<Widget>[
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: <Widget>[
+                                StatusBadge(
+                                  status: item.stockEntry.status,
+                                  isOpen: isOpen,
+                                ),
+                                if (needsPrescription)
+                                  const PrescriptionBadge(),
+                                if (isStale) const StaleDataBadge(),
+                              ],
                             ),
-                          ),
-                          if (item.medicine.warningText != null) ...<Widget>[
-                            const SizedBox(height: 14),
-                            InfoBanner(
-                              message: item.medicine.warningText!,
-                              isWarning: true,
+                            const SizedBox(height: 12),
+                            Text(
+                              '${item.medicine.brand} (${item.medicine.activeIngredient} ${item.medicine.strength}, ${item.medicine.form})',
+                              style: textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              formatUpdatedAt(item.stockEntry.updatedAt, now),
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: colors.teks2,
+                              ),
+                            ),
+                            if (item.medicine.warningText != null) ...<Widget>[
+                              const SizedBox(height: 14),
+                              InfoBanner(
+                                message: item.medicine.warningText!,
+                                isWarning: true,
+                              ),
+                            ],
+                          ] else ...<Widget>[
+                            _DirectoryOpenBadge(isOpen: isOpen),
+                            const SizedBox(height: 12),
+                            Text(
+                              'Wilayah ${pharmacy.region}',
+                              style: textTheme.titleLarge,
                             ),
                           ],
                         ],
@@ -160,19 +183,19 @@ class DetailScreen extends StatelessWidget {
                           const SizedBox(height: 8),
                           _InfoLine(
                             icon: Icons.schedule_outlined,
-                            text: item.pharmacy.openingHours.closingLabel(),
+                            text: pharmacy.openingHours.closingLabel(),
                             style: textTheme.bodyLarge,
                           ),
                           const SizedBox(height: 8),
                           _InfoLine(
                             icon: Icons.location_on_outlined,
-                            text: item.pharmacy.address,
+                            text: pharmacy.address,
                             style: textTheme.bodyLarge,
                           ),
                           const SizedBox(height: 8),
                           _InfoLine(
                             icon: Icons.phone_outlined,
-                            text: item.pharmacy.phone,
+                            text: pharmacy.phone,
                             style: textTheme.bodyMedium?.copyWith(
                               color: colors.teks2,
                             ),
@@ -188,10 +211,10 @@ class DetailScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: PharmacyMap(
                           origin: userCoordinate,
-                          destination: item.pharmacy.coordinate,
-                          pharmacyName: item.pharmacy.name,
+                          destination: pharmacy.coordinate,
+                          pharmacyName: pharmacy.name,
                           userLabel: userLabel,
-                          distanceKm: item.distanceKm,
+                          distanceKm: distanceKm,
                           routeProvider: scope.routeProvider,
                         ),
                       ),
@@ -216,12 +239,48 @@ class DetailScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(16),
               child: PharmacyActionBar(
-                pharmacyName: item.pharmacy.name,
+                pharmacyName: pharmacy.name,
                 distanceText: distanceText,
-                onCall: () => _dialPharmacy(context, item.pharmacy.phone),
-                onNavigate: () => _openNavigation(context, item),
+                onCall: () => _dialPharmacy(context, pharmacy.phone),
+                onNavigate: () =>
+                    _openNavigation(context, pharmacy.coordinate),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Inheritance: compact open/closed pill badge for directory pharmacy details without stock data.
+class _DirectoryOpenBadge extends StatelessWidget {
+  const _DirectoryOpenBadge({required this.isOpen});
+
+  final bool isOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = AppColors.of(context);
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    final Color bg = isOpen ? colors.tersediaBg : colors.tutupBg;
+    final Color fg = isOpen ? colors.tersediaFg : colors.tutupFg;
+    final String label = isOpen ? 'Buka sekarang' : 'Tutup';
+    final IconData icon = isOpen ? Icons.check_circle_outline : Icons.schedule;
+
+    return Semantics(
+      container: true,
+      excludeSemantics: true,
+      label: label,
+      child: Container(
+        decoration: ShapeDecoration(color: bg, shape: const StadiumBorder()),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(icon, size: 16, color: fg),
+            const SizedBox(width: 4),
+            Text(label, style: textTheme.labelMedium?.copyWith(color: fg)),
           ],
         ),
       ),

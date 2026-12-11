@@ -8,6 +8,19 @@ import '../domain/stock_entry.dart';
 import 'app_clock.dart';
 import 'ranking_strategy.dart';
 
+/// Encapsulation: represents a nearby pharmacy listing with distance and open state.
+class NearbyPharmacy {
+  const NearbyPharmacy({
+    required this.pharmacy,
+    required this.distanceKm,
+    required this.isOpen,
+  });
+
+  final Pharmacy pharmacy;
+  final double distanceKm;
+  final bool isOpen;
+}
+
 /// Encapsulation: filters in-stock pharmacies within radius and delegates sorting to RankingStrategy.
 class PharmacySearchService {
   const PharmacySearchService({
@@ -21,6 +34,46 @@ class PharmacySearchService {
   final RankingStrategy _strategy;
 
   DateTime currentTime() => _clock.now();
+
+  List<NearbyPharmacy> listNearby({
+    required Coordinate origin,
+    int? radiusKm,
+    bool openNowOnly = false,
+    bool only24Hours = false,
+  }) {
+    final DateTime now = _clock.now();
+    final List<NearbyPharmacy> matches = <NearbyPharmacy>[];
+
+    for (final Pharmacy pharmacy in _repository.pharmacies) {
+      if (only24Hours && !pharmacy.openingHours.is24h) {
+        continue;
+      }
+      final double distanceKm = origin.distanceKmTo(pharmacy.coordinate);
+      if (radiusKm != null && distanceKm > radiusKm) {
+        continue;
+      }
+      final bool isOpen = pharmacy.openingHours.isOpenAt(now);
+      if (openNowOnly && !isOpen) {
+        continue;
+      }
+      matches.add(
+        NearbyPharmacy(
+          pharmacy: pharmacy,
+          distanceKm: distanceKm,
+          isOpen: isOpen,
+        ),
+      );
+    }
+
+    matches.sort((NearbyPharmacy a, NearbyPharmacy b) {
+      final int distanceOrder = a.distanceKm.compareTo(b.distanceKm);
+      if (distanceOrder != 0) {
+        return distanceOrder;
+      }
+      return a.pharmacy.name.compareTo(b.pharmacy.name);
+    });
+    return matches;
+  }
 
   List<SearchResult> search({
     required SearchTarget target,

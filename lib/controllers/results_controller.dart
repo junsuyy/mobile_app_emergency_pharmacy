@@ -11,6 +11,8 @@ import '../services/pharmacy_search_service.dart';
 import '../services/substitute_service.dart';
 import 'results_state.dart';
 
+export '../services/pharmacy_search_service.dart' show NearbyPharmacy;
+
 /// Encapsulation & inheritance: manages search filters, Bali bounds checks, empty fallbacks, and substitutes.
 class ResultsController extends ChangeNotifier {
   ResultsController({
@@ -29,12 +31,51 @@ class ResultsController extends ChangeNotifier {
   bool _openNowOnly = true;
   int _radiusKm = AppRules.radiusStepsKm.first;
   ResultsState _state = const ResultsLoading();
+  String? _directoryLoadError;
 
   SearchTarget? get target => _target;
   Coordinate? get origin => _origin;
   bool get openNowOnly => _openNowOnly;
   int get radiusKm => _radiusKm;
   ResultsState get state => _state;
+  bool get isDataLoaded => _repository.isLoaded;
+  String? get directoryLoadError => _directoryLoadError;
+
+  Future<void> ensureDataLoaded() async {
+    if (_repository.isLoaded) {
+      if (_directoryLoadError != null) {
+        _directoryLoadError = null;
+        notifyListeners();
+      }
+      return;
+    }
+    _directoryLoadError = null;
+    try {
+      await _repository.load();
+    } catch (error) {
+      _directoryLoadError = error is DataLoadException
+          ? error.message
+          : 'Data tidak bisa dimuat. Buka ulang aplikasi.';
+    }
+    notifyListeners();
+  }
+
+  List<NearbyPharmacy> nearbyPharmacies({
+    required Coordinate origin,
+    int? radiusKm,
+    bool openNowOnly = false,
+    bool only24Hours = false,
+  }) {
+    if (!_repository.isLoaded || !AppRules.isWithinBali(origin.lat, origin.lng)) {
+      return const <NearbyPharmacy>[];
+    }
+    return _searchService.listNearby(
+      origin: origin,
+      radiusKm: radiusKm,
+      openNowOnly: openNowOnly,
+      only24Hours: only24Hours,
+    );
+  }
 
   Future<void> loadResults({
     required SearchTarget target,

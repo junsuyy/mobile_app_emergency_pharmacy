@@ -1019,6 +1019,104 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Apotek Sehat 1'), findsOneWidget);
   });
+
+  testWidgets(
+    'Navigasi 3 tab (Cari, Apotek, Darurat) berjalan baik di mode terang/gelap dan teks 200%',
+    (WidgetTester tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      final SimulatedClock simulatedClock = SimulatedClock()
+        ..setHourMinute(10, 0);
+      final PharmacyRepository repository = PharmacyRepository(
+        dataSource: JsonAssetDataSource(
+          now: simulatedClock.now,
+          bundle: _LocalAssetBundle(),
+        ),
+      );
+      await repository.load();
+
+      final MedicineSearchController searchController = MedicineSearchController(
+        repository: repository,
+        searchService: MedicineSearchService(
+          repository: repository,
+          matcher: const FuzzyMatcher(),
+        ),
+      );
+      await searchController.initialize();
+
+      final ResultsController resultsController = ResultsController(
+        repository: repository,
+        searchService: PharmacySearchService(
+          repository: repository,
+          clock: simulatedClock,
+        ),
+        substituteService: SubstituteService(repository: repository),
+      );
+
+      final LocationController locationController = LocationController(
+        locationProvider: _FakeLocationProvider(
+          LocationSuccess(Coordinate(lat: -8.6750, lng: 115.2611)),
+        ),
+      )..markInitialPromptShown();
+      await locationController.requestGpsLocation();
+
+      final _FakeActionLauncher actionLauncher = _FakeActionLauncher();
+
+      await tester.pumpWidget(
+        ApotekDaruratApp(
+          searchController: searchController,
+          locationController: locationController,
+          resultsController: resultsController,
+          actionLauncher: actionLauncher,
+          clock: simulatedClock,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tab 1: Cari tampil.
+      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.text('Cari obat apa?'), findsOneWidget);
+
+      // Pindah ke tab Apotek.
+      await tester.tap(find.text('Apotek'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apotek sekitar'), findsOneWidget);
+      expect(find.text('Terdekat dan buka'), findsOneWidget);
+      expect(find.text('Apotek Sehat 1'), findsOneWidget);
+
+      // Filter 24 jam tetap menampilkan Apotek Sehat 1.
+      await tester.tap(find.text('24 jam'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apotek Sehat 1'), findsOneWidget);
+
+      // Ketuk apotek membuka DetailScreen mode direktori.
+      await tester.tap(find.text('Apotek Sehat 1'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DetailScreen), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Pindah ke tab Darurat dan uji tombol 112 + toggle tema gelap.
+      await tester.tap(find.text('Darurat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Darurat medis'), findsOneWidget);
+      await tester.ensureVisible(find.text('Telepon 112'));
+      await tester.tap(find.text('Telepon 112'));
+      await tester.pumpAndSettle();
+      expect(actionLauncher.dialedPhones, contains('112'));
+
+      await tester.scrollUntilVisible(
+        find.text('Tema aplikasi'),
+        250,
+        scrollable: find.byType(Scrollable),
+      );
+      await tester.tap(find.text('Tema aplikasi'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mode gelap aktif'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 class _S7DataSource implements PharmacyDataSource {

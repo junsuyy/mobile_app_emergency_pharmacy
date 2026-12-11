@@ -15,7 +15,7 @@ import 'services/pharmacy_search_service.dart';
 import 'services/route_provider.dart';
 import 'services/substitute_service.dart';
 import 'services/text_matcher.dart';
-import 'ui/screens/home_screen.dart';
+import 'ui/screens/main_shell_screen.dart';
 
 /// Inheritance: InheritedWidget providing shared controllers to screens.
 class AppScope extends InheritedWidget {
@@ -190,7 +190,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
             child: child,
           );
         },
-        home: const HomeScreen(),
+        home: const MainShellScreen(),
       ),
     );
   }
