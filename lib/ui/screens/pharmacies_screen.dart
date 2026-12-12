@@ -5,7 +5,6 @@ import '../../controllers/location_controller.dart';
 import '../../controllers/results_controller.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_rules.dart';
-import '../../domain/area.dart';
 import '../../domain/coordinate.dart';
 import '../widgets/action_button.dart';
 import '../widgets/area_sheet.dart';
@@ -40,14 +39,11 @@ class _PharmaciesScreenState extends State<PharmaciesScreen> {
   }
 
   Future<void> _openAreaSheet(LocationController locationController) async {
-    final Area? chosen = await AreaSheet.show(
+    await AreaSheet.pickLocation(
       context,
-      selectedArea: locationController.selectedArea,
+      locationController: locationController,
       isLocationUnavailable: locationController.coordinate == null,
     );
-    if (chosen != null && mounted) {
-      locationController.selectArea(chosen);
-    }
   }
 
   Future<void> _openRadiusSheet() async {

@@ -30,6 +30,7 @@ void main() {
   )..initialize();
   final LocationController locationController = LocationController(
     locationProvider: const GpsLocationProvider(),
+    labelResolver: const AreaLabelResolver(),
   );
   final ResultsController resultsController = ResultsController(
     repository: repository,

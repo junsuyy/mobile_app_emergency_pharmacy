@@ -5,7 +5,6 @@ import '../../controllers/location_controller.dart';
 import '../../controllers/results_controller.dart';
 import '../../controllers/results_state.dart';
 import '../../core/app_colors.dart';
-import '../../domain/area.dart';
 import '../../domain/coordinate.dart';
 import '../../domain/medicine.dart';
 import '../../domain/search_result.dart';
@@ -73,19 +72,19 @@ class _ResultsScreenState extends State<ResultsScreen> {
     LocationController locationController,
     ResultsController resultsController,
   ) async {
-    final Area? chosen = await AreaSheet.show(
+    final bool updated = await AreaSheet.pickLocation(
       context,
-      selectedArea: locationController.selectedArea,
+      locationController: locationController,
       isLocationUnavailable: locationController.coordinate == null,
     );
-    if (chosen != null && mounted) {
-      locationController.selectArea(chosen);
+    if (updated && mounted) {
       final SearchTarget? activeTarget =
           resultsController.target ?? widget.target;
-      if (activeTarget != null) {
+      final Coordinate? origin = locationController.coordinate;
+      if (activeTarget != null && origin != null) {
         await resultsController.loadResults(
           target: activeTarget,
-          origin: chosen.coordinate,
+          origin: origin,
         );
       }
     }

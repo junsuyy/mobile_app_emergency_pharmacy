@@ -205,7 +205,7 @@ void main() {
       await tester.tap(find.text('Izinkan'));
       await tester.pumpAndSettle();
 
-      expect(find.widgetWithText(LocationChip, 'Lokasi Anda'), findsOneWidget);
+      expect(find.widgetWithText(LocationChip, 'Sanur'), findsOneWidget);
       expect(find.text('Cari obat apa?'), findsOneWidget);
       expect(find.text('Darurat medis? Telepon 112'), findsOneWidget);
       expect(find.text('Mode demo: stok simulasi'), findsOneWidget);
@@ -254,6 +254,25 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.text('Cari obat apa?'), findsOneWidget);
+
+      // Pindah ke area manual lalu balik ke GPS via AreaSheet.
+      await tester.tap(find.widgetWithText(LocationChip, 'Sanur'));
+      await tester.pumpAndSettle();
+      expect(find.text('Gunakan lokasi GPS saat ini'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Ubud'),
+        150,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text('Ubud'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(LocationChip, 'Ubud'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(LocationChip, 'Ubud'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Gunakan lokasi GPS saat ini'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(LocationChip, 'Sanur'), findsOneWidget);
     },
   );
 
@@ -1094,6 +1113,7 @@ void main() {
       await tester.tap(find.text('Apotek Sehat 1'));
       await tester.pumpAndSettle();
       expect(find.byType(DetailScreen), findsOneWidget);
+
       await tester.pageBack();
       await tester.pumpAndSettle();
 

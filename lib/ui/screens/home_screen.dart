@@ -4,7 +4,6 @@ import '../../app.dart';
 import '../../controllers/location_controller.dart';
 import '../../controllers/medicine_search_controller.dart';
 import '../../core/app_colors.dart';
-import '../../domain/area.dart';
 import '../../domain/search_target.dart';
 import '../../services/app_clock.dart';
 import '../widgets/action_button.dart';
@@ -96,14 +95,11 @@ class _HomeScreenState extends State<HomeScreen> {
         .locationController;
     locationController.clearManualSelectionPrompt();
 
-    final Area? chosen = await AreaSheet.show(
+    await AreaSheet.pickLocation(
       context,
-      selectedArea: locationController.selectedArea,
+      locationController: locationController,
       isLocationUnavailable: isLocationUnavailable,
     );
-    if (chosen != null && mounted) {
-      locationController.selectArea(chosen);
-    }
   }
 
   void _openResults(SearchTarget target) {
