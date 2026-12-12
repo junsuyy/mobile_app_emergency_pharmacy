@@ -5,23 +5,16 @@ import '../../controllers/location_controller.dart';
 import '../../controllers/results_controller.dart';
 import '../../core/app_colors.dart';
 import '../../domain/coordinate.dart';
-import '../../services/app_clock.dart';
 import '../widgets/action_button.dart';
-import '../widgets/demo_clock_sheet.dart';
 import '../widgets/pharmacy_row.dart';
 
-/// Inheritance: dedicated emergency 112, nearest 24h pharmacy, and demo settings tab.
-class EmergencyScreen extends StatefulWidget {
+/// Inheritance: dedicated emergency 112, nearest 24h pharmacy, and theme toggle tab.
+class EmergencyScreen extends StatelessWidget {
   const EmergencyScreen({super.key});
 
-  @override
-  State<EmergencyScreen> createState() => _EmergencyScreenState();
-}
-
-class _EmergencyScreenState extends State<EmergencyScreen> {
-  Future<void> _dial(String number) async {
+  Future<void> _dial(BuildContext context, String number) async {
     final bool ok = await AppScope.of(context).actionLauncher.dialPhone(number);
-    if (!ok && mounted) {
+    if (!ok && context.mounted) {
       showLaunchFailureSnackBar(
         context,
         'Tidak bisa membuka aplikasi telepon di perangkat ini.',
@@ -29,10 +22,10 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
     }
   }
 
-  Future<void> _navigate(Coordinate destination) async {
+  Future<void> _navigate(BuildContext context, Coordinate destination) async {
     final bool ok =
         await AppScope.of(context).actionLauncher.openDirections(destination);
-    if (!ok && mounted) {
+    if (!ok && context.mounted) {
       showLaunchFailureSnackBar(
         context,
         'Navigasi tidak bisa dibuka. Periksa internet atau aplikasi peta Anda.',
@@ -49,8 +42,6 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final Brightness brightness = Theme.of(context).brightness;
     final bool isDark = brightness == Brightness.dark;
-    final AppClock clock = scope.clock;
-    final bool isSimulated = clock is SimulatedClock && clock.isSimulated;
 
     return Scaffold(
       body: SafeArea(
@@ -92,14 +83,7 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                           color: colors.darurat,
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Ketuk tombol di bawah untuk membuka layar panggilan 112 tanpa menelepon otomatis.',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colors.teks2,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 14),
                       FilledButton.icon(
                         style: ButtonStyle(
                           backgroundColor: WidgetStatePropertyAll<Color>(
@@ -109,7 +93,7 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                             AppColors.light.permukaan,
                           ),
                         ),
-                        onPressed: () => _dial('112'),
+                        onPressed: () => _dial(context, '112'),
                         icon: const Icon(Icons.phone_in_talk_outlined),
                         label: const Text('Telepon 112'),
                       ),
@@ -145,16 +129,16 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                         PharmacyActionBar(
                           pharmacyName: nearest24h.pharmacy.name,
                           distanceText: formatDistanceKm(nearest24h.distanceKm),
-                          onCall: () => _dial(nearest24h.pharmacy.phone),
+                          onCall: () => _dial(context, nearest24h.pharmacy.phone),
                           onNavigate: () =>
-                              _navigate(nearest24h.pharmacy.coordinate),
+                              _navigate(context, nearest24h.pharmacy.coordinate),
                         ),
                       ],
                     ),
                   ),
                 ],
                 const SizedBox(height: 24),
-                Text('Pengaturan tampilan & demo', style: textTheme.titleMedium),
+                Text('Tampilan', style: textTheme.titleMedium),
                 const SizedBox(height: 10),
                 Container(
                   decoration: BoxDecoration(
@@ -162,38 +146,14 @@ class _EmergencyScreenState extends State<EmergencyScreen> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: colors.garis),
                   ),
-                  child: Column(
-                    children: <Widget>[
-                      _SettingRow(
-                        icon: isDark
-                            ? Icons.light_mode_outlined
-                            : Icons.dark_mode_outlined,
-                        title: 'Tema aplikasi',
-                        subtitle: isDark ? 'Mode gelap aktif' : 'Mode terang aktif',
-                        onTap: () => scope.onToggleTheme(brightness),
-                      ),
-                      const Divider(height: 1),
-                      _SettingRow(
-                        icon: Icons.schedule_outlined,
-                        title: 'Jam simulasi demo',
-                        subtitle: isSimulated
-                            ? 'Aktif pukul ${formatClockTime(clock.now())}'
-                            : 'Mengikuti jam HP',
-                        onTap: () async {
-                          final bool updated =
-                              await showDemoClockSheet(context);
-                          if (updated && mounted) {
-                            setState(() {});
-                          }
-                        },
-                      ),
-                    ],
+                  child: _SettingRow(
+                    icon: isDark
+                        ? Icons.light_mode_outlined
+                        : Icons.dark_mode_outlined,
+                    title: 'Tema aplikasi',
+                    subtitle: isDark ? 'Mode gelap aktif' : 'Mode terang aktif',
+                    onTap: () => scope.onToggleTheme(brightness),
                   ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Aplikasi ini bukan pengganti nasihat medis. Data stok adalah simulasi; telepon apotek untuk memastikan.',
-                  style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
                 ),
               ],
             );

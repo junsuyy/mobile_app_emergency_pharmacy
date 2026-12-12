@@ -151,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
                 final bool wrapTopBar =
-                    constraints.maxWidth < 340 ||
+                    constraints.maxWidth < 360 ||
                     MediaQuery.textScalerOf(context).scale(16) >= 24;
                 final Widget brandWidget = GestureDetector(
                   onLongPress: _openClockSheet,
@@ -162,15 +162,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: <Widget>[
                         _BrandCross(color: colors.hijau),
                         const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            'ApotekDarurat',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.titleMedium?.copyWith(
-                              fontSize: 18,
-                              color: colors.teks,
-                            ),
+                        Text(
+                          'ApotekDarurat',
+                          maxLines: 1,
+                          style: textTheme.titleMedium?.copyWith(
+                            fontSize: 18,
+                            color: colors.teks,
                           ),
                         ),
                       ],
@@ -217,7 +214,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                 children: <Widget>[
                                   Row(
                                     children: <Widget>[
-                                      Expanded(child: brandWidget),
+                                      Expanded(
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: brandWidget,
+                                          ),
+                                        ),
+                                      ),
                                       themeButton,
                                     ],
                                   ),
@@ -228,11 +233,18 @@ class _HomeScreenState extends State<HomeScreen> {
                             else
                               Row(
                                 children: <Widget>[
-                                  Flexible(child: brandWidget),
-                                  const Spacer(),
-                                  themeButton,
-                                  const SizedBox(width: 4),
-                                  locationChip,
+                                  brandWidget,
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: <Widget>[
+                                        themeButton,
+                                        const SizedBox(width: 4),
+                                        Flexible(child: locationChip),
+                                      ],
+                                    ),
+                                  ),
                                 ],
                               ),
                             const SizedBox(height: 8),
@@ -254,16 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     'Cari obat apa?',
                                     style: textTheme.headlineMedium,
                                   ),
-                                  if (!searchController.hasQuery) ...<Widget>[
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      'Cek perkiraan stok di apotek sekitar Anda.',
-                                      style: textTheme.bodyMedium?.copyWith(
-                                        color: colors.teks2,
-                                      ),
-                                    ),
-                                  ],
-                                  const SizedBox(height: 8),
+                                  const SizedBox(height: 10),
                                   SearchField(
                                     controller: _textController,
                                     onChanged: searchController.updateQuery,
@@ -440,22 +443,22 @@ class _BrandCross extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 20,
-      height: 20,
+      width: 22,
+      height: 22,
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
           Container(
-            width: 6,
-            height: 20,
+            width: 7,
+            height: 22,
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
           Container(
-            width: 20,
-            height: 6,
+            width: 22,
+            height: 7,
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(2),
