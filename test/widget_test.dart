@@ -361,42 +361,43 @@ void main() {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   });
 
-  testWidgets('Tombol toggle tema mengganti mode terang dan gelap secara manual', (
-    WidgetTester tester,
-  ) async {
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+  testWidgets(
+    'Tombol toggle tema mengganti mode terang dan gelap secara manual',
+    (WidgetTester tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-    final LocationController locationController = LocationController(
-      locationProvider: const _FakeLocationProvider(
-        LocationFailure(LocationFailureReason.permissionDenied),
-      ),
-    )..markInitialPromptShown();
+      final LocationController locationController = LocationController(
+        locationProvider: const _FakeLocationProvider(
+          LocationFailure(LocationFailureReason.permissionDenied),
+        ),
+      )..markInitialPromptShown();
 
-    await tester.pumpWidget(
-      ApotekDaruratApp(locationController: locationController),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        ApotekDaruratApp(locationController: locationController),
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
-      AppColors.light.latar,
-    );
+      expect(
+        AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
+        AppColors.light.latar,
+      );
 
-    await tester.tap(find.byIcon(Icons.dark_mode_outlined));
-    await tester.pumpAndSettle();
-    expect(
-      AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
-      AppColors.dark.latar,
-    );
+      await tester.tap(find.byIcon(Icons.dark_mode_outlined));
+      await tester.pumpAndSettle();
+      expect(
+        AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
+        AppColors.dark.latar,
+      );
 
-    await tester.tap(find.byIcon(Icons.light_mode_outlined));
-    await tester.pumpAndSettle();
-    expect(
-      AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
-      AppColors.light.latar,
-    );
-  });
+      await tester.tap(find.byIcon(Icons.light_mode_outlined));
+      await tester.pumpAndSettle();
+      expect(
+        AppColors.of(tester.element(find.text('Cari obat apa?'))).latar,
+        AppColors.light.latar,
+      );
+    },
+  );
 
   testWidgets(
     'Hasil menampilkan hero card, filter Buka sekarang, dan ganti radius tanpa overflow',
@@ -463,10 +464,7 @@ void main() {
             .isPrimary,
         isFalse,
       );
-      expect(
-        tester.widget<Text>(find.text('0,0 km')).style?.fontSize,
-        32,
-      );
+      expect(tester.widget<Text>(find.text('0,0 km')).style?.fontSize, 32);
       expect(find.textContaining('Stok dicek'), findsOneWidget);
       expect(find.byType(PharmacyRow), findsNothing);
 
@@ -927,117 +925,119 @@ void main() {
         ),
         findsOneWidget,
       );
-    });
+    },
+  );
 
-  testWidgets('S8: tekan lama atur jam simulasi 01.00 dan jalankan skenario A, B, C berurutan', (
-    WidgetTester tester,
-  ) async {
-    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+  testWidgets(
+    'S8: tekan lama atur jam simulasi 01.00 dan jalankan skenario A, B, C berurutan',
+    (WidgetTester tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-    final SimulatedClock simulatedClock = SimulatedClock();
-    final PharmacyRepository repository = PharmacyRepository(
-      dataSource: JsonAssetDataSource(
-        now: simulatedClock.now,
-        bundle: _LocalAssetBundle(),
-      ),
-    );
-    await repository.load();
+      final SimulatedClock simulatedClock = SimulatedClock();
+      final PharmacyRepository repository = PharmacyRepository(
+        dataSource: JsonAssetDataSource(
+          now: simulatedClock.now,
+          bundle: _LocalAssetBundle(),
+        ),
+      );
+      await repository.load();
 
-    final MedicineSearchController searchController = MedicineSearchController(
-      repository: repository,
-      searchService: MedicineSearchService(
+      final MedicineSearchController searchController =
+          MedicineSearchController(
+            repository: repository,
+            searchService: MedicineSearchService(
+              repository: repository,
+              matcher: const FuzzyMatcher(),
+            ),
+          );
+      await searchController.initialize();
+
+      final ResultsController resultsController = ResultsController(
         repository: repository,
-        matcher: const FuzzyMatcher(),
-      ),
-    );
-    await searchController.initialize();
+        searchService: PharmacySearchService(
+          repository: repository,
+          clock: simulatedClock,
+        ),
+        substituteService: SubstituteService(repository: repository),
+      );
 
-    final ResultsController resultsController = ResultsController(
-      repository: repository,
-      searchService: PharmacySearchService(
-        repository: repository,
-        clock: simulatedClock,
-      ),
-      substituteService: SubstituteService(repository: repository),
-    );
+      final LocationController locationController = LocationController(
+        locationProvider: _FakeLocationProvider(
+          LocationSuccess(Coordinate(lat: -8.6750, lng: 115.2611)),
+        ),
+      )..markInitialPromptShown();
+      await locationController.requestGpsLocation();
 
-    final LocationController locationController = LocationController(
-      locationProvider: _FakeLocationProvider(
-        LocationSuccess(Coordinate(lat: -8.6750, lng: 115.2611)),
-      ),
-    )..markInitialPromptShown();
-    await locationController.requestGpsLocation();
+      await tester.pumpWidget(
+        ApotekDaruratApp(
+          searchController: searchController,
+          locationController: locationController,
+          resultsController: resultsController,
+          clock: simulatedClock,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    await tester.pumpWidget(
-      ApotekDaruratApp(
-        searchController: searchController,
-        locationController: locationController,
-        resultsController: resultsController,
-        clock: simulatedClock,
-      ),
-    );
-    await tester.pumpAndSettle();
+      // Tekan lama nama aplikasi untuk menyetel jam simulasi 01.00.
+      await tester.longPress(find.text('ApotekDarurat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Jam simulasi demo'), findsOneWidget);
+      await tester.ensureVisible(find.text('Set 01.00 (demo malam)'));
+      await tester.tap(find.text('Set 01.00 (demo malam)'));
+      await tester.pumpAndSettle();
+      expect(simulatedClock.isSimulated, isTrue);
+      expect(simulatedClock.now().hour, 1);
+      expect(find.text('Jam simulasi: 01.00'), findsOneWidget);
 
-    // Tekan lama nama aplikasi untuk menyetel jam simulasi 01.00.
-    await tester.longPress(find.text('ApotekDarurat'));
-    await tester.pumpAndSettle();
-    expect(find.text('Jam simulasi demo'), findsOneWidget);
-    await tester.ensureVisible(find.text('Set 01.00 (demo malam)'));
-    await tester.tap(find.text('Set 01.00 (demo malam)'));
-    await tester.pumpAndSettle();
-    expect(simulatedClock.isSimulated, isTrue);
-    expect(simulatedClock.now().hour, 1);
-    expect(find.text('Jam simulasi: 01.00'), findsOneWidget);
+      // Skenario A: ketuk chip Paracetamol -> Apotek Sehat 1 (24 jam, Sanur).
+      await tester.ensureVisible(find.widgetWithText(QuickChip, 'Paracetamol'));
+      await tester.tap(find.widgetWithText(QuickChip, 'Paracetamol'));
+      await tester.pumpAndSettle();
+      expect(find.text('Terdekat dan buka'), findsOneWidget);
+      expect(find.text('Apotek Sehat 1'), findsOneWidget);
+      expect(find.bySemanticsLabel('Telepon Apotek Sehat 1'), findsOneWidget);
 
-    // Skenario A: ketuk chip Paracetamol -> Apotek Sehat 1 (24 jam, Sanur).
-    await tester.ensureVisible(find.widgetWithText(QuickChip, 'Paracetamol'));
-    await tester.tap(find.widgetWithText(QuickChip, 'Paracetamol'));
-    await tester.pumpAndSettle();
-    expect(find.text('Terdekat dan buka'), findsOneWidget);
-    expect(find.text('Apotek Sehat 1'), findsOneWidget);
-    expect(
-      find.bySemanticsLabel('Telepon Apotek Sehat 1'),
-      findsOneWidget,
-    );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
+      // Skenario B: cari Panadol -> ph01 stok 0 dilewati, Apotek Sehat 3 (18-02) tampil.
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.enterText(find.byType(TextField), 'Panadol');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Panadol (Paracetamol 500 mg)'));
+      await tester.tap(find.text('Panadol (Paracetamol 500 mg)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apotek Sehat 3'), findsOneWidget);
+      expect(find.text('Apotek Sehat 1'), findsNothing);
 
-    // Skenario B: cari Panadol -> ph01 stok 0 dilewati, Apotek Sehat 3 (18-02) tampil.
-    await tester.ensureVisible(find.byType(TextField));
-    await tester.enterText(find.byType(TextField), 'Panadol');
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Panadol (Paracetamol 500 mg)'));
-    await tester.tap(find.text('Panadol (Paracetamol 500 mg)'));
-    await tester.pumpAndSettle();
-    expect(find.text('Apotek Sehat 3'), findsOneWidget);
-    expect(find.text('Apotek Sehat 1'), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-
-    // Skenario C: cari Biogesic -> kosong dalam 5 km -> pilih pengganti Sanmol -> Apotek Sehat 1.
-    await tester.ensureVisible(find.byType(TextField));
-    await tester.enterText(find.byType(TextField), 'Biogesic');
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Biogesic (Paracetamol 500 mg)'));
-    await tester.tap(find.text('Biogesic (Paracetamol 500 mg)'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Tidak ada apotek buka yang punya Biogesic (Paracetamol 500 mg) dalam 5 km.'),
-      findsOneWidget,
-    );
-    await tester.ensureVisible(find.text('Lihat obat pengganti'));
-    await tester.tap(find.text('Lihat obat pengganti'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Sanmol'));
-    await tester.tap(find.text('Sanmol'));
-    await tester.pumpAndSettle();
-    expect(find.text('Apotek Sehat 1'), findsOneWidget);
-  });
+      // Skenario C: cari Biogesic -> kosong dalam 5 km -> pilih pengganti Sanmol -> Apotek Sehat 1.
+      await tester.ensureVisible(find.byType(TextField));
+      await tester.enterText(find.byType(TextField), 'Biogesic');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Biogesic (Paracetamol 500 mg)'));
+      await tester.tap(find.text('Biogesic (Paracetamol 500 mg)'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Tidak ada apotek buka yang punya Biogesic (Paracetamol 500 mg) dalam 5 km.',
+        ),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(find.text('Lihat obat pengganti'));
+      await tester.tap(find.text('Lihat obat pengganti'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Sanmol'));
+      await tester.tap(find.text('Sanmol'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apotek Sehat 1'), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'Navigasi 3 tab (Cari, Apotek, Darurat) berjalan baik di mode terang/gelap dan teks 200%',
@@ -1055,13 +1055,14 @@ void main() {
       );
       await repository.load();
 
-      final MedicineSearchController searchController = MedicineSearchController(
-        repository: repository,
-        searchService: MedicineSearchService(
-          repository: repository,
-          matcher: const FuzzyMatcher(),
-        ),
-      );
+      final MedicineSearchController searchController =
+          MedicineSearchController(
+            repository: repository,
+            searchService: MedicineSearchService(
+              repository: repository,
+              matcher: const FuzzyMatcher(),
+            ),
+          );
       await searchController.initialize();
 
       final ResultsController resultsController = ResultsController(
@@ -1138,87 +1139,88 @@ void main() {
     },
   );
 
-  testWidgets('S6c: PharmacyMap menampilkan rute OSRM dan cadangan saat gagal', (
-    WidgetTester tester,
-  ) async {
-    final Coordinate origin = Coordinate(lat: -8.6750, lng: 115.2611);
-    final Coordinate destination = Coordinate(lat: -8.6680, lng: 115.2060);
-    final double straightKm = origin.distanceKmTo(destination);
-    final String straightText = formatDistanceKm(straightKm);
+  testWidgets(
+    'S6c: PharmacyMap menampilkan rute OSRM dan cadangan saat gagal',
+    (WidgetTester tester) async {
+      final Coordinate origin = Coordinate(lat: -8.6750, lng: 115.2611);
+      final Coordinate destination = Coordinate(lat: -8.6680, lng: 115.2060);
+      final double straightKm = origin.distanceKmTo(destination);
+      final String straightText = formatDistanceKm(straightKm);
 
-    final OsrmRouteProvider okRoute = OsrmRouteProvider(
-      fetchJson: (_) async => <String, dynamic>{
-        'code': 'Ok',
-        'routes': <dynamic>[
-          <String, dynamic>{
-            'distance': 1200.0,
-            'geometry': <String, dynamic>{
-              'coordinates': <dynamic>[
-                <double>[115.2611, -8.6750],
-                <double>[115.2300, -8.6710],
-                <double>[115.2060, -8.6680],
-              ],
+      final OsrmRouteProvider okRoute = OsrmRouteProvider(
+        fetchJson: (_) async => <String, dynamic>{
+          'code': 'Ok',
+          'routes': <dynamic>[
+            <String, dynamic>{
+              'distance': 1200.0,
+              'geometry': <String, dynamic>{
+                'coordinates': <dynamic>[
+                  <double>[115.2611, -8.6750],
+                  <double>[115.2300, -8.6710],
+                  <double>[115.2060, -8.6680],
+                ],
+              },
             },
-          },
-        ],
-      },
-    );
+          ],
+        },
+      );
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: PharmacyMap(
-            origin: origin,
-            destination: destination,
-            pharmacyName: 'Apotek Sehat 2',
-            userLabel: 'Sanur',
-            distanceKm: straightKm,
-            routeProvider: okRoute,
-            tileProvider: _MemoryTileProvider(),
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: PharmacyMap(
+              origin: origin,
+              destination: destination,
+              pharmacyName: 'Apotek Sehat 2',
+              userLabel: 'Sanur',
+              distanceKm: straightKm,
+              routeProvider: okRoute,
+              tileProvider: _MemoryTileProvider(),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      find.text('$straightText garis lurus, rute 1,2 km'),
-      findsOneWidget,
-    );
-    final PolylineLayer okLayer = tester.widget<PolylineLayer>(
-      find.byType(PolylineLayer),
-    );
-    expect(okLayer.polylines.single.points, hasLength(3));
+      expect(
+        find.text('$straightText garis lurus, rute 1,2 km'),
+        findsOneWidget,
+      );
+      final PolylineLayer okLayer = tester.widget<PolylineLayer>(
+        find.byType(PolylineLayer),
+      );
+      expect(okLayer.polylines.single.points, hasLength(3));
 
-    final OsrmRouteProvider failedRoute = OsrmRouteProvider(
-      fetchJson: (_) async => throw const SocketException('Timeout'),
-    );
+      final OsrmRouteProvider failedRoute = OsrmRouteProvider(
+        fetchJson: (_) async => throw const SocketException('Timeout'),
+      );
 
-    await tester.pumpWidget(
-      MaterialApp(
-        key: UniqueKey(),
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: PharmacyMap(
-            origin: origin,
-            destination: destination,
-            pharmacyName: 'Apotek Sehat 2',
-            userLabel: 'Sanur',
-            distanceKm: straightKm,
-            routeProvider: failedRoute,
-            tileProvider: _MemoryTileProvider(),
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: PharmacyMap(
+              origin: origin,
+              destination: destination,
+              pharmacyName: 'Apotek Sehat 2',
+              userLabel: 'Sanur',
+              distanceKm: straightKm,
+              routeProvider: failedRoute,
+              tileProvider: _MemoryTileProvider(),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      find.text('Rute jalan tidak tersedia · garis lurus $straightText'),
-      findsOneWidget,
-    );
-  });
+      expect(
+        find.text('Rute jalan tidak tersedia · garis lurus $straightText'),
+        findsOneWidget,
+      );
+    },
+  );
 }
 
 class _S7DataSource implements PharmacyDataSource {
