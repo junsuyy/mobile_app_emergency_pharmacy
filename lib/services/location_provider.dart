@@ -63,7 +63,7 @@ class GpsLocationProvider implements LocationProvider {
       try {
         position = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(
-            accuracy: LocationAccuracy.medium,
+            accuracy: LocationAccuracy.high,
             timeLimit: Duration(seconds: 10),
           ),
         );

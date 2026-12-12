@@ -1117,6 +1117,88 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('S6c: PharmacyMap menampilkan rute OSRM dan cadangan saat gagal', (
+    WidgetTester tester,
+  ) async {
+    final Coordinate origin = Coordinate(lat: -8.6750, lng: 115.2611);
+    final Coordinate destination = Coordinate(lat: -8.6680, lng: 115.2060);
+    final double straightKm = origin.distanceKmTo(destination);
+    final String straightText = formatDistanceKm(straightKm);
+
+    final OsrmRouteProvider okRoute = OsrmRouteProvider(
+      fetchJson: (_) async => <String, dynamic>{
+        'code': 'Ok',
+        'routes': <dynamic>[
+          <String, dynamic>{
+            'distance': 1200.0,
+            'geometry': <String, dynamic>{
+              'coordinates': <dynamic>[
+                <double>[115.2611, -8.6750],
+                <double>[115.2300, -8.6710],
+                <double>[115.2060, -8.6680],
+              ],
+            },
+          },
+        ],
+      },
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: PharmacyMap(
+            origin: origin,
+            destination: destination,
+            pharmacyName: 'Apotek Sehat 2',
+            userLabel: 'Sanur',
+            distanceKm: straightKm,
+            routeProvider: okRoute,
+            tileProvider: _MemoryTileProvider(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('$straightText garis lurus, rute 1,2 km'),
+      findsOneWidget,
+    );
+    final PolylineLayer okLayer = tester.widget<PolylineLayer>(
+      find.byType(PolylineLayer),
+    );
+    expect(okLayer.polylines.single.points, hasLength(3));
+
+    final OsrmRouteProvider failedRoute = OsrmRouteProvider(
+      fetchJson: (_) async => throw const SocketException('Timeout'),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        key: UniqueKey(),
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: PharmacyMap(
+            origin: origin,
+            destination: destination,
+            pharmacyName: 'Apotek Sehat 2',
+            userLabel: 'Sanur',
+            distanceKm: straightKm,
+            routeProvider: failedRoute,
+            tileProvider: _MemoryTileProvider(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Rute jalan tidak tersedia · garis lurus $straightText'),
+      findsOneWidget,
+    );
+  });
 }
 
 class _S7DataSource implements PharmacyDataSource {

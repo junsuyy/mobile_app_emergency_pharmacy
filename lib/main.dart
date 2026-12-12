@@ -42,7 +42,7 @@ void main() {
       searchController: searchController,
       locationController: locationController,
       resultsController: resultsController,
-      routeProvider: const StraightLineRouteProvider(),
+      routeProvider: const OsrmRouteProvider(),
       clock: clock,
     ),
   );

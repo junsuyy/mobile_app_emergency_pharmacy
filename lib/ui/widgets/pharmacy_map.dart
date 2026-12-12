@@ -77,11 +77,26 @@ class _PharmacyMapState extends State<PharmacyMap> {
     });
   }
 
+  String _routeCaption(String straightText) {
+    if (!_routePath.isStraightLine) {
+      final String roadText = formatDistanceKm(_routePath.distanceKm);
+      return '$straightText garis lurus, rute $roadText';
+    }
+    if (_routePath.roadRouteUnavailable) {
+      return 'Rute jalan tidak tersedia · garis lurus $straightText';
+    }
+    return 'Garis lurus, $straightText. Rute jalan: ketuk Navigasi.';
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
     final String distanceText = formatDistanceKm(widget.distanceKm);
+    final String captionText = _routeCaption(distanceText);
+    final String semanticLabel = _routePath.isStraightLine
+        ? 'Peta lokasi ${widget.pharmacyName}, garis lurus $distanceText dari ${widget.userLabel}.'
+        : 'Peta lokasi ${widget.pharmacyName}, rute ${formatDistanceKm(_routePath.distanceKm)} dari ${widget.userLabel}.';
     final double mapHeight = (MediaQuery.sizeOf(context).height * 0.33).clamp(
       200.0,
       280.0,
@@ -96,7 +111,7 @@ class _PharmacyMapState extends State<PharmacyMap> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Garis lurus, $distanceText. Rute jalan: ketuk Navigasi.',
+            captionText,
             style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
           ),
         ],
@@ -119,8 +134,7 @@ class _PharmacyMapState extends State<PharmacyMap> {
         Semantics(
           container: true,
           excludeSemantics: true,
-          label:
-              'Peta lokasi ${widget.pharmacyName}, garis lurus $distanceText dari ${widget.userLabel}.',
+          label: semanticLabel,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: Container(
@@ -164,9 +178,11 @@ class _PharmacyMapState extends State<PharmacyMap> {
                             points: polylinePoints,
                             color: colors.rute,
                             strokeWidth: 4,
-                            pattern: StrokePattern.dashed(
-                              segments: const <double>[10, 8],
-                            ),
+                            pattern: _routePath.isStraightLine
+                                ? StrokePattern.dashed(
+                                    segments: const <double>[10, 8],
+                                  )
+                                : const StrokePattern.solid(),
                           ),
                         ],
                       ),
@@ -216,7 +232,7 @@ class _PharmacyMapState extends State<PharmacyMap> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Garis lurus, $distanceText. Rute jalan: ketuk Navigasi.',
+          captionText,
           style: textTheme.bodyMedium?.copyWith(color: colors.teks2),
         ),
       ],
