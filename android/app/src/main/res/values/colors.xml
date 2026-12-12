@@ -2,4 +2,6 @@
 <resources>
     <color name="splash_bg">#F4F7F5</color>
     <color name="splash_cross">#0E7A4B</color>
+    <color name="ic_launcher_bg">#F4F7F5</color>
+    <color name="ic_launcher_fg">#0E7A4B</color>
 </resources>
