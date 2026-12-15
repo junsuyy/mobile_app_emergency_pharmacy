@@ -13,11 +13,14 @@ import '../widgets/location_chip.dart';
 import '../widgets/quick_chip.dart';
 import '../widgets/search_field.dart';
 import '../widgets/suggestion_row.dart';
+import 'pharmacies_screen.dart';
 import 'results_screen.dart';
 
 /// Inheritance: stateful screen connecting Home search and location UI to controllers.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onOpenPharmaciesTab});
+
+  final VoidCallback? onOpenPharmaciesTab;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -106,6 +109,39 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => ResultsScreen(target: target)),
     );
+  }
+
+  void _openPharmaciesShortcut() {
+    if (widget.onOpenPharmaciesTab != null) {
+      widget.onOpenPharmaciesTab!();
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const PharmaciesScreen()),
+    );
+  }
+
+  IconData _iconForIngredient(String ingredient) {
+    final String lower = ingredient.toLowerCase();
+    if (lower.contains('paracetamol')) {
+      return Icons.thermostat_outlined;
+    }
+    if (lower.contains('ibuprofen')) {
+      return Icons.healing_outlined;
+    }
+    if (lower.contains('antasida') || lower.contains('maag')) {
+      return Icons.medical_services_outlined;
+    }
+    if (lower.contains('oralit') || lower.contains('diare')) {
+      return Icons.water_drop_outlined;
+    }
+    if (lower.contains('batuk')) {
+      return Icons.air_outlined;
+    }
+    if (lower.contains('flu')) {
+      return Icons.sick_outlined;
+    }
+    return Icons.medication_outlined;
   }
 
   Future<void> _dialEmergency112() async {
@@ -243,105 +279,161 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                 ],
                               ),
-                            const SizedBox(height: 8),
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 12,
+                            const SizedBox(height: 12),
+                            Text(
+                              'Cari obat apa?',
+                              style: textTheme.headlineMedium,
+                            ),
+                            const SizedBox(height: 10),
+                            SearchField(
+                              controller: _textController,
+                              onChanged: searchController.updateQuery,
+                              onClear: () {
+                                _textController.clear();
+                                searchController.clearQuery();
+                              },
+                            ),
+                            if (searchController.loadError != null) ...<Widget>[
+                              const SizedBox(height: 12),
+                              Text(
+                                searchController.loadError!,
+                                style: textTheme.bodyLarge?.copyWith(
+                                  color: colors.darurat,
+                                ),
                               ),
-                              decoration: BoxDecoration(
-                                color: colors.permukaan,
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: colors.garis),
+                              const SizedBox(height: 10),
+                              OutlinedButton(
+                                onPressed: searchController.initialize,
+                                child: const Text('Coba lagi'),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    'Cari obat apa?',
-                                    style: textTheme.headlineMedium,
+                            ],
+                            if (searchController.hasQuery) ...<Widget>[
+                              const SizedBox(height: 8),
+                              if (searchController.showNotFound)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 8,
                                   ),
-                                  const SizedBox(height: 10),
-                                  SearchField(
-                                    controller: _textController,
-                                    onChanged: searchController.updateQuery,
-                                    onClear: () {
-                                      _textController.clear();
-                                      searchController.clearQuery();
-                                    },
+                                  child: Text(
+                                    'Obat tidak ada di daftar. Coba nama merek atau zat aktifnya.',
+                                    style: textTheme.bodyLarge?.copyWith(
+                                      color: colors.teks2,
+                                    ),
                                   ),
-                                  if (searchController.loadError !=
-                                      null) ...<Widget>[
-                                    const SizedBox(height: 12),
-                                    Text(
-                                      searchController.loadError!,
-                                      style: textTheme.bodyLarge?.copyWith(
-                                        color: colors.darurat,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
-                                    OutlinedButton(
-                                      onPressed: searchController.initialize,
-                                      child: const Text('Coba lagi'),
-                                    ),
-                                  ],
-                                  if (searchController.hasQuery) ...<Widget>[
-                                    const SizedBox(height: 4),
-                                    if (searchController.showNotFound)
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 6,
-                                        ),
-                                        child: Text(
-                                          'Obat tidak ada di daftar. Coba nama merek atau zat aktifnya.',
-                                          style: textTheme.bodyLarge?.copyWith(
-                                            color: colors.teks2,
+                                )
+                              else
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: colors.permukaan,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(color: colors.garis),
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: <Widget>[
+                                      for (
+                                        int i = 0;
+                                        i < searchController.suggestions.length;
+                                        i++
+                                      ) ...<Widget>[
+                                        if (i > 0) const Divider(height: 1),
+                                        SuggestionRow(
+                                          target:
+                                              searchController.suggestions[i],
+                                          onTap: () => _openResults(
+                                            searchController.suggestions[i],
                                           ),
                                         ),
-                                      )
-                                    else
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
-                                        children: <Widget>[
-                                          for (
-                                            int i = 0;
-                                            i <
-                                                searchController
-                                                    .suggestions
-                                                    .length;
-                                            i++
-                                          ) ...<Widget>[
-                                            if (i > 0) const Divider(height: 1),
-                                            SuggestionRow(
-                                              target: searchController
-                                                  .suggestions[i],
-                                              onTap: () => _openResults(
-                                                searchController.suggestions[i],
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                            ],
+                            if (!searchController.hasQuery) ...<Widget>[
+                              const SizedBox(height: 14),
+                              Material(
+                                color: colors.hijau,
+                                elevation: 0,
+                                borderRadius: BorderRadius.circular(14),
+                                child: InkWell(
+                                  onTap: _openPharmaciesShortcut,
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Row(
+                                      children: <Widget>[
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              Text(
+                                                'Apotek buka terdekat sekarang',
+                                                style: textTheme.titleMedium
+                                                    ?.copyWith(
+                                                      color: colors.diAtasHijau,
+                                                    ),
                                               ),
-                                            ),
-                                          ],
-                                        ],
-                                      ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Text('Sering dicari', style: textTheme.titleMedium),
-                            const SizedBox(height: 6),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: searchController.popularTargets
-                                  .map(
-                                    (GenericTarget target) => QuickChip(
-                                      label: target.group.activeIngredient,
-                                      onTap: () => _openResults(target),
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                'Lihat apotek buka & 24 jam sekitar Anda',
+                                                style: textTheme.bodyMedium
+                                                    ?.copyWith(
+                                                      color: colors.diAtasHijau,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Icon(
+                                          Icons.arrow_forward,
+                                          color: colors.diAtasHijau,
+                                        ),
+                                      ],
                                     ),
-                                  )
-                                  .toList(growable: false),
+                                  ),
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 16),
+                            Text('Sering dicari', style: textTheme.titleMedium),
+                            const SizedBox(height: 8),
+                            Builder(
+                              builder: (BuildContext context) {
+                                final double contentWidth =
+                                    (constraints.maxWidth - 32).clamp(
+                                      120.0,
+                                      double.infinity,
+                                    );
+                                final bool singleColumn =
+                                    contentWidth < 360 &&
+                                    MediaQuery.textScalerOf(context).scale(16) >=
+                                        24;
+                                final double tileWidth = singleColumn
+                                    ? contentWidth
+                                    : (contentWidth - 8) / 2;
+                                return Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: searchController.popularTargets
+                                      .map(
+                                        (GenericTarget target) => QuickChip(
+                                          label: target.group.activeIngredient,
+                                          icon: _iconForIngredient(
+                                            target.group.activeIngredient,
+                                          ),
+                                          width: tileWidth,
+                                          onTap: () => _openResults(target),
+                                        ),
+                                      )
+                                      .toList(growable: false),
+                                );
+                              },
                             ),
                           ],
                         ),
@@ -362,7 +454,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   button: true,
                                   child: InkWell(
                                     onTap: _dialEmergency112,
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(8),
                                     child: ConstrainedBox(
                                       constraints: const BoxConstraints(
                                         minHeight: 48,

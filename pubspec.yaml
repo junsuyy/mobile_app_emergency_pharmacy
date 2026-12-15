@@ -67,11 +67,11 @@ flutter:
     - assets/data/
 
   fonts:
-    - family: AtkinsonHyperlegible
+    - family: PlusJakartaSans
       fonts:
-        - asset: assets/font/AtkinsonHyperlegibleNext-Regular.ttf
+        - asset: assets/font/PlusJakartaSans-Regular.ttf
           weight: 400
-        - asset: assets/font/AtkinsonHyperlegibleNext-Bold.ttf
+        - asset: assets/font/PlusJakartaSans-Bold.ttf
           weight: 700
 
   # To add assets to your application, add an assets section, like this:

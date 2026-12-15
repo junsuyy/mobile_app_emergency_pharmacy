@@ -136,12 +136,12 @@ class _PharmacyMapState extends State<PharmacyMap> {
           excludeSemantics: true,
           label: semanticLabel,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             child: Container(
               height: mapHeight,
               decoration: BoxDecoration(
                 color: colors.permukaan2,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: colors.garis),
               ),
               child: Stack(

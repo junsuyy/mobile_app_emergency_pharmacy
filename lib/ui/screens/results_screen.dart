@@ -400,7 +400,7 @@ class _LoadingSkeleton extends StatelessWidget {
             height: 180,
             decoration: BoxDecoration(
               color: colors.permukaan2,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(14),
             ),
           ),
           const SizedBox(height: 16),

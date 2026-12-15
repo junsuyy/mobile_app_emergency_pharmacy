@@ -16,10 +16,10 @@ class MainShellScreen extends StatefulWidget {
 class _MainShellScreenState extends State<MainShellScreen> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _tabs = <Widget>[
-    HomeScreen(),
-    PharmaciesScreen(),
-    EmergencyScreen(),
+  late final List<Widget> _tabs = <Widget>[
+    HomeScreen(onOpenPharmaciesTab: () => _onDestinationSelected(1)),
+    const PharmaciesScreen(),
+    const EmergencyScreen(),
   ];
 
   void _onDestinationSelected(int index) {
@@ -58,7 +58,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
             backgroundColor: colors.permukaan,
             elevation: 0,
             surfaceTintColor: Colors.transparent,
-            indicatorColor: colors.tersediaBg,
+            indicatorColor: colors.permukaan2,
             labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((
               Set<WidgetState> states,

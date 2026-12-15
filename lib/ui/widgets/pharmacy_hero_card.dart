@@ -35,39 +35,28 @@ class PharmacyHeroCard extends StatelessWidget {
       color: colors.permukaan,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: colors.garis),
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                result.isOpen ? 'Terdekat dan buka' : 'Terdekat',
-                style: textTheme.labelMedium?.copyWith(
-                  color: result.isOpen ? colors.hijau : colors.teks2,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                result.pharmacy.name,
-                style: textTheme.titleLarge?.copyWith(color: colors.teks),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                distanceText,
-                style: textTheme.displaySmall?.copyWith(color: colors.teks),
-              ),
-              const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
-                runSpacing: 8,
+                runSpacing: 6,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
+                  Text(
+                    result.isOpen ? 'Terdekat dan buka' : 'Terdekat',
+                    style: textTheme.labelMedium?.copyWith(
+                      color: result.isOpen ? colors.hijau : colors.teks2,
+                    ),
+                  ),
                   StatusBadge(
                     status: result.stockEntry.status,
                     isOpen: result.isOpen,
@@ -76,7 +65,17 @@ class PharmacyHeroCard extends StatelessWidget {
                   if (isStale) const StaleDataBadge(),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
+              Text(
+                result.pharmacy.name,
+                style: textTheme.titleLarge?.copyWith(color: colors.teks),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                distanceText,
+                style: textTheme.displaySmall?.copyWith(color: colors.teks),
+              ),
+              const SizedBox(height: 8),
               Text(
                 result.pharmacy.openingHours.closingLabel(),
                 style: textTheme.bodyLarge?.copyWith(color: colors.teks),

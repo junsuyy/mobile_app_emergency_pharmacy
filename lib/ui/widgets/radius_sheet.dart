@@ -18,7 +18,7 @@ class RadiusSheet extends StatelessWidget {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
       ),
       builder: (_) => RadiusSheet(selectedRadiusKm: selectedRadiusKm),
     );

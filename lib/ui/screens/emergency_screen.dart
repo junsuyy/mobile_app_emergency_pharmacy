@@ -70,7 +70,7 @@ class EmergencyScreen extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     color: colors.permukaan,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: colors.darurat, width: 1.5),
                   ),
                   padding: const EdgeInsets.all(16),
@@ -90,7 +90,7 @@ class EmergencyScreen extends StatelessWidget {
                             colors.darurat,
                           ),
                           foregroundColor: WidgetStatePropertyAll<Color>(
-                            AppColors.light.permukaan,
+                            isDark ? colors.latar : colors.permukaan,
                           ),
                         ),
                         onPressed: () => _dial(context, '112'),
@@ -107,7 +107,7 @@ class EmergencyScreen extends StatelessWidget {
                   Container(
                     decoration: BoxDecoration(
                       color: colors.permukaan,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: colors.garis),
                     ),
                     padding: const EdgeInsets.all(16),
@@ -142,8 +142,8 @@ class EmergencyScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 Container(
                   decoration: BoxDecoration(
-                    color: colors.permukaan2,
-                    borderRadius: BorderRadius.circular(16),
+                    color: colors.permukaan,
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: colors.garis),
                   ),
                   child: _SettingRow(
@@ -185,7 +185,7 @@ class _SettingRow extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 56),
         child: Padding(

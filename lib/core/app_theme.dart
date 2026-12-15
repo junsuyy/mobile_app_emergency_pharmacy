@@ -7,7 +7,7 @@ import 'app_colors.dart';
 class AppTheme {
   const AppTheme._();
 
-  static const String fontFamily = 'AtkinsonHyperlegible';
+  static const String fontFamily = 'PlusJakartaSans';
 
   static final ThemeData light = _build(Brightness.light, AppColors.light);
   static final ThemeData dark = _build(Brightness.dark, AppColors.dark);
@@ -54,7 +54,7 @@ class AppTheme {
       shadowColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
       textStyle: WidgetStatePropertyAll<TextStyle>(textTheme.labelLarge!),
       shape: WidgetStatePropertyAll<OutlinedBorder>(
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
 
@@ -86,7 +86,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           side: BorderSide(color: colors.garis),
         ),
       ),
@@ -160,13 +160,16 @@ class AppTheme {
         fontFamily: fontFamily,
         fontSize: 32,
         height: 36 / 32,
+        letterSpacing: -0.6,
         fontWeight: FontWeight.w700,
+        fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
         color: colors.teks,
       ),
       headlineMedium: TextStyle(
         fontFamily: fontFamily,
         fontSize: 28,
         height: 34 / 28,
+        letterSpacing: -0.4,
         fontWeight: FontWeight.w700,
         color: colors.teks,
       ),
@@ -174,6 +177,7 @@ class AppTheme {
         fontFamily: fontFamily,
         fontSize: 20,
         height: 26 / 20,
+        letterSpacing: -0.2,
         fontWeight: FontWeight.w700,
         color: colors.teks,
       ),

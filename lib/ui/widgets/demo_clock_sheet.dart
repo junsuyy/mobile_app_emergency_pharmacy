@@ -25,7 +25,7 @@ Future<bool> showDemoClockSheet(BuildContext context) async {
     isScrollControlled: true,
     useSafeArea: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
     ),
     builder: (BuildContext sheetContext) {
       final double maxHeight = MediaQuery.sizeOf(sheetContext).height * 0.7;

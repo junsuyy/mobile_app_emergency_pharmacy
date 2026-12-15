@@ -39,46 +39,49 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color rute;
 
   static const AppColors light = AppColors(
-    latar: Color(0xFFF4F7F5),
+    latar: Color(0xFFF5F7F4),
     permukaan: Color(0xFFFFFFFF),
-    permukaan2: Color(0xFFE9EFEB),
-    garis: Color(0xFFCAD6CE),
-    teks: Color(0xFF15221B),
-    teks2: Color(0xFF4B5C52),
-    hijau: Color(0xFF0E7A4B),
+    permukaan2: Color(0xFFEAEFEA),
+    garis: Color(0xFFCAD5CA),
+    teks: Color(0xFF132018),
+    teks2: Color(0xFF4C5E51),
+    hijau: Color(0xFF165B3D),
     diAtasHijau: Color(0xFFFFFFFF),
-    tersediaBg: Color(0xFFD9F0E3),
-    tersediaFg: Color(0xFF0A5A37),
+    tersediaBg: Color(0xFFDCEAD8),
+    tersediaFg: Color(0xFF14532D),
     terbatasBg: Color(0xFFFDF1D8),
     terbatasFg: Color(0xFF8A4B00),
-    tutupBg: Color(0xFFE3E8E5),
-    tutupFg: Color(0xFF4B5C52),
+    tutupBg: Color(0xFFE6EBE6),
+    tutupFg: Color(0xFF4C5E51),
     darurat: Color(0xFFB3261E),
     rute: Color(0xFFE0342B),
   );
 
   static const AppColors dark = AppColors(
-    latar: Color(0xFF0E1511),
-    permukaan: Color(0xFF17211B),
-    permukaan2: Color(0xFF202C25),
-    garis: Color(0xFF33433A),
+    latar: Color(0xFF0D1410),
+    permukaan: Color(0xFF152019),
+    permukaan2: Color(0xFF1F2D24),
+    garis: Color(0xFF314237),
     teks: Color(0xFFDDE8E0),
-    teks2: Color(0xFF9FB2A6),
-    hijau: Color(0xFF4FD18B),
-    diAtasHijau: Color(0xFF07210F),
-    tersediaBg: Color(0xFF163826),
-    tersediaFg: Color(0xFF8FE3B5),
+    teks2: Color(0xFF9BAFA0),
+    hijau: Color(0xFF69CE8C),
+    diAtasHijau: Color(0xFF072110),
+    tersediaBg: Color(0xFF163623),
+    tersediaFg: Color(0xFF8FE0AB),
     terbatasBg: Color(0xFF3A2B0C),
     terbatasFg: Color(0xFFF2C36B),
-    tutupBg: Color(0xFF202C25),
-    tutupFg: Color(0xFF9FB2A6),
+    tutupBg: Color(0xFF1F2D24),
+    tutupFg: Color(0xFF9BAFA0),
     darurat: Color(0xFFFF8A80),
     rute: Color(0xFFFF6B5E),
   );
 
   static AppColors of(BuildContext context) {
     final AppColors? tokens = Theme.of(context).extension<AppColors>();
-    assert(tokens != null, 'AppColors ThemeExtension is missing from ThemeData.');
+    assert(
+      tokens != null,
+      'AppColors ThemeExtension is missing from ThemeData.',
+    );
     return tokens!;
   }
 

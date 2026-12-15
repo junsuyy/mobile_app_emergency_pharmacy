@@ -22,7 +22,7 @@ class SearchField extends StatelessWidget {
     final AppColors colors = AppColors.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
     final OutlineInputBorder baseBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(8),
       borderSide: BorderSide(color: colors.garis),
     );
 
@@ -38,7 +38,7 @@ class SearchField extends StatelessWidget {
         onChanged: onChanged,
         decoration: InputDecoration(
           filled: true,
-          fillColor: colors.permukaan2,
+          fillColor: colors.permukaan,
           hintText: 'Nama obat atau merek',
           hintStyle: textTheme.bodyLarge?.copyWith(color: colors.teks2),
           prefixIcon: Icon(Icons.search, size: 24, color: colors.teks2),
@@ -56,7 +56,7 @@ class SearchField extends StatelessWidget {
           border: baseBorder,
           enabledBorder: baseBorder,
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(color: colors.hijau, width: 2),
           ),
         ),

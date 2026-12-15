@@ -357,26 +357,51 @@ class _DirectoryHeroCard extends StatelessWidget {
       color: colors.permukaan,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: colors.garis),
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                entry.isOpen ? 'Terdekat dan buka' : 'Terdekat',
-                style: textTheme.labelMedium?.copyWith(
-                  color: entry.isOpen ? colors.hijau : colors.teks2,
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      entry.isOpen ? 'Terdekat dan buka' : 'Terdekat',
+                      style: textTheme.labelMedium?.copyWith(
+                        color: entry.isOpen ? colors.hijau : colors.teks2,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: ShapeDecoration(
+                      color: entry.isOpen ? colors.tersediaBg : colors.tutupBg,
+                      shape: const StadiumBorder(),
+                    ),
+                    child: Text(
+                      entry.isOpen ? 'Buka' : 'Tutup',
+                      style: textTheme.labelMedium?.copyWith(
+                        color:
+                            entry.isOpen ? colors.tersediaFg : colors.tutupFg,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 6),
               Text(entry.pharmacy.name, style: textTheme.titleLarge),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(distanceText, style: textTheme.displaySmall),
               const SizedBox(height: 6),
               Text(

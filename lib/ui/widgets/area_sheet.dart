@@ -35,7 +35,7 @@ class AreaSheet extends StatelessWidget {
       isScrollControlled: true,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
       ),
       builder: (_) => AreaSheet(
         selectedArea: selectedArea,
@@ -113,7 +113,7 @@ class AreaSheet extends StatelessWidget {
                     onUseGps!();
                     Navigator.of(context).pop();
                   },
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(8),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 48),
                     child: Padding(

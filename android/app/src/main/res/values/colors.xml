@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_bg">#F4F7F5</color>
-    <color name="splash_cross">#0E7A4B</color>
-    <color name="ic_launcher_bg">#F4F7F5</color>
-    <color name="ic_launcher_fg">#0E7A4B</color>
+    <color name="splash_bg">#F5F7F4</color>
+    <color name="splash_cross">#165B3D</color>
+    <color name="ic_launcher_bg">#F5F7F4</color>
+    <color name="ic_launcher_fg">#165B3D</color>
 </resources>
