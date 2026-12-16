@@ -6,5 +6,5 @@
     android:viewportHeight="108">
     <path
         android:fillColor="@color/splash_cross"
-        android:pathData="M48,36h12v12h12v12h-12v12h-12v-12h-12v-12h12z" />
+        android:pathData="M36,58A22.5,22.5 0 1 1 72,58L54,82ZM51.2,33.5L50,34.7V40.5H44.2L43,41.7V47.3L44.2,48.5H50V54.3L51.2,55.5H56.8L58,54.3V48.5H63.8L65,47.3V41.7L63.8,40.5H58V34.7L56.8,33.5Z" />
 </vector>

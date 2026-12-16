@@ -192,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        _BrandCross(color: colors.hijau),
+                        _BrandMark(color: colors.hijau),
                         const SizedBox(width: 8),
                         Text(
                           'Medira',
@@ -522,38 +522,69 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-/// Inheritance: small medical cross brand emblem matching the Android launch icon.
-class _BrandCross extends StatelessWidget {
-  const _BrandCross({required this.color});
+/// Inheritance: vector map-pin and medical-cross brand emblem matching Android launcher icon.
+class _BrandMark extends StatelessWidget {
+  const _BrandMark({required this.color});
 
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 22,
-      height: 22,
-      child: Stack(
-        alignment: Alignment.center,
-        children: <Widget>[
-          Container(
-            width: 7,
-            height: 22,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          Container(
-            width: 22,
-            height: 7,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-        ],
-      ),
+      width: 24,
+      height: 26,
+      child: CustomPaint(painter: _MediraMarkPainter(color: color)),
     );
+  }
+}
+
+/// Inheritance: custom painter rendering a location pin with negative-space medical cross cutout.
+class _MediraMarkPainter extends CustomPainter {
+  const _MediraMarkPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width;
+    final double h = size.height;
+    final double cx = w * 0.5;
+    final double cy = h * 0.38;
+    final double r = w * 0.42;
+
+    final Path pin = Path()
+      ..moveTo(cx - r * 0.8, cy + r * 0.6)
+      ..arcToPoint(
+        Offset(cx + r * 0.8, cy + r * 0.6),
+        radius: Radius.circular(r),
+        largeArc: true,
+      )
+      ..lineTo(cx, h * 0.96)
+      ..close();
+
+    final double armL = r * 0.50;
+    final double armW = r * 0.19;
+    final Radius armR = Radius.circular(r * 0.06);
+    final Path cross = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(cx - armW, cy - armL, cx + armW, cy + armL),
+          armR,
+        ),
+      )
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(cx - armL, cy - armW, cx + armL, cy + armW),
+          armR,
+        ),
+      );
+
+    final Path mark = Path.combine(PathOperation.difference, pin, cross);
+    canvas.drawPath(mark, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(covariant _MediraMarkPainter oldDelegate) {
+    return oldDelegate.color != color;
   }
 }
