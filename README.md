@@ -1,8 +1,8 @@
-# ApotekDarurat
+# Medira
 
 Aplikasi mobile Flutter untuk mencari apotek terdekat di seluruh Bali beserta perkiraan ketersediaan stok obat, dirancang dengan prinsip Pemrograman Berorientasi Objek (PBO).
 
-> **Catatan:** `"ApotekDarurat"` adalah nama kerja proyek. Data apotek bersumber dari snapshot OpenStreetMap Bali (dengan nama dan nomor telepon fiktif/simulasi), sedangkan data stok adalah simulasi. Aplikasi ini bukan pengganti saran medis.
+> **Catatan:** Data apotek bersumber dari snapshot OpenStreetMap Bali (dengan nama dan nomor telepon fiktif/simulasi), sedangkan data stok adalah simulasi. Aplikasi ini bukan pengganti saran medis. (Nama kerja awal proyek di dokumen perancangan: `"ApotekDarurat"`.)
 
 ## Fitur Utama
 
@@ -21,7 +21,7 @@ Aplikasi mobile Flutter untuk mencari apotek terdekat di seluruh Bali beserta pe
   - Tombol `Telepon` (membuka dialer `tel:`) dan `Navigasi` (membuka rute di Google Maps).
 - **Tema Terang & Gelap + Mode Demo Jam:**
   - Mengikuti tema sistem atau diubah manual, memakai palet Pine/Sage Green, font `PlusJakartaSans`, dan aksesibilitas ukuran font hingga 200%.
-  - Tekan lama logo `ApotekDarurat` di tab `Cari` untuk membuka pengatur jam simulasi demo (mis. `01.00` malam).
+  - Tekan lama logo `Medira` di tab `Cari` untuk membuka pengatur jam simulasi demo (mis. `01.00` malam).
 
 ## Arsitektur & Penerapan PBO
 

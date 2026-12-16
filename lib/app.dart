@@ -174,7 +174,7 @@ class _ApotekDaruratAppState extends State<ApotekDaruratApp> {
       themeMode: _themeMode,
       onToggleTheme: _toggleTheme,
       child: MaterialApp(
-        title: 'ApotekDarurat',
+        title: 'Medira',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,

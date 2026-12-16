@@ -982,7 +982,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tekan lama nama aplikasi untuk menyetel jam simulasi 01.00.
-      await tester.longPress(find.text('ApotekDarurat'));
+      await tester.longPress(find.text('Medira'));
       await tester.pumpAndSettle();
       expect(find.text('Jam simulasi demo'), findsOneWidget);
       await tester.ensureVisible(find.text('Set 01.00 (demo malam)'));

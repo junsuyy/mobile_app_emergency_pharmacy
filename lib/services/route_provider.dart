@@ -100,7 +100,7 @@ class OsrmRouteProvider extends RouteProvider {
     final HttpClient client = HttpClient()..connectionTimeout = timeout;
     try {
       final HttpClientRequest request = await client.getUrl(uri).timeout(timeout);
-      request.headers.set(HttpHeaders.userAgentHeader, 'ApotekDarurat/1.0');
+      request.headers.set(HttpHeaders.userAgentHeader, 'Medira/1.0');
       final HttpClientResponse response =
           await request.close().timeout(timeout);
       if (response.statusCode != HttpStatus.ok) {

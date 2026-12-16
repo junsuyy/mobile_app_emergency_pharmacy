@@ -195,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         _BrandCross(color: colors.hijau),
                         const SizedBox(width: 8),
                         Text(
-                          'ApotekDarurat',
+                          'Medira',
                           maxLines: 1,
                           style: textTheme.titleMedium?.copyWith(
                             fontSize: 18,
